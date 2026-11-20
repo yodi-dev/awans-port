@@ -19,6 +19,7 @@ export interface Project {
   links: {
     demo?: string
     github?: string
+    docs?: string
   }
   screenshots: string[]
 }
@@ -93,6 +94,45 @@ export const projects: Project[] = [
     screenshots: [
       '/images/sibenka/pinjam.jpg',
       '/images/sibenka/kembali.jpg'
+    ]
+  },
+  {
+    id: 'jeff-photography',
+    title: 'Jeff Lee Photography',
+    subtitle: 'Platform portofolio fotografi editorial & sistem booking headless untuk fotografer profesional Australia',
+    category: 'Bisnis & UMKM',
+    badge: 'Klien Internasional',
+    banner: '/images/jeff/preview1.jpeg',
+    clientView: {
+      targetAudience: 'Jeff Lee (Fotografer Australia), Calon Klien Photoshoot Keluarga, Portrait, & Acara',
+      problem: 'Fotografer membutuhkan showcase karya berkelas editorial bernuansa minimalis Jepang dengan 11 kategori pemotretan, form booking langsung dengan notifikasi cepat, serta biaya operasional bulanan nol rupiah (Rp 0).',
+      solution: 'Platform decoupled modern menggabungkan Nuxt 3 frontend ultra-cepat di Cloudflare Pages dengan Laravel 12 Headless CMS di Render, Cloudflare R2 storage permanen, dan TiDB Cloud Serverless.',
+      keyBenefits: [
+        'Galeri 11 tema terkurasi dengan Lightbox keyboard-friendly & grid seimbang kelipatan 3',
+        'Studio Banner 21:9 interaktif dengan Rule-of-Thirds focal point slider',
+        'Sistem notifikasi booking otomatis ganda (HTTPS Email API + 1-Click WhatsApp)',
+        'Biaya operasional infrastruktur Rp 0 per bulan dengan uptime cloud terjaga'
+      ]
+    },
+    techView: {
+      stack: ['Nuxt 3', 'Vue 3', 'Laravel 12', 'Tailwind CSS', 'Cloudflare R2', 'TiDB Cloud'],
+      architecture: 'Decoupled Headless Architecture. Frontend SSG/Edge di Cloudflare Pages, RESTful API di Docker FrankenPHP Render, database MySQL SSL TiDB Serverless, dan R2 Object Storage.',
+      technicalHighlights: [
+        '60 Automated Feature Tests (224 assertions) mencakup autentikasi, CRUD, dan API',
+        'Driver notifikasi email berbasis HTTPS REST API (Resend & Brevo) kebal blokir port SMTP',
+        'Penyimpanan foto terdistribusi di Cloudflare R2 via custom subdomain cdn.awanbeo.my.id'
+      ]
+    },
+    links: {
+      demo: 'https://portfolio-jeff.pages.dev',
+      github: 'https://github.com/yodi-dev/portfolio-jeff',
+      docs: '/docs/jeff-photography'
+    },
+    screenshots: [
+      '/images/jeff/preview1.jpeg',
+      '/images/jeff/preview2.jpeg',
+      '/images/jeff/preview3.jpeg',
+      '/images/jeff/jeff-portrait.jpeg'
     ]
   },
   {

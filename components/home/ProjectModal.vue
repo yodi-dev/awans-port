@@ -6,7 +6,8 @@ import {
   ChevronLeft,
   ChevronRight,
   ExternalLink,
-  CheckCircle2
+  CheckCircle2,
+  ArrowUpRight
 } from '@lucide/vue'
 import IconGithub from '~/components/icons/IconGithub.vue'
 
@@ -277,7 +278,7 @@ onUnmounted(() => {
 
           <!-- Bottom Actions Bar -->
           <div class="px-6 py-4 border-t border-hairline-light dark:border-hairline-dark flex items-center justify-between text-xs font-mono shrink-0">
-            <div class="flex items-center gap-4">
+            <div class="flex flex-wrap items-center gap-4">
               <a
                 v-if="project.links.demo"
                 :href="project.links.demo"
@@ -288,6 +289,16 @@ onUnmounted(() => {
                 <span>Kunjungi Live Demo</span>
                 <ExternalLink class="w-3.5 h-3.5 stroke-[1.5]" />
               </a>
+
+              <NuxtLink
+                v-if="project.links.docs"
+                :to="project.links.docs"
+                class="inline-flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 hover:text-emerald-900 dark:hover:text-emerald-300 font-semibold transition-colors underline underline-offset-4"
+                @click="emit('close')"
+              >
+                <span>Buka Panduan & Kasus</span>
+                <ArrowUpRight class="w-3.5 h-3.5 stroke-[1.5]" />
+              </NuxtLink>
 
               <a
                 v-if="project.links.github"

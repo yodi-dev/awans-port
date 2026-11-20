@@ -136,6 +136,15 @@ const closeProjectModal = () => {
                     <ExternalLink class="w-3 h-3 stroke-[1.5] group-hover/demo:-translate-y-0.5 group-hover/demo:translate-x-0.5 transition-transform" />
                   </a>
 
+                  <NuxtLink
+                    v-if="project.links.docs"
+                    :to="project.links.docs"
+                    class="inline-flex items-center gap-1 text-emerald-700 dark:text-emerald-400 hover:text-emerald-900 dark:hover:text-emerald-300 transition-colors font-semibold"
+                  >
+                    <span class="underline underline-offset-4">Panduan & Kasus</span>
+                    <ArrowUpRight class="w-3 h-3 stroke-[1.5]" />
+                  </NuxtLink>
+
                   <a
                     v-if="project.links.github"
                     :href="project.links.github"
