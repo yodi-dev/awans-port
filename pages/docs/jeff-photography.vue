@@ -1,51 +1,58 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, nextTick } from 'vue'
 import {
   ArrowLeft,
   ArrowUpRight,
   ExternalLink,
   BookOpen,
   Cpu,
-  KeyRound,
-  Sliders,
-  Image as ImageIcon,
-  FileText,
   MessageCircle,
   HardDrive,
   CheckCircle2,
-  AlertCircle,
-  Copy,
-  Check,
-  Sparkles,
-  Layers,
   ShieldCheck,
   Server,
   Zap,
-  Clock
+  Clock,
+  Globe,
+  LayoutDashboard
 } from '@lucide/vue'
-import IconGithub from '~/components/icons/IconGithub.vue'
 
-const activeTab = ref<'guide' | 'tech'>('guide')
-const activeGuideSection = ref<string>('login')
-const copiedIndex = ref<string | null>(null)
+type DocTabId = 'guide' | 'tech'
+const docTabs: Array<{ id: DocTabId; label: string }> = [
+  { id: 'guide', label: '1. Client Handover Guide' },
+  { id: 'tech', label: '2. Architecture & Cloud ($0/mo)' }
+]
 
-const copyToClipboard = async (text: string, id: string) => {
-  try {
-    await navigator.clipboard.writeText(text)
-    copiedIndex.value = id
-    setTimeout(() => {
-      copiedIndex.value = null
-    }, 2000)
-  } catch {
-    // fallback
+const activeTab = ref<DocTabId>('guide')
+const tabRefs = ref<HTMLButtonElement[]>([])
+
+const handleTabKeydown = async (event: KeyboardEvent, index: number) => {
+  let targetIndex = -1
+  if (event.key === 'ArrowRight') {
+    targetIndex = (index + 1) % docTabs.length
+  } else if (event.key === 'ArrowLeft') {
+    targetIndex = (index - 1 + docTabs.length) % docTabs.length
+  } else if (event.key === 'Home') {
+    targetIndex = 0
+  } else if (event.key === 'End') {
+    targetIndex = docTabs.length - 1
+  }
+
+  if (targetIndex !== -1) {
+    event.preventDefault()
+    activeTab.value = docTabs[targetIndex].id
+    await nextTick()
+    const targetBtn = tabRefs.value[targetIndex]
+    targetBtn?.focus()
+    targetBtn?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
   }
 }
 
 useSeoMeta({
-  title: 'Panduan Dashboard & Studi Kasus: Jeff Lee Photography | Yodi Irawan (Awan)',
-  description: 'Dokumentasi resmi pengelolaan website portofolio editorial dan sistem booking fotografer Jeff Lee (Australia), dibangun dengan arsitektur decoupled modern dan biaya operasional Rp 0.',
-  ogTitle: 'Panduan Dashboard & Studi Kasus: Jeff Lee Photography | Yodi Irawan (Awan)',
-  ogDescription: 'Arsitektur decoupled modern: Nuxt 3, Laravel 12 Headless, Cloudflare R2, dan TiDB Serverless. Dokumentasi interaktif klien dan studi kasus rekayasa cloud Rp 0.',
+  title: 'Client Guide & Case Study: Jef Lee Photography | Awanbeo',
+  description: 'Client handover guide and decoupled architecture case study for Jef Lee Photography (Australia), built by Awanbeo with zero monthly server cost.',
+  ogTitle: 'Client Guide & Case Study: Jef Lee Photography | Awanbeo',
+  ogDescription: 'Decoupled architecture: Nuxt 3 public portfolio, Laravel 12 headless CMS dashboard, Cloudflare R2, and TiDB Serverless.',
   ogType: 'article',
   ogUrl: 'https://awanbeo.my.id/docs/jeff-photography',
   ogImage: 'https://awanbeo.my.id/images/jeff/preview1.jpeg',
@@ -63,18 +70,19 @@ useHead({
       children: JSON.stringify({
         '@context': 'https://schema.org',
         '@type': 'TechArticle',
-        'headline': 'Jeff Lee Photography — Decoupled Platform & Client Handover Guide',
-        'description': 'Dokumentasi teknis dan panduan operasional platform portofolio fotografi editorial Jeff Lee.',
+        'headline': 'Jef Lee Photography — Decoupled Platform & Client Handover Guide',
+        'description': 'Technical documentation and operational client guide for Jef Lee Photography.',
         'author': {
           '@type': 'Person',
           'name': 'Yodi Irawan',
           'url': 'https://awanbeo.my.id'
         },
         'publisher': {
-          '@type': 'Person',
-          'name': 'Yodi Irawan'
+          '@type': 'Organization',
+          'name': 'Awanbeo',
+          'url': 'https://awanbeo.my.id'
         },
-        'inLanguage': 'id-ID'
+        'inLanguage': 'en-AU'
       })
     }
   ]
@@ -82,471 +90,479 @@ useHead({
 </script>
 
 <template>
-  <div class="py-12 md:py-20 min-h-screen">
-    <div class="max-w-6xl mx-auto px-6 space-y-12">
-      
-      <!-- Top Navigation & Breadcrumbs -->
+  <div class="py-16 md:py-24 bg-canvas-light dark:bg-canvas-dark min-h-screen transition-colors duration-300">
+    <div class="max-w-5xl mx-auto px-6 space-y-12">
+
+      <!-- Top Navigation & Client Meta -->
       <div class="flex flex-wrap items-center justify-between gap-4 text-xs font-mono border-b border-hairline-light dark:border-hairline-dark pb-6">
         <NuxtLink
-          to="/#proyek"
+          to="/projects/jeff-photography"
           class="inline-flex items-center gap-2 text-navy-600 dark:text-navy-400 hover:text-navy-950 dark:hover:text-white transition-colors"
         >
           <ArrowLeft class="w-3.5 h-3.5 stroke-[1.5]" />
-          <span>Kembali ke Karya Terpilih</span>
+          <span>Back to Project Details</span>
         </NuxtLink>
 
         <div class="flex items-center gap-2 text-navy-500/80 dark:text-navy-400">
-          <span>Klien: Jeff Lee Photography</span>
+          <span>Client: Jef Lee Photography</span>
           <span>·</span>
           <span>Sydney, Australia</span>
         </div>
       </div>
 
       <!-- Hero Header -->
-      <div class="space-y-6">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-mono uppercase tracking-caps bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
-          <Sparkles class="w-3 h-3 stroke-[2]" />
-          <span>Studi Kasus Klien & Panduan Operasional Resmi</span>
-        </div>
+      <header class="space-y-6">
+        <span class="font-mono text-xs uppercase tracking-caps text-navy-500/80 dark:text-navy-400 block font-semibold">
+          [ Documentation &amp; Client Handover ]
+        </span>
 
         <h1 class="text-3xl sm:text-5xl font-bold text-navy-900 dark:text-navy-50 tracking-editorial leading-tight">
-          Jeff Lee Photography — Decoupled Platform & Client Guide
+          Jef Lee Photography — Platform Guide
         </h1>
 
-        <p class="text-base sm:text-lg text-navy-700/80 dark:text-navy-300/80 leading-relaxed font-normal max-w-4xl">
-          Platform pameran fotografi editorial dan reservasi pemotretan (*booking system*) terintegrasi. Menggabungkan estetika visual minimalis Jepang dengan performa edge modern, sistem manajemen konten mandiri, serta total biaya operasional infrastruktur cloud <strong>Rp 0 per bulan</strong>.
+        <p class="text-base sm:text-lg text-navy-700/80 dark:text-navy-300/80 leading-relaxed font-normal max-w-3xl">
+          Editorial photography showcase and booking system designed with Japanese minimalist aesthetics, edge performance, and zero monthly server infrastructure cost.
         </p>
 
-        <!-- Live Links Bar -->
-        <div class="flex flex-wrap items-center gap-3 pt-2 text-xs font-mono">
-          <a
-            href="https://portfolio-jeff.pages.dev"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-navy-900 text-white dark:bg-white dark:text-navy-950 font-medium hover:bg-navy-800 dark:hover:bg-navy-100 transition-colors shadow-sm"
-          >
-            <span>Kunjungi Website Publik</span>
-            <ExternalLink class="w-3.5 h-3.5 stroke-[1.5]" />
-          </a>
-
-          <a
-            href="https://dashboard-jef.onrender.com/login"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark text-navy-900 dark:text-navy-100 hover:border-navy-400 dark:hover:border-navy-600 transition-colors shadow-sm"
-          >
-            <span>Buka Dashboard Admin</span>
-            <ExternalLink class="w-3.5 h-3.5 stroke-[1.5]" />
-          </a>
-
-          <a
-            href="https://github.com/yodi-dev/portfolio-jeff"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-hairline-light dark:border-hairline-dark text-navy-600 dark:text-navy-400 hover:text-navy-950 dark:hover:text-white transition-colors"
-          >
-            <IconGithub class="w-3.5 h-3.5 shrink-0" />
-            <span>Repo Frontend</span>
-          </a>
-
-          <a
-            href="https://github.com/yodi-dev/dashboard-jef"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-hairline-light dark:border-hairline-dark text-navy-600 dark:text-navy-400 hover:text-navy-950 dark:hover:text-white transition-colors"
-          >
-            <IconGithub class="w-3.5 h-3.5 shrink-0" />
-            <span>Repo Backend</span>
-          </a>
-        </div>
-      </div>
-
-      <!-- Dual Mode Perspective Switcher (Tab Header) -->
-      <div class="border-b border-hairline-light dark:border-hairline-dark">
-        <div class="flex items-center gap-8 text-sm font-mono tracking-caps uppercase">
-          <button
-            type="button"
-            @click="activeTab = 'guide'"
-            class="pb-4 border-b-2 font-bold flex items-center gap-2 transition-colors relative"
-            :class="activeTab === 'guide'
-              ? 'border-navy-900 dark:border-white text-navy-900 dark:text-white'
-              : 'border-transparent text-navy-500 hover:text-navy-800 dark:hover:text-navy-200'"
-          >
-            <BookOpen class="w-4 h-4 stroke-[1.75]" />
-            <span>1. Panduan Klien (Untuk Jef)</span>
-          </button>
-
-          <button
-            type="button"
-            @click="activeTab = 'tech'"
-            class="pb-4 border-b-2 font-bold flex items-center gap-2 transition-colors relative"
-            :class="activeTab === 'tech'
-              ? 'border-navy-900 dark:border-white text-navy-900 dark:text-white'
-              : 'border-transparent text-navy-500 hover:text-navy-800 dark:hover:text-navy-200'"
-          >
-            <Cpu class="w-4 h-4 stroke-[1.75]" />
-            <span>2. Rekayasa Arsitektur Rp 0</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- TAB 1: PANDUAN OPERASIONAL KLIEN (UNTUK JEF) -->
-      <div v-if="activeTab === 'guide'" class="space-y-12 animate-fade-in">
-        
-        <!-- Quick Nav Strip -->
-        <div class="p-4 rounded-xl border border-hairline-light dark:border-hairline-dark bg-surface-light/60 dark:bg-surface-dark/60 flex flex-wrap items-center gap-2 text-xs font-mono">
-          <span class="text-navy-500 font-bold uppercase mr-2">Pintas Navigasi:</span>
-          <a href="#guide-login" class="px-2.5 py-1 rounded bg-canvas-light dark:bg-canvas-dark hover:text-navy-950 dark:hover:text-white transition">Login & Password</a>
-          <a href="#guide-hero" class="px-2.5 py-1 rounded bg-canvas-light dark:bg-canvas-dark hover:text-navy-950 dark:hover:text-white transition">Banner 21:9 & Slider</a>
-          <a href="#guide-portfolio" class="px-2.5 py-1 rounded bg-canvas-light dark:bg-canvas-dark hover:text-navy-950 dark:hover:text-white transition">11 Tema Portofolio</a>
-          <a href="#guide-stories" class="px-2.5 py-1 rounded bg-canvas-light dark:bg-canvas-dark hover:text-navy-950 dark:hover:text-white transition">Menulis Cerita</a>
-          <a href="#guide-booking" class="px-2.5 py-1 rounded bg-canvas-light dark:bg-canvas-dark hover:text-navy-950 dark:hover:text-white transition">Booking & WhatsApp</a>
-          <a href="#guide-tips" class="px-2.5 py-1 rounded bg-canvas-light dark:bg-canvas-dark hover:text-navy-950 dark:hover:text-white transition">Tips Kompresi Foto</a>
-        </div>
-
-        <!-- Module 1: Login & Keamanan -->
-        <section id="guide-login" class="space-y-4 pt-4">
-          <div class="flex items-center gap-3">
-            <div class="w-8 h-8 rounded-lg bg-navy-900 text-white dark:bg-white dark:text-navy-950 flex items-center justify-center font-mono font-bold text-xs">
-              01
-            </div>
-            <h2 class="text-2xl font-bold text-navy-900 dark:text-navy-50 tracking-editorial">
-              Akses Dashboard & Keamanan Akun
-            </h2>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm">
-            <div class="md:col-span-2 p-6 rounded-2xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark space-y-4 leading-relaxed text-navy-700 dark:text-navy-300">
-              <p>
-                Dashboard admin dapat diakses melalui peramban di laptop maupun ponsel pintar:
-              </p>
-              <div class="flex items-center justify-between p-3 rounded-xl bg-canvas-light dark:bg-canvas-dark font-mono text-xs border border-hairline-light dark:border-hairline-dark">
-                <span class="truncate">https://dashboard-jef.onrender.com/login</span>
-                <button
-                  type="button"
-                  @click="copyToClipboard('https://dashboard-jef.onrender.com/login', 'url-login')"
-                  class="ml-2 text-navy-500 hover:text-navy-950 dark:hover:text-white transition flex items-center gap-1 shrink-0"
-                >
-                  <component :is="copiedIndex === 'url-login' ? Check : Copy" class="w-3.5 h-3.5" />
-                  <span>{{ copiedIndex === 'url-login' ? 'Tersalin' : 'Salin' }}</span>
-                </button>
+        <!-- Dedicated Two-Part System Cards: Public Website vs Admin Dashboard -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 pt-2">
+          <!-- Part 1: Public Website -->
+          <div class="p-6 rounded-2xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark flex flex-col justify-between gap-5 shadow-sm">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-caps text-navy-900 dark:text-navy-100">
+                  <Globe class="w-4 h-4 stroke-[1.5]" />
+                  <span>01. Public Portfolio Website</span>
+                </span>
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-semibold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">
+                  Live Preview
+                </span>
               </div>
-              <ul class="space-y-2 list-disc list-inside">
-                <li>Masukkan alamat email admin dan kata sandi yang telah diberikan secara privat.</li>
-                <li>Centang opsi <strong>"Remember Me"</strong> agar sesi login Anda tetap tersimpan.</li>
-                <li><strong>Ganti Password:</strong> Buka menu profil di pojok kanan atas ➔ pilih <em>Profile</em> ➔ isi formulir <em>Update Password</em>. Banner notifikasi hijau akan langsung mengonfirmasi keberhasilan pembaruan.</li>
-              </ul>
-            </div>
-
-            <div class="p-6 rounded-2xl border border-amber-500/20 bg-amber-500/5 text-amber-900 dark:text-amber-200 text-xs space-y-3 leading-relaxed">
-              <div class="flex items-center gap-2 font-bold font-mono uppercase tracking-caps text-amber-800 dark:text-amber-300">
-                <Clock class="w-4 h-4" />
-                <span>Catatan Cold-Start</span>
-              </div>
-              <p>
-                Karena backend berjalan pada arsitektur hemat daya (*cloud free tier*), jika dashboard belum dibuka lebih dari 15 menit, server membutuhkan waktu sekitar <strong>15–25 detik</strong> untuk memanaskan mesin pada akses pertama. Setelah itu, sistem berjalan responsif normal.
+              <p class="text-xs text-navy-600 dark:text-navy-400 leading-relaxed">
+                Static-generated Nuxt 3 frontend hosted on Cloudflare Pages. Features 11 photography themes, keyboard-friendly lightbox galleries, and direct photoshoot booking.
               </p>
             </div>
-          </div>
-        </section>
 
-        <!-- Module 2: Hero Studio 21:9 & Focal Point Slider -->
-        <section id="guide-hero" class="space-y-4 pt-6 border-t border-hairline-light dark:border-hairline-dark">
-          <div class="flex items-center gap-3">
-            <div class="w-8 h-8 rounded-lg bg-navy-900 text-white dark:bg-white dark:text-navy-950 flex items-center justify-center font-mono font-bold text-xs">
-              02
-            </div>
-            <h2 class="text-2xl font-bold text-navy-900 dark:text-navy-50 tracking-editorial">
-              Hero Studio 21:9 & Rule-of-Thirds Focal Point
-            </h2>
-          </div>
-
-          <div class="p-6 rounded-2xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark space-y-6">
-            <p class="text-sm text-navy-700 dark:text-navy-300 leading-relaxed">
-              Beranda utama website menggunakan rasio sinematik ultra-wide <strong>21:9</strong>. Melalui menu <strong>Public Profile (`/admin/profile`)</strong>, Jef memiliki kebebasan penuh mengatur gambar pembuka:
-            </p>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs">
-              <div class="p-5 rounded-xl border border-hairline-light dark:border-hairline-dark bg-canvas-light dark:bg-canvas-dark space-y-2.5">
-                <span class="font-mono uppercase tracking-caps text-navy-500 font-bold block">Opsi A: Karya Highlight Otomatis</span>
-                <p class="text-navy-700 dark:text-navy-300 leading-relaxed">
-                  Centang opsi <em>"Gunakan Foto Highlight Portofolio"</em>. Beranda akan otomatis memajang foto terbaru yang Anda beri bintang *Highlight*, dan saat pengunjung mengeklik foto tersebut, mereka langsung diarahkan ke detail album karya terkait.
-                </p>
-              </div>
-
-              <div class="p-5 rounded-xl border border-hairline-light dark:border-hairline-dark bg-canvas-light dark:bg-canvas-dark space-y-2.5">
-                <span class="font-mono uppercase tracking-caps text-navy-500 font-bold block">Opsi B: Custom Banner 21:9</span>
-                <p class="text-navy-700 dark:text-navy-300 leading-relaxed">
-                  Unggah gambar banner promosi atau foto musiman khusus. Dilengkapi <strong>Slider Titik Fokus Vertikal (0% - 100%)</strong> dengan grid sepertiga real-time (*Rule of Thirds*) agar wajah subjek foto tetap presisi di tengah baik di layar HP maupun monitor desktop.
-                </p>
-              </div>
+            <div>
+              <a
+                href="https://jef-lee.pages.dev/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-navy-900 text-white dark:bg-navy-100 dark:text-navy-950 text-xs font-mono font-semibold hover:bg-navy-800 dark:hover:bg-white transition-colors"
+              >
+                <span>Open Public Website</span>
+                <ExternalLink class="w-3.5 h-3.5 stroke-[1.5]" />
+              </a>
             </div>
           </div>
-        </section>
 
-        <!-- Module 3: 11 Tema Portofolio & Seri Galeri -->
-        <section id="guide-portfolio" class="space-y-4 pt-6 border-t border-hairline-light dark:border-hairline-dark">
-          <div class="flex items-center gap-3">
-            <div class="w-8 h-8 rounded-lg bg-navy-900 text-white dark:bg-white dark:text-navy-950 flex items-center justify-center font-mono font-bold text-xs">
-              03
-            </div>
-            <h2 class="text-2xl font-bold text-navy-900 dark:text-navy-50 tracking-editorial">
-              Manajemen Portofolio Berdasarkan 11 Tema
-            </h2>
-          </div>
-
-          <div class="p-6 rounded-2xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark space-y-6">
-            <p class="text-sm text-navy-700 dark:text-navy-300 leading-relaxed">
-              Semua karya terorganisasi rapi ke dalam 11 tema fotografi standar internasional:
-            </p>
-
-            <!-- 11 Badges -->
-            <div class="flex flex-wrap gap-2 text-xs font-mono">
-              <span class="px-3 py-1 rounded-md bg-canvas-light dark:bg-canvas-dark border border-hairline-light dark:border-hairline-dark">01. Family</span>
-              <span class="px-3 py-1 rounded-md bg-canvas-light dark:bg-canvas-dark border border-hairline-light dark:border-hairline-dark">02. Portrait</span>
-              <span class="px-3 py-1 rounded-md bg-canvas-light dark:bg-canvas-dark border border-hairline-light dark:border-hairline-dark">03. Couple</span>
-              <span class="px-3 py-1 rounded-md bg-canvas-light dark:bg-canvas-dark border border-hairline-light dark:border-hairline-dark">04. Newborn</span>
-              <span class="px-3 py-1 rounded-md bg-canvas-light dark:bg-canvas-dark border border-hairline-light dark:border-hairline-dark">05. Work Documentary</span>
-              <span class="px-3 py-1 rounded-md bg-canvas-light dark:bg-canvas-dark border border-hairline-light dark:border-hairline-dark">06. Animal</span>
-              <span class="px-3 py-1 rounded-md bg-canvas-light dark:bg-canvas-dark border border-hairline-light dark:border-hairline-dark">07. Plant</span>
-              <span class="px-3 py-1 rounded-md bg-canvas-light dark:bg-canvas-dark border border-hairline-light dark:border-hairline-dark">08. Sports</span>
-              <span class="px-3 py-1 rounded-md bg-canvas-light dark:bg-canvas-dark border border-hairline-light dark:border-hairline-dark">09. Event</span>
-              <span class="px-3 py-1 rounded-md bg-canvas-light dark:bg-canvas-dark border border-hairline-light dark:border-hairline-dark">10. Celebration</span>
-              <span class="px-3 py-1 rounded-md bg-canvas-light dark:bg-canvas-dark border border-hairline-light dark:border-hairline-dark">11. Travel</span>
+          <!-- Part 2: Admin Dashboard CMS -->
+          <div class="p-6 rounded-2xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark flex flex-col justify-between gap-5 shadow-sm">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-caps text-navy-900 dark:text-navy-100">
+                  <LayoutDashboard class="w-4 h-4 stroke-[1.5]" />
+                  <span>02. Admin Dashboard CMS</span>
+                </span>
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-semibold bg-amber-500/15 text-amber-800 dark:text-amber-300">
+                  Demo Soon
+                </span>
+              </div>
+              <p class="text-xs text-navy-600 dark:text-navy-400 leading-relaxed">
+                Headless Laravel 12 management panel for uploading albums, setting the 21:9 hero focal point, and handling client bookings. Currently in client discussion prior to public demo setup.
+              </p>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2 text-xs">
-              <div class="space-y-1.5 p-4 rounded-xl bg-canvas-light dark:bg-canvas-dark border border-hairline-light dark:border-hairline-dark">
-                <span class="font-bold text-navy-900 dark:text-white block">Multi-Image Gallery</span>
-                <p class="text-navy-600 dark:text-navy-400">Selain foto cover thumbnail, Anda bisa mengunggah banyak foto tambahan untuk dijadikan seri pameran di halaman detail karya.</p>
-              </div>
-
-              <div class="space-y-1.5 p-4 rounded-xl bg-canvas-light dark:bg-canvas-dark border border-hairline-light dark:border-hairline-dark">
-                <span class="font-bold text-navy-900 dark:text-white block">Instant Toggle Status</span>
-                <p class="text-navy-600 dark:text-navy-400">Aktifkan atau sembunyikan foto dari galeri publik (*Publish*) dan pilih mana yang dipajang di beranda (*Highlight*) cukup dengan 1 klik.</p>
-              </div>
-
-              <div class="space-y-1.5 p-4 rounded-xl bg-canvas-light dark:bg-canvas-dark border border-hairline-light dark:border-hairline-dark">
-                <span class="font-bold text-navy-900 dark:text-white block">Pengaman Tempat Sampah (Trash)</span>
-                <p class="text-navy-600 dark:text-navy-400">Foto yang terhapus tidak langsung hilang permanen, melainkan masuk ke *Trash*. Anda dapat memulihkannya kapan saja via tombol *Restore*.</p>
-              </div>
+            <div class="flex items-center gap-2 text-xs font-mono text-amber-800 dark:text-amber-300">
+              <Clock class="w-3.5 h-3.5 stroke-[1.5]" />
+              <span>Public demo access coming soon</span>
             </div>
           </div>
-        </section>
+        </div>
+      </header>
 
-        <!-- Module 4: Menangani Booking & 1-Click WhatsApp -->
-        <section id="guide-booking" class="space-y-4 pt-6 border-t border-hairline-light dark:border-hairline-dark">
-          <div class="flex items-center gap-3">
-            <div class="w-8 h-8 rounded-lg bg-navy-900 text-white dark:bg-white dark:text-navy-950 flex items-center justify-center font-mono font-bold text-xs">
-              04
-            </div>
-            <h2 class="text-2xl font-bold text-navy-900 dark:text-navy-50 tracking-editorial">
-              Menangani Reservasi Masuk & 1-Click WhatsApp
-            </h2>
-          </div>
-
-          <div class="p-6 rounded-2xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark space-y-6">
-            <p class="text-sm text-navy-700 dark:text-navy-300 leading-relaxed">
-              Setiap kali calon klien memesan pemotretan melalui formulir di frontend:
-            </p>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs leading-relaxed">
-              <div class="p-5 rounded-xl border border-hairline-light dark:border-hairline-dark bg-canvas-light dark:bg-canvas-dark space-y-3">
-                <div class="flex items-center gap-2 text-emerald-600 dark:text-emerald-400 font-bold uppercase tracking-caps font-mono">
-                  <CheckCircle2 class="w-4 h-4 stroke-[2]" />
-                  <span>Notifikasi Email Otomatis</span>
-                </div>
-                <p class="text-navy-700 dark:text-navy-300">
-                  Sistem mengirimkan surat elektronik ke email yang didaftarkan di halaman profil. Email memuat rincian nama klien, paket yang dipilih, lokasi, tanggal sesi, dan catatan konsep foto.
-                </p>
-              </div>
-
-              <div class="p-5 rounded-xl border border-hairline-light dark:border-hairline-dark bg-canvas-light dark:bg-canvas-dark space-y-3">
-                <div class="flex items-center gap-2 text-emerald-600 dark:text-emerald-400 font-bold uppercase tracking-caps font-mono">
-                  <MessageCircle class="w-4 h-4 stroke-[2]" />
-                  <span>1-Click WhatsApp Direct Action</span>
-                </div>
-                <p class="text-navy-700 dark:text-navy-300">
-                  Di dalam email dan detail booking admin, klik tombol hijau <strong>"Chat with Client on WhatsApp"</strong>. Ponsel atau laptop Anda akan langsung membuka chat WhatsApp ke nomor klien tanpa perlu menyimpan nomornya terlebih dahulu di kontak buku telepon!
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- Module 5: Cloudflare R2 & Tips Optimasi Gambar -->
-        <section id="guide-tips" class="space-y-4 pt-6 border-t border-hairline-light dark:border-hairline-dark">
-          <div class="flex items-center gap-3">
-            <div class="w-8 h-8 rounded-lg bg-navy-900 text-white dark:bg-white dark:text-navy-950 flex items-center justify-center font-mono font-bold text-xs">
-              05
-            </div>
-            <h2 class="text-2xl font-bold text-navy-900 dark:text-navy-50 tracking-editorial">
-              Penyimpanan Cloudflare R2 & Tips Optimasi Foto
-            </h2>
-          </div>
-
-          <div class="p-6 rounded-2xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark space-y-4 text-xs leading-relaxed text-navy-700 dark:text-navy-300">
-            <p>
-              Semua foto baru yang diunggah otomatis tersimpan di <strong>Cloudflare R2 Object Storage</strong> dan disajikan melalui domain terakreditasi:
-              <code class="px-2 py-0.5 rounded bg-canvas-light dark:bg-canvas-dark font-mono text-emerald-600 dark:text-emerald-400">https://cdn.awanbeo.my.id/...</code>
-            </p>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-              <div class="p-4 rounded-xl border border-hairline-light dark:border-hairline-dark bg-canvas-light dark:bg-canvas-dark space-y-1.5">
-                <span class="font-bold text-navy-900 dark:text-white block">Dimensi yang Disarankan</span>
-                <p class="text-navy-600 dark:text-navy-400">Gunakan lebar 1920px hingga 2560px untuk foto lanskap, dan 1200px hingga 1600px untuk foto portrait.</p>
-              </div>
-              <div class="p-4 rounded-xl border border-hairline-light dark:border-hairline-dark bg-canvas-light dark:bg-canvas-dark space-y-1.5">
-                <span class="font-bold text-navy-900 dark:text-white block">Ukuran File Optimal</span>
-                <p class="text-navy-600 dark:text-navy-400">Usahakan ukuran file foto antara <strong>300 KB – 800 KB</strong> (JPEG Quality 80% atau WebP) agar galeri pameran terbuka seketika di koneksi seluler klien.</p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-      </div>
-
-      <!-- TAB 2: REKAYASA ARSITEKTUR & CLOUD RP 0 (UNTUK TEKNIS / KLIEN BARU) -->
-      <div v-else class="space-y-12 animate-fade-in">
-        
-        <!-- Architecture Topology -->
-        <section class="space-y-6">
-          <div class="space-y-2">
-            <span class="font-mono text-xs uppercase tracking-caps text-navy-500 font-bold block">
-              [ Pola Arsitektur Decoupled ]
+      <!-- Accessible Tabs Navigation -->
+      <div>
+        <div
+          role="tablist"
+          aria-label="Jef Lee Photography Documentation Sections"
+          class="flex overflow-x-auto gap-8 border-b border-hairline-light dark:border-hairline-dark"
+        >
+          <button
+            v-for="(tab, index) in docTabs"
+            :key="tab.id"
+            :ref="(el) => { if (el) tabRefs[index] = el as HTMLButtonElement }"
+            type="button"
+            role="tab"
+            :id="`doc-tab-${tab.id}`"
+            :aria-selected="activeTab === tab.id"
+            :tabindex="activeTab === tab.id ? 0 : -1"
+            @click="activeTab = tab.id"
+            @keydown="handleTabKeydown($event, index)"
+            class="doc-tab flex-none relative py-4 text-xs sm:text-sm font-mono uppercase tracking-caps whitespace-nowrap text-navy-500 dark:text-navy-400 hover:text-navy-900 dark:hover:text-navy-100 transition-colors focus:outline-none"
+          >
+            <span class="inline-flex items-center gap-2">
+              <BookOpen v-if="tab.id === 'guide'" class="w-4 h-4 stroke-[1.5]" />
+              <Cpu v-else class="w-4 h-4 stroke-[1.5]" />
+              <span>{{ tab.label }}</span>
             </span>
-            <h2 class="text-2xl sm:text-3xl font-bold text-navy-900 dark:text-navy-50 tracking-editorial">
-              Topologi Sistem Tanpa Biaya Server (Rp 0 / Bulan)
-            </h2>
-            <p class="text-sm text-navy-700 dark:text-navy-300 leading-relaxed max-w-3xl">
-              Alih-alih menyatukan frontend dan backend ke satu server monolitik yang mahal, sistem ini dipisah (*decoupled*) menjadi layanan mandiri yang memanfaatkan tier gratis (*generous free-tier*) komputasi awan enterprise:
-            </p>
+          </button>
+        </div>
+
+        <!-- TAB 1: CLIENT HANDOVER GUIDE (ENGLISH) -->
+        <div
+          role="tabpanel"
+          aria-labelledby="doc-tab-guide"
+          :hidden="activeTab !== 'guide'"
+          :tabindex="activeTab === 'guide' ? 0 : undefined"
+        >
+          <div class="pt-10 space-y-12">
+            <!-- Quick Nav Strip -->
+            <nav aria-label="Guide sections" class="p-4 rounded-xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark flex flex-wrap items-center gap-2 text-xs font-mono">
+              <span class="text-navy-500 font-bold uppercase mr-2">Jump to:</span>
+              <a href="#guide-login" class="px-2.5 py-1 rounded bg-canvas-light dark:bg-canvas-dark hover:text-navy-950 dark:hover:text-white transition">01. Access</a>
+              <a href="#guide-hero" class="px-2.5 py-1 rounded bg-canvas-light dark:bg-canvas-dark hover:text-navy-950 dark:hover:text-white transition">02. Studio Banner</a>
+              <a href="#guide-portfolio" class="px-2.5 py-1 rounded bg-canvas-light dark:bg-canvas-dark hover:text-navy-950 dark:hover:text-white transition">03. 11 Themes</a>
+              <a href="#guide-booking" class="px-2.5 py-1 rounded bg-canvas-light dark:bg-canvas-dark hover:text-navy-950 dark:hover:text-white transition">04. Booking &amp; WhatsApp</a>
+              <a href="#guide-tips" class="px-2.5 py-1 rounded bg-canvas-light dark:bg-canvas-dark hover:text-navy-950 dark:hover:text-white transition">05. Image Optimization</a>
+            </nav>
+
+            <!-- Module 1: Dashboard Access & Security -->
+            <section id="guide-login" class="space-y-4">
+              <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-lg bg-navy-900 text-white dark:bg-white dark:text-navy-950 flex items-center justify-center font-mono font-bold text-xs">
+                  01
+                </div>
+                <h2 class="text-xl sm:text-2xl font-bold text-navy-900 dark:text-navy-50 tracking-editorial">
+                  Dashboard Access &amp; Account Security
+                </h2>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm">
+                <div class="md:col-span-2 p-6 rounded-2xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark space-y-4 leading-relaxed text-navy-700 dark:text-navy-300">
+                  <p>
+                    The Admin Dashboard works on both desktop and mobile browsers. Your private login URL and initial credentials are shared directly upon handover.
+                  </p>
+                  <ul class="space-y-2 list-disc list-inside">
+                    <li>Sign in using your assigned admin email address and password.</li>
+                    <li>Check <strong>Remember Me</strong> to keep your session active on trusted devices.</li>
+                    <li><strong>Change Password:</strong> Open the profile menu in the top-right corner, select <em>Profile</em>, and fill out the <em>Update Password</em> form.</li>
+                  </ul>
+                </div>
+
+                <div class="p-6 rounded-2xl border border-amber-500/20 bg-amber-500/5 text-amber-900 dark:text-amber-200 text-xs space-y-3 leading-relaxed">
+                  <div class="flex items-center gap-2 font-bold font-mono uppercase tracking-caps text-amber-800 dark:text-amber-300">
+                    <Clock class="w-4 h-4" />
+                    <span>Cold-Start Note</span>
+                  </div>
+                  <p>
+                    Because the backend runs on a cost-free cloud tier, if the dashboard has been idle for more than 15 minutes, the first request takes around <strong>15–25 seconds</strong> to wake up. Subsequent actions run at normal speed.
+                  </p>
+                </div>
+              </div>
+            </section>
+
+            <!-- Module 2: Hero Studio 21:9 & Focal Point Slider -->
+            <section id="guide-hero" class="space-y-4 pt-6 border-t border-hairline-light dark:border-hairline-dark">
+              <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-lg bg-navy-900 text-white dark:bg-white dark:text-navy-950 flex items-center justify-center font-mono font-bold text-xs">
+                  02
+                </div>
+                <h2 class="text-xl sm:text-2xl font-bold text-navy-900 dark:text-navy-50 tracking-editorial">
+                  21:9 Studio Banner &amp; Rule-of-Thirds Focal Point
+                </h2>
+              </div>
+
+              <div class="p-6 rounded-2xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark space-y-6">
+                <p class="text-sm text-navy-700 dark:text-navy-300 leading-relaxed">
+                  The homepage hero uses a cinematic <strong>21:9</strong> aspect ratio. Under <strong>Public Profile</strong> in the dashboard, you can switch between two display modes:
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs">
+                  <div class="p-5 rounded-xl border border-hairline-light dark:border-hairline-dark bg-canvas-light dark:bg-canvas-dark space-y-2.5">
+                    <span class="font-mono uppercase tracking-caps text-navy-500 font-bold block">Option A: Automatic Highlight</span>
+                    <p class="text-navy-700 dark:text-navy-300 leading-relaxed">
+                      Enable <em>Use Highlighted Portfolio Photo</em>. The homepage automatically showcases your latest starred work and links visitors straight to that album when clicked.
+                    </p>
+                  </div>
+
+                  <div class="p-5 rounded-xl border border-hairline-light dark:border-hairline-dark bg-canvas-light dark:bg-canvas-dark space-y-2.5">
+                    <span class="font-mono uppercase tracking-caps text-navy-500 font-bold block">Option B: Custom 21:9 Banner</span>
+                    <p class="text-navy-700 dark:text-navy-300 leading-relaxed">
+                      Upload a dedicated seasonal or promotional banner. Use the <strong>Vertical Focal Point Slider (0% – 100%)</strong> with a live <em>Rule of Thirds</em> grid overlay so subjects stay framed properly on both mobile and desktop screens.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Module 3: 11 Photography Themes & Gallery -->
+            <section id="guide-portfolio" class="space-y-4 pt-6 border-t border-hairline-light dark:border-hairline-dark">
+              <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-lg bg-navy-900 text-white dark:bg-white dark:text-navy-950 flex items-center justify-center font-mono font-bold text-xs">
+                  03
+                </div>
+                <h2 class="text-xl sm:text-2xl font-bold text-navy-900 dark:text-navy-50 tracking-editorial">
+                  Portfolio Management Across 11 Themes
+                </h2>
+              </div>
+
+              <div class="p-6 rounded-2xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark space-y-6">
+                <p class="text-sm text-navy-700 dark:text-navy-300 leading-relaxed">
+                  All works are organized into 11 curated photography categories:
+                </p>
+
+                <div class="flex flex-wrap gap-2 text-xs font-mono">
+                  <span class="px-3 py-1 rounded-md bg-canvas-light dark:bg-canvas-dark border border-hairline-light dark:border-hairline-dark">01. Family</span>
+                  <span class="px-3 py-1 rounded-md bg-canvas-light dark:bg-canvas-dark border border-hairline-light dark:border-hairline-dark">02. Portrait</span>
+                  <span class="px-3 py-1 rounded-md bg-canvas-light dark:bg-canvas-dark border border-hairline-light dark:border-hairline-dark">03. Couple</span>
+                  <span class="px-3 py-1 rounded-md bg-canvas-light dark:bg-canvas-dark border border-hairline-light dark:border-hairline-dark">04. Newborn</span>
+                  <span class="px-3 py-1 rounded-md bg-canvas-light dark:bg-canvas-dark border border-hairline-light dark:border-hairline-dark">05. Work Documentary</span>
+                  <span class="px-3 py-1 rounded-md bg-canvas-light dark:bg-canvas-dark border border-hairline-light dark:border-hairline-dark">06. Animal</span>
+                  <span class="px-3 py-1 rounded-md bg-canvas-light dark:bg-canvas-dark border border-hairline-light dark:border-hairline-dark">07. Plant</span>
+                  <span class="px-3 py-1 rounded-md bg-canvas-light dark:bg-canvas-dark border border-hairline-light dark:border-hairline-dark">08. Sports</span>
+                  <span class="px-3 py-1 rounded-md bg-canvas-light dark:bg-canvas-dark border border-hairline-light dark:border-hairline-dark">09. Event</span>
+                  <span class="px-3 py-1 rounded-md bg-canvas-light dark:bg-canvas-dark border border-hairline-light dark:border-hairline-dark">10. Celebration</span>
+                  <span class="px-3 py-1 rounded-md bg-canvas-light dark:bg-canvas-dark border border-hairline-light dark:border-hairline-dark">11. Travel</span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2 text-xs">
+                  <div class="space-y-1.5 p-4 rounded-xl bg-canvas-light dark:bg-canvas-dark border border-hairline-light dark:border-hairline-dark">
+                    <span class="font-bold text-navy-900 dark:text-white block">Multi-Image Gallery</span>
+                    <p class="text-navy-600 dark:text-navy-400">Upload a cover thumbnail plus multiple supporting photos to build an exhibition series on each project page.</p>
+                  </div>
+
+                  <div class="space-y-1.5 p-4 rounded-xl bg-canvas-light dark:bg-canvas-dark border border-hairline-light dark:border-hairline-dark">
+                    <span class="font-bold text-navy-900 dark:text-white block">Instant Status Toggle</span>
+                    <p class="text-navy-600 dark:text-navy-400">Show or hide albums from the public gallery (<em>Publish</em>) and star favorites for the homepage (<em>Highlight</em>) in one click.</p>
+                  </div>
+
+                  <div class="space-y-1.5 p-4 rounded-xl bg-canvas-light dark:bg-canvas-dark border border-hairline-light dark:border-hairline-dark">
+                    <span class="font-bold text-navy-900 dark:text-white block">Trash Safety Net</span>
+                    <p class="text-navy-600 dark:text-navy-400">Deleted albums move to <em>Trash</em> instead of vanishing immediately, so you can restore them anytime.</p>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Module 4: Booking & 1-Click WhatsApp -->
+            <section id="guide-booking" class="space-y-4 pt-6 border-t border-hairline-light dark:border-hairline-dark">
+              <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-lg bg-navy-900 text-white dark:bg-white dark:text-navy-950 flex items-center justify-center font-mono font-bold text-xs">
+                  04
+                </div>
+                <h2 class="text-xl sm:text-2xl font-bold text-navy-900 dark:text-navy-50 tracking-editorial">
+                  Handling Bookings &amp; 1-Click WhatsApp
+                </h2>
+              </div>
+
+              <div class="p-6 rounded-2xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark space-y-6">
+                <p class="text-sm text-navy-700 dark:text-navy-300 leading-relaxed">
+                  Whenever a prospective client submits a photoshoot inquiry through the public booking form:
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs leading-relaxed">
+                  <div class="p-5 rounded-xl border border-hairline-light dark:border-hairline-dark bg-canvas-light dark:bg-canvas-dark space-y-3">
+                    <div class="flex items-center gap-2 text-emerald-600 dark:text-emerald-400 font-bold uppercase tracking-caps font-mono">
+                      <CheckCircle2 class="w-4 h-4 stroke-[2]" />
+                      <span>Instant Email Notification</span>
+                    </div>
+                    <p class="text-navy-700 dark:text-navy-300">
+                      An email summary is sent to your registered address with the client's name, selected theme/package, location, preferred date, and concept notes.
+                    </p>
+                  </div>
+
+                  <div class="p-5 rounded-xl border border-hairline-light dark:border-hairline-dark bg-canvas-light dark:bg-canvas-dark space-y-3">
+                    <div class="flex items-center gap-2 text-emerald-600 dark:text-emerald-400 font-bold uppercase tracking-caps font-mono">
+                      <MessageCircle class="w-4 h-4 stroke-[2]" />
+                      <span>1-Click WhatsApp Follow-Up</span>
+                    </div>
+                    <p class="text-navy-700 dark:text-navy-300">
+                      Inside both the notification email and the admin booking view, click <strong>Chat with Client on WhatsApp</strong> to open a direct conversation without manually saving their phone number.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Module 5: Cloudflare R2 & Image Optimization -->
+            <section id="guide-tips" class="space-y-4 pt-6 border-t border-hairline-light dark:border-hairline-dark">
+              <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-lg bg-navy-900 text-white dark:bg-white dark:text-navy-950 flex items-center justify-center font-mono font-bold text-xs">
+                  05
+                </div>
+                <h2 class="text-xl sm:text-2xl font-bold text-navy-900 dark:text-navy-50 tracking-editorial">
+                  Cloudflare R2 Storage &amp; Image Optimization Tips
+                </h2>
+              </div>
+
+              <div class="p-6 rounded-2xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark space-y-4 text-xs leading-relaxed text-navy-700 dark:text-navy-300">
+                <p>
+                  All uploaded photos are stored in <strong>Cloudflare R2 Object Storage</strong> and served through a dedicated CDN domain:
+                  <code class="px-2 py-0.5 rounded bg-canvas-light dark:bg-canvas-dark font-mono text-emerald-600 dark:text-emerald-400">https://cdn.awanbeo.my.id/...</code>
+                </p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                  <div class="p-4 rounded-xl border border-hairline-light dark:border-hairline-dark bg-canvas-light dark:bg-canvas-dark space-y-1.5">
+                    <span class="font-bold text-navy-900 dark:text-white block">Recommended Dimensions</span>
+                    <p class="text-navy-600 dark:text-navy-400">Export landscape photos at 1920px–2560px wide, and portrait photos at 1200px–1600px wide.</p>
+                  </div>
+                  <div class="p-4 rounded-xl border border-hairline-light dark:border-hairline-dark bg-canvas-light dark:bg-canvas-dark space-y-1.5">
+                    <span class="font-bold text-navy-900 dark:text-white block">Optimal File Size</span>
+                    <p class="text-navy-600 dark:text-navy-400">Keep files between <strong>300 KB – 800 KB</strong> (JPEG 80% quality or WebP) so galleries load instantaneously on mobile connections.</p>
+                  </div>
+                </div>
+              </div>
+            </section>
           </div>
+        </div>
 
-          <!-- Topology Grid -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs font-mono">
-            <div class="p-5 rounded-2xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark space-y-3">
-              <div class="w-8 h-8 rounded-lg bg-navy-100 dark:bg-navy-900 text-navy-900 dark:text-white flex items-center justify-center">
-                <Zap class="w-4 h-4 stroke-[1.75]" />
+        <!-- TAB 2: TECHNICAL ARCHITECTURE (ENGLISH) -->
+        <div
+          role="tabpanel"
+          aria-labelledby="doc-tab-tech"
+          :hidden="activeTab !== 'tech'"
+          :tabindex="activeTab === 'tech' ? 0 : undefined"
+        >
+          <div class="pt-10 space-y-12">
+            <!-- Architecture Topology -->
+            <section class="space-y-6">
+              <div class="space-y-2">
+                <span class="font-mono text-xs uppercase tracking-caps text-navy-500 font-bold block">
+                  [ Decoupled Architecture ]
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-navy-900 dark:text-navy-50 tracking-editorial">
+                  Zero-Cost Cloud Topology ($0 / Month)
+                </h2>
+                <p class="text-sm text-navy-700 dark:text-navy-300 leading-relaxed max-w-3xl">
+                  Instead of coupling the frontend and backend on a single paid VPS, the platform is split into independent services leveraging generous enterprise free-tier cloud infrastructure:
+                </p>
               </div>
-              <span class="text-navy-900 dark:text-white font-bold block">Frontend Web Client</span>
-              <p class="text-navy-600 dark:text-navy-400 text-[11px] leading-relaxed">
-                Nuxt 3 SSG dihosting pada Cloudflare Pages dengan CDN Global Anycast dan unlimited bandwidth.
-              </p>
-            </div>
 
-            <div class="p-5 rounded-2xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark space-y-3">
-              <div class="w-8 h-8 rounded-lg bg-navy-100 dark:bg-navy-900 text-navy-900 dark:text-white flex items-center justify-center">
-                <Server class="w-4 h-4 stroke-[1.75]" />
-              </div>
-              <span class="text-navy-900 dark:text-white font-bold block">Headless API & CMS</span>
-              <p class="text-navy-600 dark:text-navy-400 text-[11px] leading-relaxed">
-                Laravel 12 + Breeze berjalan pada Render Web Service (Docker FrankenPHP runtime) dengan auto keep-alive.
-              </p>
-            </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs font-mono">
+                <div class="p-5 rounded-2xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark space-y-3">
+                  <div class="w-8 h-8 rounded-lg bg-navy-100 dark:bg-navy-900 text-navy-900 dark:text-white flex items-center justify-center">
+                    <Zap class="w-4 h-4 stroke-[1.75]" />
+                  </div>
+                  <span class="text-navy-900 dark:text-white font-bold block">Public Web Client</span>
+                  <p class="text-navy-600 dark:text-navy-400 text-[11px] leading-relaxed">
+                    Nuxt 3 SSG hosted on Cloudflare Pages with global Anycast CDN and unlimited bandwidth.
+                  </p>
+                </div>
 
-            <div class="p-5 rounded-2xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark space-y-3">
-              <div class="w-8 h-8 rounded-lg bg-navy-100 dark:bg-navy-900 text-navy-900 dark:text-white flex items-center justify-center">
-                <HardDrive class="w-4 h-4 stroke-[1.75]" />
-              </div>
-              <span class="text-navy-900 dark:text-white font-bold block">Database Serverless</span>
-              <p class="text-navy-600 dark:text-navy-400 text-[11px] leading-relaxed">
-                TiDB Cloud Serverless (MySQL 8 protocol) di AWS Singapura dengan enkripsi SSL/TLS wajib.
-              </p>
-            </div>
+                <div class="p-5 rounded-2xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark space-y-3">
+                  <div class="w-8 h-8 rounded-lg bg-navy-100 dark:bg-navy-900 text-navy-900 dark:text-white flex items-center justify-center">
+                    <Server class="w-4 h-4 stroke-[1.75]" />
+                  </div>
+                  <span class="text-navy-900 dark:text-white font-bold block">Headless API &amp; CMS</span>
+                  <p class="text-navy-600 dark:text-navy-400 text-[11px] leading-relaxed">
+                    Laravel 12 + Breeze running on Render Web Service (Docker FrankenPHP runtime).
+                  </p>
+                </div>
 
-            <div class="p-5 rounded-2xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark space-y-3">
-              <div class="w-8 h-8 rounded-lg bg-navy-100 dark:bg-navy-900 text-navy-900 dark:text-white flex items-center justify-center">
-                <ShieldCheck class="w-4 h-4 stroke-[1.75]" />
+                <div class="p-5 rounded-2xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark space-y-3">
+                  <div class="w-8 h-8 rounded-lg bg-navy-100 dark:bg-navy-900 text-navy-900 dark:text-white flex items-center justify-center">
+                    <HardDrive class="w-4 h-4 stroke-[1.75]" />
+                  </div>
+                  <span class="text-navy-900 dark:text-white font-bold block">Serverless Database</span>
+                  <p class="text-navy-600 dark:text-navy-400 text-[11px] leading-relaxed">
+                    TiDB Cloud Serverless (MySQL 8 compatible) on AWS Singapore with enforced SSL/TLS.
+                  </p>
+                </div>
+
+                <div class="p-5 rounded-2xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark space-y-3">
+                  <div class="w-8 h-8 rounded-lg bg-navy-100 dark:bg-navy-900 text-navy-900 dark:text-white flex items-center justify-center">
+                    <ShieldCheck class="w-4 h-4 stroke-[1.75]" />
+                  </div>
+                  <span class="text-navy-900 dark:text-white font-bold block">Object Storage</span>
+                  <p class="text-navy-600 dark:text-navy-400 text-[11px] leading-relaxed">
+                    Cloudflare R2 Storage (10 GB free, $0 egress fee) served via custom SSL CDN subdomain.
+                  </p>
+                </div>
               </div>
-              <span class="text-navy-900 dark:text-white font-bold block">Foto & Object Storage</span>
-              <p class="text-navy-600 dark:text-navy-400 text-[11px] leading-relaxed">
-                Cloudflare R2 Storage (10 GB gratis, Rp 0 egress fee) disajikan via custom domain ber-SSL resmi.
-              </p>
-            </div>
+            </section>
+
+            <!-- Technical Highlights -->
+            <section class="space-y-6 pt-6 border-t border-hairline-light dark:border-hairline-dark">
+              <h2 class="text-2xl font-bold text-navy-900 dark:text-navy-50 tracking-editorial">
+                Engineering Highlights &amp; Reliability
+              </h2>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs leading-relaxed">
+                <div class="p-6 rounded-2xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark space-y-3">
+                  <div class="flex items-center gap-2 font-bold font-mono uppercase tracking-caps text-navy-900 dark:text-white">
+                    <CheckCircle2 class="w-4 h-4 text-emerald-600" />
+                    <span>Dual-Channel HTTPS Email Engine</span>
+                  </div>
+                  <p class="text-navy-700 dark:text-navy-300">
+                    Bypasses cloud free-tier SMTP port blocks (25, 465, 587) by routing transactional booking emails through Resend and Brevo REST APIs over HTTPS Port 443 with a 5-second fail-fast timeout.
+                  </p>
+                </div>
+
+                <div class="p-6 rounded-2xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark space-y-3">
+                  <div class="flex items-center gap-2 font-bold font-mono uppercase tracking-caps text-navy-900 dark:text-white">
+                    <CheckCircle2 class="w-4 h-4 text-emerald-600" />
+                    <span>60 Automated Tests (224 Assertions)</span>
+                  </div>
+                  <p class="text-navy-700 dark:text-navy-300">
+                    Comprehensive automated feature suite covering authentication lifecycles, role isolation, booking validation, multi-image gallery uploads, soft-delete trash recovery, and public API integrity.
+                  </p>
+                </div>
+
+                <div class="p-6 rounded-2xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark space-y-3">
+                  <div class="flex items-center gap-2 font-bold font-mono uppercase tracking-caps text-navy-900 dark:text-white">
+                    <CheckCircle2 class="w-4 h-4 text-emerald-600" />
+                    <span>Multiples-of-3 Exhibition Grid &amp; Lightbox</span>
+                  </div>
+                  <p class="text-navy-700 dark:text-navy-300">
+                    Curated in multiples of 3 so the 3-column desktop layout never leaves awkward orphan gaps, paired with a full-resolution keyboard-navigable lightbox modal.
+                  </p>
+                </div>
+
+                <div class="p-6 rounded-2xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark space-y-3">
+                  <div class="flex items-center gap-2 font-bold font-mono uppercase tracking-caps text-navy-900 dark:text-white">
+                    <CheckCircle2 class="w-4 h-4 text-emerald-600" />
+                    <span>Editorial Error Recovery (error.vue)</span>
+                  </div>
+                  <p class="text-navy-700 dark:text-navy-300">
+                    Custom Nuxt 3 error screen styled with a 35mm framing motif (<em>"Out of Frame"</em>) and a one-click return path to the exhibition gallery.
+                  </p>
+                </div>
+              </div>
+            </section>
           </div>
-        </section>
-
-        <!-- Technical Highlights & Innovations -->
-        <section class="space-y-6 pt-6 border-t border-hairline-light dark:border-hairline-dark">
-          <h2 class="text-2xl font-bold text-navy-900 dark:text-navy-50 tracking-editorial">
-            Sorotan Rekayasa & Ketahanan Teknis
-          </h2>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs leading-relaxed">
-            <div class="p-6 rounded-2xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark space-y-3">
-              <div class="flex items-center gap-2 font-bold font-mono uppercase tracking-caps text-navy-900 dark:text-white">
-                <CheckCircle2 class="w-4 h-4 text-emerald-600" />
-                <span>Dual-Channel HTTPS Email Engine</span>
-              </div>
-              <p class="text-navy-700 dark:text-navy-300">
-                Mengatasi firewall Render Free Tier yang memblokir port SMTP tradisional (25, 465, 587) dengan mengimplementasikan driver Resend & Brevo REST API melalui HTTPS Port 443. Dilengkapi *fail-fast socket timeout* 5 detik untuk mencegah fatal hanging.
-              </p>
-            </div>
-
-            <div class="p-6 rounded-2xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark space-y-3">
-              <div class="flex items-center gap-2 font-bold font-mono uppercase tracking-caps text-navy-900 dark:text-white">
-                <CheckCircle2 class="w-4 h-4 text-emerald-600" />
-                <span>60 Automated Tests (224 Assertions)</span>
-              </div>
-              <p class="text-navy-700 dark:text-navy-300">
-                Pengujian otomatis menyeluruh via Pest/PHPUnit mencakup siklus hidup autentikasi, isolasi hak akses, validasi pemesanan, append multi-image gallery, sistem soft-delete tempat sampah, dan integritas API publik.
-              </p>
-            </div>
-
-            <div class="p-6 rounded-2xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark space-y-3">
-              <div class="flex items-center gap-2 font-bold font-mono uppercase tracking-caps text-navy-900 dark:text-white">
-                <CheckCircle2 class="w-4 h-4 text-emerald-600" />
-                <span>Multiples of 3 Exhibition Grid & Lightbox</span>
-              </div>
-              <p class="text-navy-700 dark:text-navy-300">
-                Tata letak galeri foto diatur seimbang dalam kelipatan 3 agar tata letak desktop 3 kolom tidak menyisakan ruang kosong canggung di baris terakhir. Halaman detail `/works/[slug]` menyertakan modal Lightbox resolusi penuh dengan navigasi keyboard (`Esc`, `ArrowLeft`, `ArrowRight`).
-              </p>
-            </div>
-
-            <div class="p-6 rounded-2xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark space-y-3">
-              <div class="flex items-center gap-2 font-bold font-mono uppercase tracking-caps text-navy-900 dark:text-white">
-                <CheckCircle2 class="w-4 h-4 text-emerald-600" />
-                <span>Editorial Error Recovery (error.vue)</span>
-              </div>
-              <p class="text-navy-700 dark:text-navy-300">
-                Halaman penanganan error kustom Nuxt 3 berkonsep editorial (*"Out of Frame"*) dengan watermark framing 35mm, bebas dari halaman default error framework yang kaku, dilengkapi tombol pemulihan 1-klik menuju galeri pameran.
-              </p>
-            </div>
-          </div>
-        </section>
-
+        </div>
       </div>
 
-      <!-- Conversion / Lead Generation Section (Bottom Banner) -->
-      <div class="p-8 sm:p-12 rounded-3xl border border-hairline-light dark:border-hairline-dark bg-gradient-to-br from-surface-light via-canvas-light to-surface-light dark:from-surface-dark dark:via-canvas-dark dark:to-surface-dark shadow-sm space-y-6">
+      <!-- Bottom Consultation Banner -->
+      <div class="p-8 sm:p-12 rounded-3xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark shadow-sm space-y-6">
         <div class="max-w-3xl space-y-3">
           <span class="font-mono text-xs uppercase tracking-caps text-navy-500 font-bold block">
-            [ Ingin Membangun Platform Serupa? ]
+            [ Need a Similar Platform? ]
           </span>
           <h2 class="text-2xl sm:text-4xl font-bold text-navy-900 dark:text-navy-50 tracking-editorial leading-tight">
-            Punya portofolio kreatif atau alur bisnis yang ingin diotomatisasi tanpa beban biaya server?
+            Want a fast, custom portfolio or booking system without heavy monthly server costs?
           </h2>
           <p class="text-sm sm:text-base text-navy-700/80 dark:text-navy-300/80 leading-relaxed font-normal">
-            Dari fotografer independen hingga bisnis skala menengah, saya membantu Anda merekayasa aplikasi web kustom yang estetis, cepat, aman, dan dirancang hemat biaya jangka panjang.
+            Awanbeo builds tailored web platforms that are clean, fast, and cost-effective for creative studios and growing businesses.
           </p>
         </div>
 
         <div class="flex flex-wrap items-center gap-4 pt-2 text-xs font-mono">
           <a
-            href="https://wa.me/6285183310065?text=Halo%20Awan,%20saya%20melihat%20studi%20kasus%20Jeff%20Lee%20Photography%20dan%20tertarik%20konsultasi%20sistem%20serupa."
+            href="https://wa.me/6285183310065?text=Halo%20Awanbeo,%20saya%20melihat%20studi%20kasus%20Jef%20Lee%20Photography%20dan%20tertarik%20konsultasi%20sistem%20serupa."
             target="_blank"
             rel="noopener noreferrer"
             class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-navy-900 text-white dark:bg-white dark:text-navy-950 font-medium hover:bg-navy-800 dark:hover:bg-navy-100 transition-colors shadow-sm"
           >
-            <span>Konsultasi Proyek via WhatsApp</span>
+            <span>Discuss via WhatsApp</span>
             <ArrowUpRight class="w-4 h-4 stroke-[1.5]" />
           </a>
 
           <a
-            href="mailto:irawanyodi10@gmail.com?subject=Inquiry%20Sistem%20Website%20Portofolio"
+            href="mailto:irawanyodi10@gmail.com?subject=Inquiry%20Custom%20Portfolio%20Website"
             class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl border border-hairline-light dark:border-hairline-dark text-navy-700 dark:text-navy-300 hover:text-navy-950 dark:hover:text-white transition-colors"
           >
-            <span>Kirim Surat Elektronik</span>
+            <span>Send Email</span>
             <ExternalLink class="w-4 h-4 stroke-[1.5]" />
           </a>
         </div>
@@ -555,3 +571,16 @@ useHead({
     </div>
   </div>
 </template>
+
+<style scoped>
+.doc-tab[aria-selected='true'] {
+  @apply text-navy-950 dark:text-white font-semibold;
+}
+
+.doc-tab[aria-selected='true']::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  border-block-end: 2px solid currentColor;
+}
+</style>

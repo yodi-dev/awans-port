@@ -7,10 +7,10 @@ const { data: posts } = await useAsyncData('blog', () =>
 )
 
 useSeoMeta({
-  title: 'Jurnal & Catatan Digitalisasi | Yodi Irawan (Awan)',
-  description: 'Esai, panduan tata kelola sistem sekolah, digitalisasi desa, serta catatan teknis rekayasa web oleh Yodi Irawan (Awan).',
-  ogTitle: 'Jurnal & Catatan Digitalisasi | Yodi Irawan (Awan)',
-  ogDescription: 'Esai, panduan tata kelola sistem sekolah, digitalisasi desa, serta catatan teknis rekayasa web oleh Yodi Irawan (Awan).',
+  title: 'Jurnal & Catatan Digitalisasi | Awanbeo',
+  description: 'Esai, panduan tata kelola sistem sekolah, digitalisasi desa, serta catatan teknis rekayasa web oleh Awanbeo.',
+  ogTitle: 'Jurnal & Catatan Digitalisasi | Awanbeo',
+  ogDescription: 'Esai, panduan tata kelola sistem sekolah, digitalisasi desa, serta catatan teknis rekayasa web oleh Awanbeo.',
   ogUrl: 'https://awanbeo.my.id/blog',
   ogImage: 'https://awanbeo.my.id/og-image.png',
   twitterCard: 'summary_large_image',

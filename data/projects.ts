@@ -1,10 +1,73 @@
+export interface ProjectGuideStep {
+  title: string
+  description: string
+  tips?: string
+}
+
+export interface ProjectFaqItem {
+  question: string
+  answer: string
+}
+
+export interface ProjectGuide {
+  intro: string
+  quickStartNote?: string
+  steps: ProjectGuideStep[]
+  faq?: ProjectFaqItem[]
+}
+
+export interface ProjectPackage {
+  name: string
+  price: string
+  eta: string
+  description: string
+  features: string[]
+  revisions: string
+  highlighted?: boolean
+}
+
+export interface ProjectTheme {
+  name: string
+  description: string
+  palette: string[]
+  previewImage?: string
+  demoUrl?: string
+  status: 'Tersedia' | 'Segera Hadir'
+}
+
+export interface ProjectModule {
+  code: string
+  title: string
+  status: 'Live Preview' | 'Demo Soon' | 'Active'
+  description: string
+  url?: string
+  urlLabel?: string
+}
+
+export interface ProjectSeo {
+  title?: string
+  description?: string
+  ogImage?: string
+  ogImageAlt?: string
+  locale?: string
+}
+
+export type ProjectCategory =
+  | 'Produk Digital'
+  | 'Bisnis & UMKM'
+  | 'Pendidikan & Sekolah'
+  | 'Layanan & Institusi Daerah'
+
 export interface Project {
   id: string
   title: string
   subtitle: string
-  category: 'Pendidikan & Sekolah' | 'Layanan & Institusi Daerah' | 'Bisnis & UMKM'
+  category: ProjectCategory
   badge: string
-  banner: string
+  featured: boolean
+  status: 'Digunakan Aktif' | 'Live Demo' | 'Implementasi Klien' | 'Segera Hadir'
+  year: string
+  banner?: string
   clientView: {
     targetAudience: string
     problem: string
@@ -22,91 +85,301 @@ export interface Project {
     docs?: string
   }
   screenshots: string[]
+  guide?: ProjectGuide
+  themes?: ProjectTheme[]
+  modules?: ProjectModule[]
+  pricing?: ProjectPackage[]
+  orderFormUrl?: string
+  seo?: ProjectSeo
 }
 
 export const projects: Project[] = [
   {
-    id: 'sipensi-skagata',
-    title: 'Sipensi Skagata',
-    subtitle: 'Sistem informasi presensi dan piket KBM untuk mahasiswa PK, PPL, dan Guru Tidak Tetap',
-    category: 'Pendidikan & Sekolah',
-    badge: 'Adopsi Menyeluruh Sekolah',
-    banner: '/images/perpus/banner.png',
+    id: 'kasiry',
+    title: 'Kasiry by Awanbeo',
+    subtitle: 'Aplikasi kasir warung pintar, konter pulsa/PLN, & buku utang digital (PWA 100% Offline-First)',
+    category: 'Produk Digital',
+    badge: 'Produk Utama · PWA Offline',
+    featured: true,
+    status: 'Digunakan Aktif',
+    year: '2026',
+    banner: '/images/og/kasiry.png',
     clientView: {
-      targetAudience: 'SMK Negeri 3 Yogyakarta, Mahasiswa Praktikan (PK & PPG), dan Guru Tidak Tetap',
-      problem: 'Pencatatan presensi manual praktikan dan guru pembimbing KBM sering tercecer, rawan manipulasi jam hadir, dan menyulitkan pihak sekolah saat menyusun laporan kedinasan bulanan.',
-      solution: 'Sistem presensi digital berbasis geofencing GPS real-time dan dokumentasi piket KBM otomatis. Awalnya diuji coba di Jurusan Informatika, pihak sekolah kemudian memperluas penggunaannya ke seluruh jurusan di SMKN 3 Yogyakarta.',
+      targetAudience: 'Warung Kelontong, Toko Ritel UMKM, Konter Pulsa & Agen Tarik Tunai/Transfer',
+      problem: 'Banyak pemilik warung dan UMKM enggan memakai aplikasi kasir karena wajib login/daftar akun rumit, butuh koneksi internet stabil, terbebani biaya langganan bulanan, serta tidak mencakup pencatatan khas warung seperti buku utang, tarik tunai, dan 5 kantong dana usaha.',
+      solution: 'Aplikasi kasir PWA (Progressive Web App) tanpa dinding login (Zero Login Wall) yang langsung siap transaksi dalam hitungan detik, 100% berjalan offline di perangkat dengan penyimpanan IndexedDB lokal, serta mendukung cadangan cloud gratis Rp 0 ke Google Drive & Google Sheets.',
       keyBenefits: [
-        'Penegakan radius presensi GPS Geofencing (Formula Haversine) di area sekolah',
-        'Dokumentasi piket KBM otomatis dengan kompresi gambar sisi klien & watermark kedinasan',
-        'Laporan bulanan siap cetak berkop resmi dinas SMKN 3 Yogyakarta dan ekspor Excel',
-        'Adopsi organik sukses dari satu jurusan meluas ke seluruh jurusan sekolah'
+        'Zero Login Wall & 100% Offline-First: buka web langsung jualan tanpa internet maupun biaya langganan',
+        '300 katalog awal barang warung populer Indonesia siap isi harga cepat, plus dukungan scanner barcode USB/OTG & kamera HP',
+        'Multi-Harga cerdas (Ecer, Grosir otomatis berdasar Min. Qty, & Agen) serta pembayaran Tunai, QRIS, dan Buku Utang/Bon',
+        'Layanan Konter & Keuangan Terpadu: Tarik Tunai/Transfer, Pulsa & Token PLN, Buka/Tutup Shift, dan 5 Kantong Dana Toko',
+        'Cetak struk thermal 58mm/80mm via Bluetooth BLE, USB OTG, Serial COM, atau printer biasa, plus ekspor Excel 10-sheet'
       ]
     },
     techView: {
-      stack: ['CodeIgniter 4', 'PHP 8.2', 'MySQL', 'Leaflet.js', 'HTML5 Canvas'],
-      architecture: 'Solo Developer. Modular MVC Architecture dengan Geofencing Engine, Dynamic School Schedule Sync, dan 44 Automated Integration Tests (100% Pass).',
+      stack: ['Vue 3.5', 'Vite 8', 'Tailwind CSS v4', 'Dexie 4 (IndexedDB)', 'Workbox PWA', 'SheetJS'],
+      architecture: 'Offline-First PWA dengan Dual-Layout Adaptif (Mobile Thumb-Zone & Desktop Bento Workstation), penyimpanan lokal IndexedDB schema v8 (jendela aktif 90 hari + arsip tahunan), serta sinkronisasi dua arah ke Google Drive & Sheets.',
       technicalHighlights: [
-        '44 automated tests mencakup proteksi peran, sanitasi XSS/SQL Injection, dan toleransi darurat',
-        'Peta Leaflet.js interaktif untuk kalibrasi radius geofence (10m - 1000m) admin',
-        'Kompresi kamera sisi klien via HTML5 Canvas menghemat kuota dan memori server'
+        '64 skenario automated test (11 suite Vitest + fake-indexeddb + happy-dom) mencakup migrasi DB v1–v8, pricing, 5 kantong dana, dan printer',
+        'ESC/POS Thermal Printer engine universal: Web Bluetooth, WebUSB, Web Serial COM, dan fallback hidden iframe @page',
+        'Hybrid Barcode Scanner menggabungkan hardware HID keyboard listener global + kamera @zxing/library & BarcodeDetector native',
+        'Skalabilitas multi-tahun dengan shallowRef 90-hari aktif dan fitur Arsip Data Tahunan ke JSON + Google Drive'
       ]
     },
     links: {
-      github: 'https://github.com/yodi-dev/sipensi-skagata'
+      demo: 'https://kasiry.awanbeo.my.id/'
     },
     screenshots: [
-      '/images/perpus/banner.png',
-      '/images/perpus/ss1.png',
-      '/images/perpus/ss2.png'
+      '/images/kasiry/banner.png'
+    ],
+    guide: {
+      intro: 'Kasiry dirancang agar bisa langsung dipakai berjualan dalam 1 menit tanpa perlu membuat akun. Semua data tersimpan aman di perangkat Anda sendiri.',
+      quickStartNote: 'Buka https://kasiry.awanbeo.my.id/ di Chrome/Edge (HP Android atau Laptop), lalu pilih "Install App" atau "Tambahkan ke Layar Utama" agar bisa berjalan penuh layaknya aplikasi native tanpa internet.',
+      steps: [
+        {
+          title: '1. Langsung Transaksi atau Sesuaikan Profil Toko',
+          description: 'Saat pertama dibuka, Warung Kasiry sudah menyediakan 300 nama barang populer warung dengan harga Rp 0. Anda bisa langsung mengetuk barang di kasa untuk mengisi harganya sekali saja, atau masuk ke menu Kelola Barang untuk mengisi harga secara massal.',
+          tips: 'Jika ingin memulai dari nol tanpa 300 katalog bawaan, buka Pengaturan → klik "Mulai Toko Kosong".'
+        },
+        {
+          title: '2. Gunakan Barcode Scanner atau Pencarian Cepat',
+          description: 'Tekan tombol "/" di keyboard (atau tap kolom cari di HP) untuk mencari barang. Jika memiliki scanner barcode USB/Bluetooth OTG, cukup arahkan dan scan langsung; barang baru yang belum terdaftar akan otomatis memunculkan modal input kilat.',
+          tips: 'Di desktop, tekan tombol F2 untuk langsung membuka layar Pembayaran.'
+        },
+        {
+          title: '3. Pilih Metode Bayar: Tunai, QRIS, atau Buku Utang',
+          description: 'Untuk pelanggan umum, gunakan Tunai atau QRIS. Untuk pelanggan langganan yang mencatat bon/cicilan, pilih atau daftarkan nama pelanggan terlebih dahulu agar sisa tagihan masuk ke Buku Utang.',
+          tips: 'Akun "Umum" otomatis dilindungi agar tidak bisa dipakai mencatat utang.'
+        },
+        {
+          title: '4. Buka/Tutup Shift & Pantau 5 Kantong Keuangan',
+          description: 'Aktifkan Shift di awal hari dengan mengisi modal awal laci. Di akhir hari, gunakan Tutup Shift untuk mencocokkan uang fisik laci dengan catatan sistem dan kirim laporannya ke WhatsApp.',
+          tips: 'Gunakan menu Keuangan untuk memantau saldo terpisah antara Uang Laci, Uang Kas, Rekening/QRIS, Tabungan, dan Saldo Pihak Ketiga (Pulsa/PLN).'
+        },
+        {
+          title: '5. Hubungkan Printer Thermal & Cadangan Google Cloud',
+          description: 'Buka Pengaturan → Tab Printer untuk menyambungkan printer thermal 58mm/80mm (Bluetooth/USB) dan melakukan Tes Cetak. Aktifkan sinkronisasi Google Drive & Sheets di menu Sistem agar data aman jika perangkat berganti.',
+          tips: 'Cadangan Google Cloud berjalan dengan biaya Rp 0 menggunakan akun Google pribadi Anda.'
+        }
+      ],
+      faq: [
+        {
+          question: 'Apakah data transaksi hilang jika internet mati atau browser ditutup?',
+          answer: 'Tidak. Seluruh data disimpan secara lokal di IndexedDB browser dengan persistent storage, sehingga tetap aman meski offline atau tab ditutup.'
+        },
+        {
+          question: 'Apakah ada biaya langganan bulanan?',
+          answer: 'Tidak ada. Kasiry gratis digunakan secara mandiri tanpa biaya sewa server maupun potongan komisi transaksi.'
+        },
+        {
+          question: 'Printer thermal apa saja yang didukung?',
+          answer: 'Mendukung printer thermal 58mm dan 80mm melalui Web Bluetooth (Android/PC), WebUSB (kabel OTG/PC), Web Serial, serta printer OS biasa lewat dialog cetak browser.'
+        }
+      ]
+    }
+  },
+  {
+    id: 'undangy',
+    title: 'Undangy by Awanbeo',
+    subtitle: 'Klik. Bagikan. Rayakan. Layanan & template undangan digital berbasis web yang personal, elegan, dan bebas ribet',
+    category: 'Produk Digital',
+    badge: 'Template & Layanan Undangan',
+    featured: true,
+    status: 'Digunakan Aktif',
+    year: '2026',
+    banner: '/images/og/undangy.png',
+    clientView: {
+      targetAudience: 'Calon Pengantin, Keluarga Penyelenggara Acara, & Event Organizer',
+      problem: 'Banyak undangan digital terasa kaku, penuh iklan/watermark, atau membatasi jumlah link tamu. Berawal dari proyek perdana untuk sahabat (undangan-reza) dan berkembang ke proyek komersial pertama (undangy-ella-yono), lahirlah sistem template Undangy Starter.',
+      solution: 'Undangan digital berbasis web modern (Nuxt 3 + Tailwind CSS) yang dikemas dalam arsitektur template modular. Tamu cukup klik tautan personal (?to=Nama+Tamu), membaca detail acara, mengirim ucapan/RSVP, dan membuka lokasi Google Maps dengan cepat di HP.',
+      keyBenefits: [
+        'Tautan personal otomatis per nama tamu (?to=Nama+Tamu) dengan pratinjau WhatsApp (OG Meta) yang rapi',
+        'Fitur lengkap sesuai kebutuhan: Countdown Hari H, Peta Google Maps, Galeri Foto, Love Story, Digital Gift, & Musik Latar',
+        'Evolusi teruji di lapangan: dari proyek perdana undangan-reza hingga implementasi berbayar undangy-ella-yono',
+        'Tanpa batas jumlah sebar tautan dan bebas iklan pihak ketiga'
+      ]
+    },
+    techView: {
+      stack: ['Nuxt 3', 'Vue 3', 'Tailwind CSS', 'Supabase', 'Splide.js', 'AOS'],
+      architecture: 'Modular Starter Architecture (undangy-starter): memisahkan komponen inti (shared/ seperti AudioPlayer & composables useGuest) dari folder tema (themes/maroon) serta konfigurasi terpusat di data/invitation.ts.',
+      technicalHighlights: [
+        'Dynamic Open Graph & Meta Title per nama tamu undangan saat dibagikan ke WhatsApp',
+        'Buku tamu & ucapan digital berbasis Supabase (untuk demo publik & arsip, data ucapan klien dijaga privasinya dan tidak diekspos mentah)',
+        'Optimasi aset WebP, Google Fonts preload/swap, dan galeri foto interaktif dengan vue-easy-lightbox'
+      ]
+    },
+    links: {
+      demo: 'https://undangy-ella-yono.vercel.app'
+    },
+    orderFormUrl: 'https://docs.google.com/forms/d/e/1FAIpQLSdjaZyjCx4FnpPk14gJi9Cg1Jk-5GFq4NE3lc3_mXLc77hvPA/viewform?usp=header',
+    screenshots: [
+      '/images/undangy/banner.jpg',
+      '/images/undangy/landing.webp',
+      '/images/undangy/ivory-cover.webp',
+      '/images/undangy/countdown.webp'
+    ],
+    themes: [
+      {
+        name: 'Maroon Elegance',
+        description: 'Nuansa burgundy/maroon yang hangat, formal, dan berkelas dengan tipografi klasik.',
+        palette: ['#2A0D14', '#5B1A26', '#F8F4F3'],
+        previewImage: '/images/undangy/landing.webp',
+        demoUrl: 'https://undangy-ella-yono.vercel.app',
+        status: 'Tersedia'
+      },
+      {
+        name: 'Warm Ivory',
+        description: 'Nuansa krem lembut & emas hangat yang romantis, ringan, dan cocok untuk acara intim maupun outdoor.',
+        palette: ['#EEE9DF', '#403C32', '#E8DECB'],
+        previewImage: '/images/undangy/ivory-cover.webp',
+        demoUrl: 'https://undangy-okta-anto.vercel.app/',
+        status: 'Tersedia'
+      },
+      {
+        name: 'Katalog Tema Lainnya',
+        description: 'Koleksi tema tambahan sedang dalam pengembangan. Untuk Paket Sultan, desain bisa dibuat 100% custom dari nol.',
+        palette: ['#1B2C45', '#4874A8', '#F0F4F9'],
+        status: 'Segera Hadir'
+      }
+    ],
+    guide: {
+      intro: 'Undangy by Awanbeo hadir sebagai layanan pembuatan undangan digital siap pakai maupun kustom penuh. Anda cukup memilih paket, mengirimkan data acara, dan tautan undangan siap disebar dalam 2–7 hari kerja sesuai paket.',
+      quickStartNote: 'Contoh nyata Tema Maroon dapat dilihat melalui tombol Live Demo. Data ucapan/RSVP klien asli dilindungi privasinya dan disiapkan agar tidak bergantung pada database gratis yang mudah suspend.',
+      steps: [
+        {
+          title: '1. Pilih Paket & Tema Undangan',
+          description: 'Tentukan paket yang sesuai kebutuhan acara Anda: Paket Hemat (ilustrasi simpel), Paket Pas (foto galeri, musik, buku tamu & amplop digital), atau Paket Sultan (100% desain kustom & video pre-wedding).'
+        },
+        {
+          title: '2. Kirim Data Mempelai, Jadwal, & Foto via Form',
+          description: 'Isi formulir data undangan (nama mempelai, nama orang tua, jadwal & link Google Maps acara, pilihan lagu, serta unggah foto) melalui Google Form resmi Undangy agar data tersusun rapi tanpa salah ketik.'
+        },
+        {
+          title: '3. Pratinjau & Revisi Desain',
+          description: 'Tim Awanbeo akan mengirimkan tautan pratinjau agar Anda bisa mengecek teks, tata letak, musik, dan tampilan di HP sebelum disebarkan.'
+        },
+        {
+          title: '4. Sebar Tautan Personal ke Daftar Tamu',
+          description: 'Tambahkan parameter ?to=Nama+Tamu di ujung tautan (misalnya ?to=Budi+Santoso) agar nama tamu tampil langsung di sampul depan undangan saat dibuka.',
+          tips: 'Kami juga menyediakan panduan format pesan WhatsApp siap salin untuk memudahkan penyebaran ke grup keluarga dan kerabat.'
+        }
+      ],
+      faq: [
+        {
+          question: 'Berapa lama proses pengerjaan undangan?',
+          answer: 'Paket Hemat siap dalam 2–3 hari kerja, Paket Pas dalam 3–5 hari kerja, dan Paket Sultan (desain kustom penuh) dalam 5–7 hari kerja setelah seluruh data dan foto diterima.'
+        },
+        {
+          question: 'Apakah jumlah tamu yang bisa diundang dibatasi?',
+          answer: 'Tidak dibatasi. Anda bebas membagikan tautan personal ke sebanyak mungkin tamu undangan tanpa biaya tambahan.'
+        },
+        {
+          question: 'Bagaimana dengan revisi jika ada perubahan jadwal atau typo?',
+          answer: 'Setiap paket sudah termasuk jatah revisi (1x untuk Paket Hemat, 2x untuk Paket Pas, dan 3x termasuk layout untuk Paket Sultan).'
+        }
+      ]
+    },
+    pricing: [
+      {
+        name: 'Paket HEMAT',
+        price: 'Rp 50K',
+        eta: 'Siap 2–3 Hari',
+        description: 'Pilihan cerdas untuk undangan yang simpel namun tetap elegan.',
+        features: [
+          'Pilihan tema tersedia: Maroon Elegance atau Warm Ivory',
+          'Visual menggunakan ilustrasi cantik (Tanpa Foto)',
+          'Informasi Mempelai & Detail Acara (Maks. 2 Acara)',
+          'Navigasi Lokasi (Google Maps) & Countdown Timer',
+          'RSVP (Konfirmasi Kehadiran) via tombol WhatsApp'
+        ],
+        revisions: 'Maksimal 1x revisi minor (teks/typo)'
+      },
+      {
+        name: 'Paket PAS',
+        price: 'Rp 150K',
+        eta: 'Siap 3–5 Hari',
+        description: 'Fiturnya lengkap, harganya masuk akal. Paling pas untuk sebagian besar acara!',
+        highlighted: true,
+        features: [
+          'Semua fitur Paket Hemat + Pilihan tema siap pakai (Maroon Elegance / Warm Ivory)',
+          'Galeri Foto (Maksimal 10 Foto) & Cover Foto',
+          'Background Music (Lagu bisa request)',
+          'Buku Tamu / Kolom Ucapan Digital & Love Story',
+          'Fitur Digital Gift (Amplop/kado digital via QRIS/Rekening)'
+        ],
+        revisions: 'Maksimal 2x revisi minor'
+      },
+      {
+        name: 'Paket SULTAN',
+        price: 'Rp 350K',
+        eta: 'Siap 5–7 Hari',
+        description: 'Undangan eksklusif didesain 100% custom dari nol untuk mewujudkan imajinasimu.',
+        features: [
+          'Semua fitur Paket Pas + 100% Custom Design dari nol',
+          'Layout bebas, jumlah foto fleksibel + Video Pre-Wedding',
+          'Animasi khusus yang lebih smooth & interaktif',
+          'Info Multi-Event tak terbatas (Pengajian, Siraman, Akad, Resepsi)',
+          'Kolom "Turut Mengundang" & Denah Custom / Patokan Jalan'
+        ],
+        revisions: 'Maksimal 3x revisi (termasuk layout/desain)'
+      }
     ]
   },
   {
-    id: 'sibenka-skagata',
-    title: 'Sibenka Skagata',
-    subtitle: 'Pencatatan inventaris digital dan sirkulasi peminjaman alat bengkel kejuruan SMK',
-    category: 'Pendidikan & Sekolah',
-    badge: 'Lead Developer',
-    banner: '/images/sibenka/pinjam.jpg',
+    id: 'pesany',
+    title: 'Pesany by Awanbeo',
+    subtitle: 'Sistem pemesanan & katalog digital praktis untuk membantu UMKM menerima order pelanggan lebih rapi',
+    category: 'Produk Digital',
+    badge: 'Coming Soon',
+    featured: false,
+    status: 'Segera Hadir',
+    year: '2026',
+    banner: '/images/og/pesany.png',
     clientView: {
-      targetAudience: 'SMK Negeri 3 Yogyakarta (Seluruh Bengkel & Laboratorium Kejuruan)',
-      problem: 'Peralatan praktik kejuruan sering tertukar atau hilang, sirkulasi peminjaman alat antar-bengkel tidak terdokumentasi rapi, dan pelaporan kondisi alat rusak memakan waktu lama.',
-      solution: 'Sistem inventarisasi aset digital dan manajemen sirkulasi alat praktik bertingkat dengan alur persetujuan toolman dan rekap kartu stok otomatis.',
+      targetAudience: 'UMKM Kuliner, Toko Lokal, & Pelaku Usaha Jasa',
+      problem: 'Pesanan yang masuk lewat chat sering tercecer, format pesanan tidak seragam, dan pemilik usaha kesulitan merekap order harian secara rapi.',
+      solution: 'Platform pemesanan digital mandiri dari Awanbeo yang merapikan alur katalog produk, keranjang pesanan, dan pengiriman ringkasan order langsung ke pemilik usaha.',
       keyBenefits: [
-        'Pelacakan lokasi dan status ketersediaan alat di setiap bengkel secara akurat',
-        'Alur peminjaman & pengembalian tertib dengan bukti tanda terima sistem',
-        'Laporan mutasi alat, inventaris rusak, dan kartu barang siap ekspor berkala',
-        'Meminimalisir kerugian anggaran sekolah akibat alat praktik yang hilang'
+        'Katalog produk ringan yang mudah diakses pelanggan dari tautan langsung',
+        'Format rekap pesanan otomatis yang jelas dan mengurangi salah catat',
+        'Dirancang ramah pengguna awam tanpa proses instalasi yang rumit'
       ]
     },
     techView: {
-      stack: ['Laravel', 'MySQL', 'Tailwind CSS', 'Blade'],
-      architecture: 'Lead Developer & Client Liaison. Perancangan skema database inventaris multi-bengkel, alur sirkulasi alat bertingkat, dan pengujian keandalan bersama guru kejuruan.',
+      stack: ['Vue / Nuxt', 'Tailwind CSS', 'Web Platform'],
+      architecture: 'Sedang dalam tahap pengembangan aktif di ekosistem Awanbeo.',
       technicalHighlights: [
-        'Relasi database kompleks untuk tracking mutasi aset antar-bengkel kejuruan',
-        'Validasi sirkulasi ketat guna mencegah bentrok data antar-laboratorium',
-        'Hak akses multi-peran: Superadmin, Toolman/Kepala Bengkel, dan Siswa Peminjam'
+        'Dirancang terintegrasi mulus dengan alur kerja UMKM lokal Indonesia',
+        'Detail arsitektur dan panduan penggunaan akan dipublikasikan saat rilis'
       ]
     },
-    links: {
-      github: 'https://github.com/yodi-dev/sibenka-skagata'
-    },
-    screenshots: [
-      '/images/sibenka/pinjam.jpg',
-      '/images/sibenka/kembali.jpg'
-    ]
+    links: {},
+    screenshots: [],
+    guide: {
+      intro: 'Pesany by Awanbeo sedang dalam tahap pengembangan aktif. Halaman ini akan diperbarui dengan live demo serta panduan operasional saat versi publik dirilis.',
+      quickStartNote: 'Tertarik menjadi pengguna awal (early adopter) Pesany? Sampaikan kebutuhan usahamu melalui WhatsApp.',
+      steps: [
+        {
+          title: 'Segera Hadir (Coming Soon)',
+          description: 'Panduan pembuatan katalog, pengaturan format order, dan pengelolaan pesanan pelanggan akan tersedia di sini setelah peluncuran.'
+        }
+      ]
+    }
   },
   {
     id: 'jeff-photography',
-    title: 'Jeff Lee Photography',
+    title: 'Jef Lee Photography',
     subtitle: 'Platform portofolio fotografi editorial & sistem booking headless untuk fotografer profesional Australia',
     category: 'Bisnis & UMKM',
-    badge: 'Klien Internasional',
-    banner: '/images/jeff/preview1.jpeg',
+    badge: 'Web Publik Live · Dashboard Soon',
+    featured: false,
+    status: 'Live Demo',
+    year: '2025',
+    banner: '/images/og/jeff-photography.png',
     clientView: {
-      targetAudience: 'Jeff Lee (Fotografer Australia), Calon Klien Photoshoot Keluarga, Portrait, & Acara',
+      targetAudience: 'Jef Lee (Fotografer Australia), Calon Klien Photoshoot Keluarga, Portrait, & Acara',
       problem: 'Fotografer membutuhkan showcase karya berkelas editorial bernuansa minimalis Jepang dengan 11 kategori pemotretan, form booking langsung dengan notifikasi cepat, serta biaya operasional bulanan nol rupiah (Rp 0).',
-      solution: 'Platform decoupled modern menggabungkan Nuxt 3 frontend ultra-cepat di Cloudflare Pages dengan Laravel 12 Headless CMS di Render, Cloudflare R2 storage permanen, dan TiDB Cloud Serverless.',
+      solution: 'Platform decoupled modern menggabungkan Nuxt 3 frontend ultra-cepat di Cloudflare Pages (web publik sudah dapat diakses) dengan Laravel 12 Headless CMS di Render, Cloudflare R2 storage permanen, dan TiDB Cloud Serverless (saat ini dalam tahap pembahasan lanjutan sebelum peluncuran penuh).',
       keyBenefits: [
         'Galeri 11 tema terkurasi dengan Lightbox keyboard-friendly & grid seimbang kelipatan 3',
         'Studio Banner 21:9 interaktif dengan Rule-of-Thirds focal point slider',
@@ -124,16 +397,66 @@ export const projects: Project[] = [
       ]
     },
     links: {
-      demo: 'https://portfolio-jeff.pages.dev',
-      github: 'https://github.com/yodi-dev/portfolio-jeff',
+      demo: 'https://jef-lee.pages.dev/',
       docs: '/docs/jeff-photography'
+    },
+    modules: [
+      {
+        code: '01',
+        title: 'Public Portfolio Website',
+        status: 'Live Preview',
+        description: 'Frontend Nuxt 3 SSG di Cloudflare Pages. Menampilkan 11 tema fotografi editorial, galeri lightbox keyboard-friendly, dan formulir booking langsung.',
+        url: 'https://jef-lee.pages.dev/',
+        urlLabel: 'Kunjungi Web Publik'
+      },
+      {
+        code: '02',
+        title: 'Admin Dashboard CMS',
+        status: 'Demo Soon',
+        description: 'Panel manajemen headless Laravel 12 untuk mengelola album, mengatur focal point banner 21:9 (Rule of Thirds), dan memproses booking. Demo publik segera hadir (masih dalam tahap pembahasan klien).'
+      }
+    ],
+    seo: {
+      locale: 'en_AU',
+      ogImage: '/images/og/jeff-photography.png',
+      ogImageAlt: 'Jef Lee Photography — Editorial Portfolio & Booking Platform by Awanbeo'
     },
     screenshots: [
       '/images/jeff/preview1.jpeg',
       '/images/jeff/preview2.jpeg',
       '/images/jeff/preview3.jpeg',
       '/images/jeff/jeff-portrait.jpeg'
-    ]
+    ],
+    guide: {
+      intro: 'This platform consists of two separate applications: the Public Portfolio Website (live on Cloudflare Pages) and the Headless Admin Dashboard CMS (Laravel 12, currently in client discussion before public demo release).',
+      quickStartNote: 'Public Website (Live): https://jef-lee.pages.dev/ · Admin Dashboard Demo: Coming Soon. Full English client handover guide is available on the Documentation page.',
+      steps: [
+        {
+          title: '1. Public Portfolio Website (Live)',
+          description: 'Visitors can browse 11 curated photography categories, open full-resolution lightbox galleries with keyboard navigation, and submit photoshoot booking requests directly.',
+          tips: 'Hosted on Cloudflare Pages for instant global edge delivery.'
+        },
+        {
+          title: '2. Admin Dashboard CMS (Demo Coming Soon)',
+          description: 'Built with Laravel 12 so Jef can independently manage albums, toggle Publish/Highlight status, adjust the 21:9 Studio Banner focal point (Rule of Thirds), and restore deleted items from Trash.',
+          tips: 'Public demo access for the Admin Dashboard is marked Coming Soon while final workflow details are being discussed with the client.'
+        },
+        {
+          title: '3. Booking Notifications & 1-Click WhatsApp',
+          description: 'Every booking submission triggers an HTTPS REST email notification (Resend/Brevo) containing client details and a 1-Click WhatsApp button to start chatting immediately without saving contacts.'
+        }
+      ],
+      faq: [
+        {
+          question: 'Is the public portfolio website live?',
+          answer: 'Yes, the public frontend is live and can be previewed at https://jef-lee.pages.dev/.'
+        },
+        {
+          question: 'Can I try the Admin Dashboard demo?',
+          answer: 'Not yet. The Admin Dashboard CMS is built, but its public demo is currently marked Coming Soon while finalizing requirements with the client.'
+        }
+      ]
+    }
   },
   {
     id: 'pos-habiba-store',
@@ -141,7 +464,10 @@ export const projects: Project[] = [
     subtitle: 'Solusi kasir modern dan manajemen stok real-time untuk toko ritel & UMKM',
     category: 'Bisnis & UMKM',
     badge: 'Point of Sale Mandiri',
-    banner: '/images/shop/banner.png',
+    featured: false,
+    status: 'Live Demo',
+    year: '2024',
+    banner: '/images/og/pos-habiba-store.png',
     clientView: {
       targetAudience: 'Toko Kelontong Modern, Toko Fashion, Distributor/Grosir, & UMKM Ritel',
       problem: 'Pemilik toko kesulitan memantau sisa stok barang, antrean kasir lambat, dan terbebani biaya langganan software kasir bulanan yang memotong margin usaha.',
@@ -174,7 +500,135 @@ export const projects: Project[] = [
       '/images/shop/ss5.png',
       '/images/shop/ss6.png',
       '/images/shop/ss7.png'
-    ]
+    ],
+    guide: {
+      intro: 'Aplikasi POS berbasis web untuk operasional kasir toko ritel dengan pembaruan stok real-time.',
+      steps: [
+        {
+          title: '1. Kelola Master Produk & Stok Awal',
+          description: 'Tambahkan kategori, harga beli, harga jual, dan jumlah stok minimum agar sistem dapat memberikan peringatan saat stok menipis.'
+        },
+        {
+          title: '2. Layani Transaksi di Halaman Kasir',
+          description: 'Pilih produk ke keranjang, atur jumlah/diskon, lalu selesaikan pembayaran untuk mencatat transaksi dan memotong stok secara otomatis.'
+        },
+        {
+          title: '3. Pantau Laporan Penjualan Harian',
+          description: 'Buka menu laporan untuk melihat omzet harian, laba kotor, dan daftar produk paling laris.'
+        }
+      ]
+    }
+  },
+  {
+    id: 'sipensi-skagata',
+    title: 'Sipensi Skagata',
+    subtitle: 'Sistem informasi presensi dan piket KBM untuk mahasiswa PK, PPL, dan Guru Tidak Tetap',
+    category: 'Pendidikan & Sekolah',
+    badge: 'Adopsi Menyeluruh Sekolah',
+    featured: false,
+    status: 'Implementasi Klien',
+    year: '2024',
+    banner: '/images/og/sipensi-skagata.png',
+    clientView: {
+      targetAudience: 'SMK Negeri 3 Yogyakarta, Mahasiswa Praktikan (PK & PPG), dan Guru Tidak Tetap',
+      problem: 'Pencatatan presensi manual praktikan dan guru pembimbing KBM sering tercecer, rawan manipulasi jam hadir, dan menyulitkan pihak sekolah saat menyusun laporan kedinasan bulanan.',
+      solution: 'Sistem presensi digital berbasis geofencing GPS real-time dan dokumentasi piket KBM otomatis. Awalnya diuji coba di Jurusan Informatika, pihak sekolah kemudian memperluas penggunaannya ke seluruh jurusan di SMKN 3 Yogyakarta.',
+      keyBenefits: [
+        'Penegakan radius presensi GPS Geofencing (Formula Haversine) di area sekolah',
+        'Dokumentasi piket KBM otomatis dengan kompresi gambar sisi klien & watermark kedinasan',
+        'Laporan bulanan siap cetak berkop resmi dinas SMKN 3 Yogyakarta dan ekspor Excel',
+        'Adopsi organik sukses dari satu jurusan meluas ke seluruh jurusan sekolah'
+      ]
+    },
+    techView: {
+      stack: ['CodeIgniter 4', 'PHP 8.2', 'MySQL', 'Leaflet.js', 'HTML5 Canvas'],
+      architecture: 'Solo Developer. Modular MVC Architecture dengan Geofencing Engine, Dynamic School Schedule Sync, dan 44 Automated Integration Tests (100% Pass).',
+      technicalHighlights: [
+        '44 automated tests mencakup proteksi peran, sanitasi XSS/SQL Injection, dan toleransi darurat',
+        'Peta Leaflet.js interaktif untuk kalibrasi radius geofence (10m - 1000m) admin',
+        'Kompresi kamera sisi klien via HTML5 Canvas menghemat kuota dan memori server'
+      ]
+    },
+    links: {
+      github: 'https://github.com/yodi-dev/sipensi-skagata'
+    },
+    screenshots: [
+      '/images/perpus/banner.png',
+      '/images/perpus/ss1.png',
+      '/images/perpus/ss2.png'
+    ],
+    guide: {
+      intro: 'Sistem presensi internal sekolah berbasis lokasi GPS untuk memastikan kehadiran praktikan dan guru piket tercatat akurat.',
+      steps: [
+        {
+          title: '1. Kalibrasi Radius Sekolah oleh Admin',
+          description: 'Admin menentukan titik koordinat sekolah dan radius toleransi (10m–1000m) menggunakan peta interaktif Leaflet.js.'
+        },
+        {
+          title: '2. Presensi & Foto Piket KBM',
+          description: 'Pengguna melakukan check-in di dalam radius yang diizinkan dan mengunggah foto dokumentasi yang otomatis dikompresi serta diberi watermark kedinasan.'
+        },
+        {
+          title: '3. Ekspor Laporan Bulanan',
+          description: 'Koordinator dapat mengunduh rekap kehadiran bulanan siap cetak dengan kop resmi sekolah maupun format Excel.'
+        }
+      ]
+    }
+  },
+  {
+    id: 'sibenka-skagata',
+    title: 'Sibenka Skagata',
+    subtitle: 'Pencatatan inventaris digital dan sirkulasi peminjaman alat bengkel kejuruan SMK',
+    category: 'Pendidikan & Sekolah',
+    badge: 'Lead Developer',
+    featured: false,
+    status: 'Implementasi Klien',
+    year: '2024',
+    banner: '/images/og/sibenka-skagata.png',
+    clientView: {
+      targetAudience: 'SMK Negeri 3 Yogyakarta (Seluruh Bengkel & Laboratorium Kejuruan)',
+      problem: 'Peralatan praktik kejuruan sering tertukar atau hilang, sirkulasi peminjaman alat antar-bengkel tidak terdokumentasi rapi, dan pelaporan kondisi alat rusak memakan waktu lama.',
+      solution: 'Sistem inventarisasi aset digital dan manajemen sirkulasi alat praktik bertingkat dengan alur persetujuan toolman dan rekap kartu stok otomatis.',
+      keyBenefits: [
+        'Pelacakan lokasi dan status ketersediaan alat di setiap bengkel secara akurat',
+        'Alur peminjaman & pengembalian tertib dengan bukti tanda terima sistem',
+        'Laporan mutasi alat, inventaris rusak, dan kartu barang siap ekspor berkala',
+        'Meminimalisir kerugian anggaran sekolah akibat alat praktik yang hilang'
+      ]
+    },
+    techView: {
+      stack: ['Laravel', 'MySQL', 'Tailwind CSS', 'Blade'],
+      architecture: 'Lead Developer & Client Liaison. Perancangan skema database inventaris multi-bengkel, alur sirkulasi alat bertingkat, dan pengujian keandalan bersama guru kejuruan.',
+      technicalHighlights: [
+        'Relasi database kompleks untuk tracking mutasi aset antar-bengkel kejuruan',
+        'Validasi sirkulasi ketat guna mencegah bentrok data antar-laboratorium',
+        'Hak akses multi-peran: Superadmin, Toolman/Kepala Bengkel, dan Siswa Peminjam'
+      ]
+    },
+    links: {
+      github: 'https://github.com/yodi-dev/sibenka-skagata'
+    },
+    screenshots: [
+      '/images/sibenka/pinjam.jpg',
+      '/images/sibenka/kembali.jpg'
+    ],
+    guide: {
+      intro: 'Alur digitalisasi peminjaman dan pengembalian alat praktik antar-bengkel kejuruan.',
+      steps: [
+        {
+          title: '1. Pendataan Aset per Bengkel',
+          description: 'Toolman atau kepala bengkel mendaftarkan daftar peralatan, kondisi awal, dan jumlah stok pada masing-masing laboratorium.'
+        },
+        {
+          title: '2. Pengajuan & Persetujuan Peminjaman',
+          description: 'Siswa atau guru mengajukan peminjaman alat, kemudian toolman menyetujui serah terima secara tercatat di sistem.'
+        },
+        {
+          title: '3. Verifikasi Pengembalian & Kondisi Alat',
+          description: 'Saat alat dikembalikan, toolman memeriksa kondisi fisik alat dan sistem memperbarui kartu stok serta riwayat kerusakan secara otomatis.'
+        }
+      ]
+    }
   },
   {
     id: 'sim-klinik',
@@ -182,7 +636,10 @@ export const projects: Project[] = [
     subtitle: 'Sistem manajemen terintegrasi untuk klinik pratama & fasilitas kesehatan daerah',
     category: 'Layanan & Institusi Daerah',
     badge: 'Kesehatan Daerah',
-    banner: '/images/kam/banner.jpg',
+    featured: false,
+    status: 'Implementasi Klien',
+    year: '2023',
+    banner: '/images/og/sim-klinik.png',
     clientView: {
       targetAudience: 'Klinik Pratama, Puskesmas Pembantu, Praktek Bersama Nakes',
       problem: 'Alur antrean berdesakan, berkas rekam medis kertas rawan terselip, dan penghitungan stok obat apotek serta rekap kas harian belum sinkron.',
@@ -215,6 +672,31 @@ export const projects: Project[] = [
       '/images/kam/ss6.png',
       '/images/kam/ss7.png',
       '/images/kam/ss8.png'
-    ]
+    ],
+    guide: {
+      intro: 'Sistem informasi klinik pratama dengan pemisahan peran untuk loket, dokter, apotek, dan kasir.',
+      steps: [
+        {
+          title: '1. Pendaftaran Pasien di Loket',
+          description: 'Resepsionis mencatat data pasien baru/lama dan mengarahkan ke antrean poliklinik tujuan.'
+        },
+        {
+          title: '2. Pemeriksaan & Resep Dokter',
+          description: 'Dokter melihat riwayat rekam medis pasien, mencatat diagnosis/tindakan, dan mengirimkan resep digital ke bagian apotek.'
+        },
+        {
+          title: '3. Penyerahan Obat & Pembayaran Kasir',
+          description: 'Apoteker menyiapkan obat sesuai batch stok yang otomatis terpotong, lalu kasir menyelesaikan tagihan pasien.'
+        }
+      ]
+    }
   }
 ]
+
+export const featuredProjects = projects.filter(
+  (project) => project.featured && Boolean(project.links.demo)
+)
+
+export function getProjectById(id: string): Project | undefined {
+  return projects.find((project) => project.id === id)
+}

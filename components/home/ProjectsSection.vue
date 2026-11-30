@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { projects, type Project } from '~/data/projects'
+import { projects, featuredProjects, type Project } from '~/data/projects'
 import ProjectModal from '~/components/home/ProjectModal.vue'
 import FadeIn from '~/components/common/FadeIn.vue'
-import { ArrowUpRight, Eye, ExternalLink } from '@lucide/vue'
+import { ArrowUpRight, ArrowRight, Eye, ExternalLink, BookOpen } from '@lucide/vue'
 import IconGithub from '~/components/icons/IconGithub.vue'
 
 const selectedProject = ref<Project | null>(null)
@@ -43,10 +43,10 @@ const closeProjectModal = () => {
         </div>
       </FadeIn>
 
-      <!-- Expansive Project Showcase (Proyek sebagai Focal Point) -->
+      <!-- Expansive Project Showcase (Proyek Highlight Ber-Demo) -->
       <div class="space-y-24 md:space-y-32">
         <article
-          v-for="(project, index) in projects"
+          v-for="(project, index) in featuredProjects"
           :key="project.id"
           class="space-y-8 group"
         >
@@ -92,7 +92,7 @@ const closeProjectModal = () => {
               </div>
 
               <!-- Banner Image -->
-              <div class="aspect-[16/9] sm:aspect-[21/9] overflow-hidden bg-navy-950 flex items-center justify-center">
+              <div class="aspect-[1200/630] overflow-hidden bg-navy-950 flex items-center justify-center">
                 <img
                   :src="project.banner"
                   :alt="project.title"
@@ -116,32 +116,40 @@ const closeProjectModal = () => {
 
                 <!-- Actions -->
                 <div class="pt-2 flex flex-wrap items-center gap-5 text-xs font-mono">
-                  <button
-                    @click="openProjectModal(project)"
-                    type="button"
-                    class="editorial-link text-navy-950 dark:text-navy-100 font-medium"
+                  <NuxtLink
+                    :to="`/projects/${project.id}`"
+                    class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-navy-900 text-white hover:bg-navy-800 dark:bg-navy-100 dark:text-navy-950 dark:hover:bg-white transition-colors font-medium"
                   >
-                    <span>Galeri & Analisis Sistem</span>
-                    <Eye class="w-3.5 h-3.5 stroke-[1.5] ml-1.5" />
-                  </button>
+                    <BookOpen class="w-3.5 h-3.5 stroke-[1.5]" />
+                    <span>Detail &amp; Panduan</span>
+                  </NuxtLink>
 
                   <a
                     v-if="project.links.demo"
                     :href="project.links.demo"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="inline-flex items-center gap-1 text-navy-500 hover:text-navy-950 dark:hover:text-navy-100 transition-colors group/demo"
+                    class="inline-flex items-center gap-1 text-emerald-700 dark:text-emerald-400 hover:text-emerald-900 dark:hover:text-emerald-300 transition-colors font-semibold group/demo"
                   >
                     <span class="underline underline-offset-4">Live Demo</span>
                     <ExternalLink class="w-3 h-3 stroke-[1.5] group-hover/demo:-translate-y-0.5 group-hover/demo:translate-x-0.5 transition-transform" />
                   </a>
 
+                  <button
+                    @click="openProjectModal(project)"
+                    type="button"
+                    class="editorial-link text-navy-600 dark:text-navy-400 hover:text-navy-950 dark:hover:text-navy-100 font-medium"
+                  >
+                    <span>Galeri</span>
+                    <Eye class="w-3.5 h-3.5 stroke-[1.5] ml-1.5" />
+                  </button>
+
                   <NuxtLink
                     v-if="project.links.docs"
                     :to="project.links.docs"
-                    class="inline-flex items-center gap-1 text-emerald-700 dark:text-emerald-400 hover:text-emerald-900 dark:hover:text-emerald-300 transition-colors font-semibold"
+                    class="inline-flex items-center gap-1 text-navy-500 hover:text-navy-950 dark:hover:text-navy-100 transition-colors"
                   >
-                    <span class="underline underline-offset-4">Panduan & Kasus</span>
+                    <span class="underline underline-offset-4">Dok. Khusus</span>
                     <ArrowUpRight class="w-3 h-3 stroke-[1.5]" />
                   </NuxtLink>
 
@@ -185,6 +193,27 @@ const closeProjectModal = () => {
           </FadeIn>
         </article>
       </div>
+
+      <!-- View All Projects CTA -->
+      <FadeIn :delay="150">
+        <div class="mt-20 pt-10 border-t border-hairline-light dark:border-hairline-dark flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+          <div class="space-y-1">
+            <p class="text-sm font-medium text-navy-900 dark:text-navy-100">
+              Ingin melihat arsip lengkap seluruh karya &amp; sistem yang pernah dibangun?
+            </p>
+            <p class="text-xs text-navy-600/70 dark:text-navy-400 font-mono">
+              Menampilkan {{ featuredProjects.length }} proyek highlight ber-demo dari total {{ projects.length }} proyek Awanbeo.
+            </p>
+          </div>
+          <NuxtLink
+            to="/projects"
+            class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark text-sm font-mono font-medium text-navy-900 dark:text-navy-100 hover:border-navy-400 dark:hover:border-navy-600 hover:bg-navy-50/50 dark:hover:bg-navy-900/50 transition-all group shrink-0"
+          >
+            <span>Lihat Semua Proyek ({{ projects.length }})</span>
+            <ArrowRight class="w-4 h-4 stroke-[1.5] group-hover:translate-x-1 transition-transform" />
+          </NuxtLink>
+        </div>
+      </FadeIn>
 
       <!-- Project Modal -->
       <ProjectModal

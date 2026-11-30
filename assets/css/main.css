@@ -78,3 +78,13 @@
   transform: scaleX(1);
   transform-origin: bottom left;
 }
+
+/* Native <dialog> modal scroll containment (modern-web-guidance) */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+}

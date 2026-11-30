@@ -29,7 +29,7 @@ import { ArrowDownRight, ArrowUpRight } from '@lucide/vue'
 
           <p
             class="text-lg sm:text-xl text-navy-800/80 dark:text-navy-200/80 leading-relaxed max-w-2xl font-normal animate-fade-up [animation-delay:150ms]">
-            Saya <strong>Yodi Irawan (Awan)</strong>, software engineer berlatar belakang <strong>Pendidikan TIK</strong>. Membantu sekolah, institusi daerah, dan UMKM memiliki sistem web yang mandiri, rapi, dan mudah digunakan staf lapangan.
+            <strong>Awanbeo</strong> merancang dan membangun sistem web serta produk digital mandiri seperti <strong>Kasiry</strong>, <strong>Undangy</strong>, dan <strong>Pesany</strong>—rapi, cepat, dan mudah digunakan oleh UMKM, sekolah, maupun staf lapangan.
           </p>
 
           <!-- Action Buttons (Tactile & Refined) -->
@@ -57,7 +57,7 @@ import { ArrowDownRight, ArrowUpRight } from '@lucide/vue'
             class="relative overflow-hidden rounded-2xl border border-hairline-light dark:border-hairline-dark bg-navy-100/50 dark:bg-navy-950/60 group shadow-sm">
             <img
               src="/images/profil.png"
-              alt="Foto Profil Yodi Irawan (Awan) - Solo Software Engineer"
+              alt="Foto Profil Owner Awanbeo — Yodi Irawan (Awan)"
               width="400"
               height="500"
               fetchpriority="high"
@@ -68,8 +68,8 @@ import { ArrowDownRight, ArrowUpRight } from '@lucide/vue'
           <!-- Metadata List -->
           <div class="space-y-2.5 pt-2 text-xs font-mono text-navy-600/70 dark:text-navy-400">
             <div class="flex justify-between py-1.5 border-b border-hairline-light dark:border-hairline-dark">
-              <span class="text-navy-500/70 dark:text-navy-500">Peran</span>
-              <span class="text-navy-900 dark:text-navy-100 font-medium">Solo Software Engineer</span>
+              <span class="text-navy-500/70 dark:text-navy-500">Brand</span>
+              <span class="text-navy-900 dark:text-navy-100 font-medium">Awanbeo</span>
             </div>
             <div class="flex justify-between py-1.5 border-b border-hairline-light dark:border-hairline-dark">
               <span class="text-navy-500/70 dark:text-navy-500">Pendekatan</span>

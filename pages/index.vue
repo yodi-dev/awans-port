@@ -6,10 +6,10 @@ import AboutSection from '~/components/home/AboutSection.vue'
 import ContactSection from '~/components/home/ContactSection.vue'
 
 useSeoMeta({
-  title: 'Yodi Irawan (Awan) | Rekayasa Sistem Web Sekolah, Daerah & UMKM',
-  description: 'Solo software engineer berlatar belakang Pendidikan TIK. Membangun sistem web fungsional, mandiri, dan ramah pengguna awam untuk institusi pendidikan, daerah, dan bisnis lokal.',
-  ogTitle: 'Yodi Irawan (Awan) | Rekayasa Sistem Web Sekolah, Daerah & UMKM',
-  ogDescription: 'Solo software engineer berlatar belakang Pendidikan TIK. Membangun sistem web fungsional, mandiri, dan ramah pengguna awam untuk institusi pendidikan, daerah, dan bisnis lokal.',
+  title: 'Awanbeo | Rekayasa Web & Produk Digital Mandiri',
+  description: 'Awanbeo membangun sistem web dan produk digital fungsional, mandiri, dan ramah pengguna awam untuk UMKM, institusi pendidikan, dan layanan daerah.',
+  ogTitle: 'Awanbeo | Rekayasa Web & Produk Digital Mandiri',
+  ogDescription: 'Awanbeo membangun sistem web dan produk digital fungsional, mandiri, dan ramah pengguna awam untuk UMKM, institusi pendidikan, dan layanan daerah.',
   ogUrl: 'https://awanbeo.my.id/',
   ogImage: 'https://awanbeo.my.id/og-image.png',
   twitterCard: 'summary_large_image',
@@ -30,16 +30,16 @@ useHead({
             '@type': 'WebSite',
             '@id': 'https://awanbeo.my.id/#website',
             'url': 'https://awanbeo.my.id/',
-            'name': 'Yodi Irawan (Awan)',
-            'description': 'Solo software engineer berlatar belakang Pendidikan TIK. Membangun sistem web fungsional, mandiri, dan ramah pengguna awam.',
+            'name': 'Awanbeo',
+            'description': 'Awanbeo membangun sistem web dan produk digital fungsional, mandiri, dan ramah pengguna awam.',
             'inLanguage': 'id-ID'
           },
           {
             '@type': 'Person',
             '@id': 'https://awanbeo.my.id/#person',
             'name': 'Yodi Irawan',
-            'alternateName': 'Awan',
-            'jobTitle': 'Solo Software Engineer',
+            'alternateName': 'Awanbeo',
+            'jobTitle': 'Founder & Lead Software Engineer at Awanbeo',
             'url': 'https://awanbeo.my.id/',
             'image': 'https://awanbeo.my.id/images/profil.png',
             'knowsAbout': [

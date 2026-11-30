@@ -87,7 +87,8 @@ const stackCategories = [
 
               <!-- Base Note -->
               <div class="pt-6 border-t border-hairline-light dark:border-hairline-dark text-xs font-mono text-navy-500/80 dark:text-navy-400 space-y-1">
-                <div>LOKASI: Sarolangun, Jambi & D.I. Yogyakarta — Indonesia</div>
+                <div>OWNER &amp; LEAD ENGINEER: Yodi Irawan (Awan)</div>
+                <div>LOKASI: Sarolangun, Jambi &amp; D.I. Yogyakarta — Indonesia</div>
                 <div>METODE: Daring (Remote) / Kunjungan Lapangan Berdasarkan Kesepakatan</div>
               </div>
             </div>

@@ -7,7 +7,7 @@ export default defineNuxtConfig({
     preset: 'cloudflare-pages',
     prerender: {
       crawlLinks: true,
-      routes: ['/', '/blog']
+      routes: ['/', '/projects', '/blog']
     }
   },
 
@@ -33,19 +33,19 @@ export default defineNuxtConfig({
       htmlAttrs: {
         lang: 'id'
       },
-      title: "Yodi Irawan (Awan) | Rekayasa Web & Solusi Digital Mandiri",
+      title: "Awanbeo | Rekayasa Web & Produk Digital Mandiri",
       meta: [
         { charset: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
         {
           name: 'description',
-          content: 'Solo software engineer berlatar belakang Pendidikan TIK. Membangun sistem web terpadu, mandiri, dan ramah pengguna awam untuk institusi pendidikan, daerah, dan bisnis lokal.'
+          content: 'Awanbeo membangun sistem web dan produk digital yang fungsional, mandiri, dan ramah pengguna awam untuk UMKM, institusi pendidikan, dan layanan daerah.'
         },
         { name: 'robots', content: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' },
-        { property: 'og:site_name', content: 'Yodi Irawan (Awan)' },
+        { property: 'og:site_name', content: 'Awanbeo' },
         { property: 'og:locale', content: 'id_ID' },
-        { property: 'og:title', content: "Yodi Irawan (Awan) | Rekayasa Web & Solusi Digital Mandiri" },
-        { property: 'og:description', content: 'Membangun sistem web terpadu, mandiri, dan ramah pengguna awam untuk institusi pendidikan, daerah, dan bisnis lokal.' },
+        { property: 'og:title', content: "Awanbeo | Rekayasa Web & Produk Digital Mandiri" },
+        { property: 'og:description', content: 'Membangun sistem web terpadu, produk digital mandiri, dan solusi ramah pengguna awam untuk UMKM, sekolah, dan institusi daerah.' },
         { property: 'og:type', content: 'website' },
         { property: 'og:image', content: 'https://awanbeo.my.id/og-image.png' },
         { property: 'og:image:width', content: '1200' },
@@ -53,8 +53,8 @@ export default defineNuxtConfig({
         { property: 'og:image:type', content: 'image/png' },
         { name: 'twitter:card', content: 'summary_large_image' },
         { name: 'twitter:creator', content: '@awanbeo' },
-        { name: 'twitter:title', content: "Yodi Irawan (Awan) | Rekayasa Web & Solusi Digital Mandiri" },
-        { name: 'twitter:description', content: 'Solo software engineer berlatar belakang Pendidikan TIK. Membangun sistem web terpadu, mandiri, dan ramah pengguna awam.' },
+        { name: 'twitter:title', content: "Awanbeo | Rekayasa Web & Produk Digital Mandiri" },
+        { name: 'twitter:description', content: 'Awanbeo membangun sistem web dan produk digital yang fungsional, mandiri, dan ramah pengguna awam.' },
         { name: 'twitter:image', content: 'https://awanbeo.my.id/og-image.png' }
       ],
       link: [

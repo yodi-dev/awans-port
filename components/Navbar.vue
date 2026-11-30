@@ -10,7 +10,7 @@ const isMobileOpen = ref(false)
 
 const navLinks = [
   { label: 'Solusi', href: '/#solusi' },
-  { label: 'Karya', href: '/#proyek' },
+  { label: 'Proyek', href: '/projects' },
   { label: 'Tentang', href: '/#tentang' },
   { label: 'Jurnal', href: '/blog' },
 ]
@@ -23,10 +23,10 @@ const navLinks = [
       <!-- Wordmark -->
       <NuxtLink to="/" class="group flex items-baseline gap-2.5">
         <span class="font-bold text-lg text-navy-900 dark:text-navy-50 tracking-tight group-hover:text-navy-600 dark:group-hover:text-navy-300 transition-colors">
-          Yodi Irawan
+          Awanbeo
         </span>
         <span class="font-mono text-xs text-navy-600/60 dark:text-navy-400/60">
-          / web engineer
+          / web &amp; product studio
         </span>
       </NuxtLink>
 
