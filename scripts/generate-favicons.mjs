@@ -57,8 +57,6 @@ const png32 = await renderPng(svgSource, 32)
 const png48 = await renderPng(svgSource, 48, 'favicon-48x48.png')
 await renderPng(svgSource, 96, 'favicon-96x96.png')
 await renderPng(fullBleedSvg, 180, 'apple-touch-icon.png')
-await renderPng(fullBleedSvg, 192, 'icon-192x192.png')
-await renderPng(fullBleedSvg, 512, 'icon-512x512.png')
 
 const icoBuffer = buildIco([
   { size: 16, buffer: png16 },
