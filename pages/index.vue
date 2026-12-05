@@ -41,7 +41,7 @@ useHead({
             'alternateName': 'Awanbeo',
             'jobTitle': 'Founder & Lead Software Engineer at Awanbeo',
             'url': 'https://awanbeo.my.id/',
-            'image': 'https://awanbeo.my.id/images/profil.png',
+            'image': 'https://awanbeo.my.id/images/profil.webp',
             'knowsAbout': [
               'Web Engineering',
               'Laravel',

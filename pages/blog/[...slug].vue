@@ -11,9 +11,9 @@ if (!post.value) {
 }
 
 useSeoMeta({
-  title: () => `${post.value?.title || 'Artikel'} | Yodi Irawan (Awan)`,
+  title: () => `${post.value?.title || 'Artikel'} | Awanbeo`,
   description: () => post.value?.description || '',
-  ogTitle: () => `${post.value?.title || 'Artikel'} | Yodi Irawan (Awan)`,
+  ogTitle: () => `${post.value?.title || 'Artikel'} | Awanbeo`,
   ogDescription: () => post.value?.description || '',
   ogType: 'article',
   ogUrl: () => `https://awanbeo.my.id${route.path}`,
@@ -52,8 +52,8 @@ useHead({
                 'url': 'https://awanbeo.my.id/'
               },
               'publisher': {
-                '@type': 'Person',
-                'name': 'Yodi Irawan',
+                '@type': 'Organization',
+                'name': 'Awanbeo',
                 'url': 'https://awanbeo.my.id/'
               }
             },

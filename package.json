@@ -8,6 +8,7 @@
     "dev": "nuxt dev",
     "generate": "nuxt generate",
     "generate:og": "node scripts/generate-og.mjs",
+    "generate:favicons": "node scripts/generate-favicons.mjs",
     "preview": "nuxt preview"
   },
   "dependencies": {

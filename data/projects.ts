@@ -130,7 +130,7 @@ export const projects: Project[] = [
       demo: 'https://kasiry.awanbeo.my.id/'
     },
     screenshots: [
-      '/images/kasiry/banner.png'
+      '/images/kasiry/banner.webp'
     ],
     guide: {
       intro: 'Kasiry dirancang agar bisa langsung dipakai berjualan dalam 1 menit tanpa perlu membuat akun. Semua data tersimpan aman di perangkat Anda sendiri.',
@@ -554,7 +554,7 @@ export const projects: Project[] = [
     },
     screenshots: [
       '/images/perpus/banner.png',
-      '/images/perpus/ss1.png',
+      '/images/perpus/ss1.webp',
       '/images/perpus/ss2.png'
     ],
     guide: {
@@ -664,14 +664,14 @@ export const projects: Project[] = [
       github: 'https://github.com/yodi-dev/sipdkam-now'
     },
     screenshots: [
-      '/images/kam/ss1.png',
-      '/images/kam/ss2.png',
-      '/images/kam/ss3.png',
-      '/images/kam/ss4.png',
-      '/images/kam/ss5.png',
-      '/images/kam/ss6.png',
-      '/images/kam/ss7.png',
-      '/images/kam/ss8.png'
+      '/images/kam/ss1.webp',
+      '/images/kam/ss2.webp',
+      '/images/kam/ss3.webp',
+      '/images/kam/ss4.webp',
+      '/images/kam/ss5.webp',
+      '/images/kam/ss6.webp',
+      '/images/kam/ss7.webp',
+      '/images/kam/ss8.webp'
     ],
     guide: {
       intro: 'Sistem informasi klinik pratama dengan pemisahan peran untuk loket, dokter, apotek, dan kasir.',

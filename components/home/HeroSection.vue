@@ -56,7 +56,7 @@ import { ArrowDownRight, ArrowUpRight } from '@lucide/vue'
           <div
             class="relative overflow-hidden rounded-2xl border border-hairline-light dark:border-hairline-dark bg-navy-100/50 dark:bg-navy-950/60 group shadow-sm">
             <img
-              src="/images/profil.png"
+              src="/images/profil.webp"
               alt="Foto Profil Owner Awanbeo — Yodi Irawan (Awan)"
               width="400"
               height="500"
