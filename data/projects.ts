@@ -2,13 +2,27 @@ export interface ProjectGuideImage {
   src: string
   alt: string
   caption?: string
+  shortLabel?: string
+}
+
+export interface ProjectGuideCallout {
+  label: string
+  text: string
 }
 
 export interface ProjectGuideStep {
   title: string
   description: string
   tips?: string
+  callouts?: ProjectGuideCallout[]
   images?: ProjectGuideImage[]
+}
+
+export interface ProjectFeatureSection {
+  code: string
+  title: string
+  group: 'core' | 'master'
+  points: string[]
 }
 
 export interface ProjectFaqItem {
@@ -89,6 +103,8 @@ export interface Project {
   links: {
     demo?: string
     demoLabel?: string
+    mirror?: string
+    mirrorLabel?: string
     github?: string
     docs?: string
     docsLabel?: string
@@ -97,6 +113,8 @@ export interface Project {
     privacy?: string
     terms?: string
   }
+  modelSummary?: string
+  featureSections?: ProjectFeatureSection[]
   screenshots: string[]
   guide?: ProjectGuide
   themes?: ProjectTheme[]
@@ -226,13 +244,120 @@ export const projects: Project[] = [
     links: {
       demo: 'https://cataty.awanbeo.my.id',
       demoLabel: 'Buka Aplikasi',
-      docs: '/cataty',
-      docsLabel: 'Halaman Perkenalan & Panduan'
+      mirror: 'https://cataty.pages.dev',
+      mirrorLabel: 'Mirror Cloudflare Pages (cataty.pages.dev)'
     },
     legalLinks: {
       privacy: 'https://cataty.awanbeo.my.id/privacy.html',
       terms: 'https://cataty.awanbeo.my.id/terms.html'
     },
+    modelSummary: '100% gratis (tanpa iklan, tanpa langganan), offline-first (data tersimpan lokal di IndexedDB browser perangkat), tanpa server backend pelacakan, dan cadangan cloud opsional langsung ke Google Drive pribadi (cataty-backup.json, scope terbatas drive.file).',
+    featureSections: [
+      {
+        code: 'A',
+        title: 'Beranda (Dashboard)',
+        group: 'core',
+        points: [
+          'Hero Card Saldo: menampilkan Available Balance sebagai fokus utama, serta Total Aset dan Net Worth yang dapat disembunyikan/ditampilkan (Rp ••••••) lewat tombol ikon mata (tersimpan di localStorage).',
+          'Arus Kas Hari Ini: ringkasan Pemasukan Hari Ini dan Pengeluaran Hari Ini secara real-time.',
+          'Aksi Cepat (Quick Actions): tombol pintas Pengeluaran, Pemasukan, dan Transfer, plus tombol tengah + di navigasi bawah.',
+          'Pengingat Transaksi Berulang: muncul otomatis saat jadwal jatuh tempo lengkap dengan tombol Catat 1-tap dan peringatan jika saldo akun sumber kurang.',
+          'Transaksi Terbaru: daftar 6 transaksi terakhir dengan pintasan Lihat Semua ke tab Riwayat.'
+        ]
+      },
+      {
+        code: 'B',
+        title: 'Pencatatan Transaksi (+ Catat)',
+        group: 'core',
+        points: [
+          'Mendukung 3 jenis transaksi: Pengeluaran, Pemasukan, dan Transfer Antar Akun.',
+          'Auto-Fill Pintar: saat mengetik judul transaksi, Cataty menyarankan template dari histori sebelumnya (mengisi otomatis akun, merchant, kategori, hingga rincian item).',
+          'Mode Single-Item & Multi-Item: pecah satu transaksi/struk menjadi beberapa baris rincian dengan kategori dan nominal masing-masing.',
+          'Tambah Merchant Cepat: langsung tambahkan toko atau warung baru tanpa keluar dari form transaksi.'
+        ]
+      },
+      {
+        code: 'C',
+        title: 'Riwayat Transaksi',
+        group: 'core',
+        points: [
+          'Pencarian transaksi berdasarkan judul, catatan, item, kategori, atau merchant.',
+          'Panel filter lengkap: Jenis transaksi, Rentang tanggal, Akun, Kategori, dan Merchant.',
+          'Kartu riwayat dapat diperluas (expandable) untuk melihat rincian item pada transaksi multi-item dan catatan transaksi, lengkap dengan aksi Edit dan Hapus (otomatis menghitung ulang saldo).'
+        ]
+      },
+      {
+        code: 'D',
+        title: 'Laporan & Anggaran',
+        group: 'core',
+        points: [
+          'Ringkasan Periode: pilihan Bulan Ini, Bulan Lalu, Tahun Ini, atau Rentang Tanggal Kustom.',
+          'Rincian Per Kategori: breakdown pengeluaran dan pemasukan per kategori beserta persentasenya. Mengetuk salah satu kategori langsung membuka Riwayat yang sudah terfilter ke kategori tersebut.',
+          'Grafik Tren 6 Bulan: visualisasi perbandingan pemasukan vs pengeluaran 6 bulan terakhir (bisa diketuk per bulan).',
+          'Anggaran (Budget): tetapkan batas pengeluaran bulanan per kategori dan pantau progres pemakaiannya.'
+        ]
+      },
+      {
+        code: 'E.1',
+        title: 'Kelola Akun',
+        group: 'master',
+        points: [
+          'Mendukung jenis akun Tunai, Bank, E-Wallet, Tabungan, Investasi, dan Lainnya.',
+          'Pengaturan per akun untuk ikut atau tidak ke dalam hitungan Available Balance.',
+          'Ringkasan Total Available vs Total Non-Available.',
+          'Cocokkan Saldo (Reconcile): menyamakan saldo aplikasi dengan saldo asli di rekening/dompet lewat transaksi penyesuaian otomatis yang tercatat rapi di riwayat.'
+        ]
+      },
+      {
+        code: 'E.2',
+        title: 'Kelola Kategori & Subkategori',
+        group: 'master',
+        points: [
+          'Kategori bawaan Bahasa Indonesia lengkap untuk Pemasukan dan Pengeluaran.',
+          'Mendukung pembuatan kategori kustom dan subkategori (1 tingkat di bawah induk).',
+          'Arsip otomatis untuk kategori yang sudah pernah dipakai transaksi.'
+        ]
+      },
+      {
+        code: 'E.3',
+        title: 'Daftar Merchant',
+        group: 'master',
+        points: [
+          'Kelola daftar toko, warung, atau pihak transaksi.',
+          'Mendukung tambah merchant langsung dari form pencatatan tanpa berpindah tab.'
+        ]
+      },
+      {
+        code: 'E.4',
+        title: 'Utang & Pinjaman',
+        group: 'master',
+        points: [
+          'Terdiri dari 2 tab: Utang Saya dan Orang Berutang (Piutang/Talangan).',
+          'Mendukung pencatatan pembayaran cicilan berkala/parsial hingga lunas.',
+          'Pada pembayaran utang memisahkan pokok utang vs bunga/biaya admin (bunga otomatis tercatat sebagai pengeluaran Biaya Keuangan).'
+        ]
+      },
+      {
+        code: 'E.5',
+        title: 'Transaksi Berulang',
+        group: 'master',
+        points: [
+          'Jadwalkan transaksi rutin (Harian, Mingguan, Bulanan, Tahunan) untuk Pengeluaran, Pemasukan, maupun Transfer.',
+          'Konfirmasi 1-tap saat jatuh tempo memajukan jadwal berikutnya otomatis.',
+          'Proteksi Saldo Kurang: Pengeluaran dan Transfer berulang diblokir jika saldo akun sumber tidak mencukupi (mencegah saldo minus tak sengaja).'
+        ]
+      },
+      {
+        code: 'E.6',
+        title: 'Pencadangan & Ekspor Data',
+        group: 'master',
+        points: [
+          'Google Drive Sync (Sinkronkan Sekarang) langsung ke Google Drive pribadi (cataty-backup.json, scope terbatas drive.file) dengan Smart Auto-Backup saat online.',
+          'Proteksi konflik agar perangkat baru tidak menimpa cadangan Drive secara tidak sengaja, serta Riwayat Versi Google Drive untuk pemulihan darurat.',
+          'Ekspor/Impor Manual: unduh & pulihkan snapshot lengkap JSON (seluruh 12 tabel data) dan ekspor CSV transaksi.'
+        ]
+      }
+    ],
     screenshots: [
       '/images/cataty/banner.webp',
       '/images/cataty/ss-beranda.webp',
@@ -255,10 +380,21 @@ export const projects: Project[] = [
       steps: [
         {
           title: '1. Buka & Pasang di HP (Opsional)',
-          description: 'Buka https://cataty.awanbeo.my.id di browser HP atau desktop. Di Chrome Android pilih "Tambahkan ke Layar Utama / Install App", atau di Safari iPhone/iPad tekan tombol Share → Add to Home Screen agar dapat dipakai layaknya aplikasi native meski offline.',
+          description: 'Buka https://cataty.awanbeo.my.id di browser HP atau desktop. Pasang ke Home Screen agar dapat dipakai layaknya aplikasi native meski tanpa koneksi internet.',
+          callouts: [
+            {
+              label: 'Chrome Android',
+              text: 'Buka menu browser (⋮) lalu pilih Tambahkan ke Layar Utama atau Install App.'
+            },
+            {
+              label: 'Safari iPhone / iPad',
+              text: 'Ketuk tombol Share (ikon kotak panah atas), lalu pilih Add to Home Screen.'
+            }
+          ],
           images: [
             {
               src: '/images/cataty/ss-beranda.webp',
+              shortLabel: 'Beranda',
               alt: 'Tampilan Beranda Cataty menampilkan Available Balance, Total Aset, Net Worth, Arus Kas Hari Ini, dan transaksi terbaru',
               caption: 'Beranda: Available Balance, ikon mata privasi, & tombol +'
             }
@@ -271,6 +407,7 @@ export const projects: Project[] = [
           images: [
             {
               src: '/images/cataty/ss-akun.webp',
+              shortLabel: 'Kelola Akun',
               alt: 'Tampilan menu Kelola Akun Cataty menampilkan Total Available, Total Non-Available, daftar akun, dan tombol Timbangan Reconcile',
               caption: 'Kelola Akun: Available vs Non-Available & ikon Timbangan'
             }
@@ -283,6 +420,7 @@ export const projects: Project[] = [
           images: [
             {
               src: '/images/cataty/ss-catat.webp',
+              shortLabel: 'Form + Catat',
               alt: 'Form Catat Transaksi Cataty dalam Mode Multi-Item dengan dua baris item dan kategori berbeda',
               caption: 'Form + Catat: Mode Multi-Item dalam satu struk'
             }
@@ -294,16 +432,19 @@ export const projects: Project[] = [
           images: [
             {
               src: '/images/cataty/ss-berulang.webp',
+              shortLabel: 'Transaksi Berulang',
               alt: 'Daftar Transaksi Berulang Cataty dengan jadwal rutin dan tombol konfirmasi 1-tap Catat',
               caption: 'Transaksi Berulang: jadwal rutin & konfirmasi 1-tap'
             },
             {
               src: '/images/cataty/ss-laporan.webp',
+              shortLabel: 'Laporan Keuangan',
               alt: 'Halaman Laporan Keuangan Cataty menampilkan ringkasan periode, breakdown kategori, dan grafik tren 6 bulan terakhir',
               caption: 'Laporan: breakdown kategori & tren 6 bulan'
             },
             {
               src: '/images/cataty/ss-anggaran.webp',
+              shortLabel: 'Anggaran',
               alt: 'Tab Anggaran (Budget) Cataty menampilkan progres batas pengeluaran bulanan per kategori',
               caption: 'Anggaran: pantau progres batas pengeluaran bulanan'
             }
@@ -316,6 +457,7 @@ export const projects: Project[] = [
           images: [
             {
               src: '/images/cataty/ss-backup.webp',
+              shortLabel: 'Pencadangan',
               alt: 'Menu Pencadangan & Ekspor Data Cataty menampilkan Google Drive Backup serta Ekspor JSON, Impor JSON, dan Ekspor CSV',
               caption: 'Pencadangan: Google Drive Backup & Ekspor/Impor JSON/CSV'
             }

@@ -79,11 +79,37 @@ useSeoMeta({
   twitterImageAlt: ogImageAlt
 })
 
-useHead({
+useHead(() => ({
   link: [
-    { rel: 'canonical', href: `https://awanbeo.my.id/projects/${project.value.id}` }
-  ]
-})
+    { rel: 'canonical', href: `https://awanbeo.my.id/projects/${project.value?.id}` }
+  ],
+  script: project.value?.guide?.faq?.length
+    ? [
+        {
+          type: 'application/ld+json',
+          children: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'FAQPage',
+            'mainEntity': project.value.guide.faq.map((item) => ({
+              '@type': 'Question',
+              'name': item.question,
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': item.answer
+              }
+            }))
+          })
+        }
+      ]
+    : []
+}))
+
+const coreFeatureSections = computed(() =>
+  (project.value?.featureSections ?? []).filter((section) => section.group === 'core')
+)
+const masterFeatureSections = computed(() =>
+  (project.value?.featureSections ?? []).filter((section) => section.group === 'master')
+)
 
 // Interactive Guide Walkthrough (for projects with step screenshots)
 const hasGuideImages = computed(() =>
@@ -170,11 +196,17 @@ const openLightbox = () => {
   lightboxRef.value?.showModal()
 }
 
-const openGuideImageLightbox = (src: string) => {
-  const idx = allProjectGuideImages.value.findIndex((item) => item.src === src)
-  guideLightboxIndex.value = idx >= 0 ? idx : 0
+const openGuideLightboxAtIndex = (index: number) => {
+  const len = allProjectGuideImages.value.length
+  if (!len || index < 0 || index >= len) return
+  guideLightboxIndex.value = index
   lightboxMode.value = 'guide'
   lightboxRef.value?.showModal()
+}
+
+const openGuideImageLightbox = (src: string) => {
+  const idx = allProjectGuideImages.value.findIndex((item) => item.src === src)
+  openGuideLightboxAtIndex(idx >= 0 ? idx : 0)
 }
 
 const prevLightboxItem = () => {
@@ -267,6 +299,12 @@ const selectTab = (id: TabId) => {
   activeTab.value = id
 }
 
+const jumpToGuide = async () => {
+  activeTab.value = 'guide'
+  await nextTick()
+  document.getElementById('project-tabs')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+}
+
 const handleTabKeydown = async (event: KeyboardEvent, index: number) => {
   let targetIndex = -1
   if (event.key === 'ArrowRight') {
@@ -333,11 +371,21 @@ const handleTabKeydown = async (event: KeyboardEvent, index: number) => {
             :href="project.links.demo"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-navy-900 text-white hover:bg-navy-800 dark:bg-navy-100 dark:text-navy-950 dark:hover:bg-white transition-all font-semibold shadow-sm"
+            class="inline-flex items-center gap-2 min-h-11 px-5 py-3 rounded-xl bg-navy-900 text-white hover:bg-navy-800 dark:bg-navy-100 dark:text-navy-950 dark:hover:bg-white transition-all font-semibold shadow-sm"
           >
             <span>{{ project.links.demoLabel || 'Buka Live Demo' }}</span>
-            <ExternalLink class="w-3.5 h-3.5 stroke-[1.5]" />
+            <ExternalLink class="w-3.5 h-3.5 stroke-[1.5]" aria-hidden="true" />
           </a>
+
+          <button
+            v-if="project.guide"
+            type="button"
+            @click="jumpToGuide"
+            class="inline-flex items-center gap-2 min-h-11 px-5 py-3 rounded-xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark text-navy-900 dark:text-navy-100 hover:border-navy-400 dark:hover:border-navy-600 transition-all font-semibold cursor-pointer"
+          >
+            <BookOpen class="w-3.5 h-3.5 stroke-[1.5]" aria-hidden="true" />
+            <span>Lihat Panduan</span>
+          </button>
 
           <a
             v-if="project.orderFormUrl"
@@ -447,7 +495,7 @@ const handleTabKeydown = async (event: KeyboardEvent, index: number) => {
     </FadeIn>
 
     <!-- Accessible Tabs Navigation -->
-    <section class="mt-12">
+    <section id="project-tabs" class="mt-12">
       <div
         role="tablist"
         aria-label="Detail dan Panduan Proyek"
@@ -575,15 +623,101 @@ const handleTabKeydown = async (event: KeyboardEvent, index: number) => {
             </ul>
           </div>
 
-          <!-- Tautan Legal Resmi (jika tersedia) -->
+          <!-- Tautan Legal Resmi & Model Bisnis (jika tersedia) -->
           <div
-            v-if="project.legalLinks?.privacy || project.legalLinks?.terms"
+            v-if="project.modelSummary"
+            class="p-6 rounded-2xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark space-y-2.5"
+          >
+            <span class="font-mono text-[11px] uppercase tracking-caps text-navy-500 dark:text-navy-400 font-bold block">
+              [ Model Bisnis &amp; Privasi ]
+            </span>
+            <p class="text-sm text-navy-800 dark:text-navy-200 leading-relaxed">
+              {{ project.modelSummary }}
+            </p>
+          </div>
+
+          <!-- Daftar Fitur Lengkap Modular (jika tersedia) -->
+          <div v-if="project.featureSections?.length" class="space-y-8 pt-2">
+            <div class="space-y-1">
+              <span class="font-mono text-[11px] uppercase tracking-caps text-navy-500 dark:text-navy-400 font-bold block">
+                [ Daftar Fitur Lengkap ]
+              </span>
+              <h2 class="text-xl sm:text-2xl font-bold text-navy-900 dark:text-navy-50 tracking-editorial">
+                Seluruh Modul &amp; Kemampuan Aplikasi
+              </h2>
+            </div>
+
+            <div v-if="coreFeatureSections.length" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <article
+                v-for="section in coreFeatureSections"
+                :key="section.code"
+                class="p-6 rounded-2xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark space-y-4 shadow-sm"
+              >
+                <div class="flex items-center gap-3">
+                  <span class="w-8 h-8 rounded-xl bg-navy-900 text-white dark:bg-navy-100 dark:text-navy-950 flex items-center justify-center font-mono font-bold text-xs shrink-0">
+                    {{ section.code }}
+                  </span>
+                  <h3 class="text-base font-bold text-navy-900 dark:text-navy-50">
+                    {{ section.title }}
+                  </h3>
+                </div>
+                <ul class="space-y-2.5 text-sm text-navy-700 dark:text-navy-300 leading-relaxed">
+                  <li v-for="point in section.points" :key="point" class="flex items-start gap-2.5">
+                    <CheckCircle2 class="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-1" aria-hidden="true" />
+                    <span>{{ point }}</span>
+                  </li>
+                </ul>
+              </article>
+            </div>
+
+            <div v-if="masterFeatureSections.length" class="space-y-4">
+              <h3 class="text-lg font-bold text-navy-900 dark:text-navy-50 tracking-editorial">
+                E. Pengaturan &amp; Data Master (Tab <code class="font-mono text-base">Lainnya</code>)
+              </h3>
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                <article
+                  v-for="section in masterFeatureSections"
+                  :key="section.code"
+                  class="p-5 rounded-2xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark space-y-3"
+                >
+                  <div class="flex items-center gap-2.5">
+                    <span class="px-2 py-0.5 rounded-md bg-canvas-light dark:bg-canvas-dark border border-hairline-light dark:border-hairline-dark font-mono text-[11px] font-bold text-navy-800 dark:text-navy-200 shrink-0">
+                      {{ section.code }}
+                    </span>
+                    <h4 class="font-bold text-sm text-navy-900 dark:text-navy-50">
+                      {{ section.title }}
+                    </h4>
+                  </div>
+                  <ul class="space-y-2 text-xs text-navy-600 dark:text-navy-400 leading-relaxed">
+                    <li v-for="point in section.points" :key="point" class="flex items-start gap-2">
+                      <span class="w-1.5 h-1.5 rounded-full bg-navy-400 dark:bg-navy-500 mt-1.5 shrink-0" aria-hidden="true"></span>
+                      <span>{{ point }}</span>
+                    </li>
+                  </ul>
+                </article>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tautan Resmi & Legal (jika tersedia) -->
+          <div
+            v-if="project.legalLinks?.privacy || project.legalLinks?.terms || project.links.mirror"
             class="p-5 rounded-2xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark flex flex-wrap items-center justify-between gap-4 text-xs font-mono"
           >
             <span class="uppercase tracking-caps text-navy-500 dark:text-navy-400 font-bold">
-              [ Tautan Legal Resmi ]
+              [ Tautan Resmi &amp; Legal ]
             </span>
             <div class="flex flex-wrap items-center gap-5">
+              <a
+                v-if="project.links.mirror"
+                :href="project.links.mirror"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 text-navy-800 dark:text-navy-200 hover:text-navy-950 dark:hover:text-white underline underline-offset-4"
+              >
+                <span>{{ project.links.mirrorLabel || 'Mirror Aplikasi' }}</span>
+                <ExternalLink class="w-3 h-3 stroke-[1.5]" aria-hidden="true" />
+              </a>
               <a
                 v-if="project.legalLinks?.privacy"
                 :href="project.legalLinks.privacy"
@@ -592,7 +726,7 @@ const handleTabKeydown = async (event: KeyboardEvent, index: number) => {
                 class="inline-flex items-center gap-1.5 text-navy-800 dark:text-navy-200 hover:text-navy-950 dark:hover:text-white underline underline-offset-4"
               >
                 <span>Kebijakan Privasi</span>
-                <ExternalLink class="w-3 h-3 stroke-[1.5]" />
+                <ExternalLink class="w-3 h-3 stroke-[1.5]" aria-hidden="true" />
               </a>
               <a
                 v-if="project.legalLinks?.terms"
@@ -602,7 +736,7 @@ const handleTabKeydown = async (event: KeyboardEvent, index: number) => {
                 class="inline-flex items-center gap-1.5 text-navy-800 dark:text-navy-200 hover:text-navy-950 dark:hover:text-white underline underline-offset-4"
               >
                 <span>Syarat &amp; Ketentuan</span>
-                <ExternalLink class="w-3 h-3 stroke-[1.5]" />
+                <ExternalLink class="w-3 h-3 stroke-[1.5]" aria-hidden="true" />
               </a>
             </div>
           </div>
@@ -871,6 +1005,23 @@ const handleTabKeydown = async (event: KeyboardEvent, index: number) => {
                       <p class="pt-2 text-sm text-navy-700 dark:text-navy-300 leading-relaxed">
                         {{ step.description }}
                       </p>
+                      <div
+                        v-if="step.callouts?.length"
+                        class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1"
+                      >
+                        <div
+                          v-for="callout in step.callouts"
+                          :key="callout.label"
+                          class="p-3.5 rounded-xl border border-hairline-light dark:border-hairline-dark bg-canvas-light dark:bg-canvas-dark space-y-1"
+                        >
+                          <span class="font-mono text-[11px] uppercase tracking-caps text-navy-700 dark:text-navy-300 font-bold block">
+                            {{ callout.label }}
+                          </span>
+                          <p class="text-xs text-navy-600 dark:text-navy-400 leading-relaxed">
+                            {{ callout.text }}
+                          </p>
+                        </div>
+                      </div>
                       <p
                         v-if="step.tips"
                         class="pt-2 text-xs font-mono text-navy-500 dark:text-navy-400 border-t border-hairline-light dark:border-hairline-dark"
@@ -891,7 +1042,7 @@ const handleTabKeydown = async (event: KeyboardEvent, index: number) => {
                               : 'bg-canvas-light dark:bg-canvas-dark text-navy-700 dark:text-navy-300 border-hairline-light dark:border-hairline-dark'
                           ]"
                         >
-                          {{ img.caption?.split(':')[0] || `Layar ${imgIdx + 1}` }}
+                          {{ img.shortLabel || img.caption?.split(':')[0] || `Layar ${imgIdx + 1}` }}
                         </button>
                       </div>
                     </div>
@@ -927,7 +1078,7 @@ const handleTabKeydown = async (event: KeyboardEvent, index: number) => {
                   >
                     <div class="flex flex-wrap items-center justify-between gap-3">
                       <span class="font-mono text-xs font-semibold text-navy-800 dark:text-navy-200">
-                        {{ activeGuideStep.title }}
+                        {{ activeGuideStageImage.shortLabel || activeGuideStep.title }}
                       </span>
                       <button
                         type="button"
@@ -936,6 +1087,29 @@ const handleTabKeydown = async (event: KeyboardEvent, index: number) => {
                       >
                         <Maximize2 class="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
                         <span>Perbesar</span>
+                      </button>
+                    </div>
+
+                    <div
+                      v-if="(activeGuideStep.images?.length || 0) > 1"
+                      role="group"
+                      aria-label="Pilih tampilan layar langkah ini"
+                      class="flex flex-wrap justify-center gap-2"
+                    >
+                      <button
+                        v-for="(img, imgIdx) in activeGuideStep.images"
+                        :key="img.src"
+                        type="button"
+                        @click="activeGuideSubImageIndex = imgIdx"
+                        :aria-pressed="activeGuideSubImageIndex === imgIdx"
+                        :class="[
+                          'min-h-10 px-3 py-1.5 rounded-xl text-xs font-mono border cursor-pointer transition-colors motion-reduce:transition-none',
+                          activeGuideSubImageIndex === imgIdx
+                            ? 'bg-navy-900 text-white border-navy-900 dark:bg-navy-100 dark:text-navy-950 dark:border-navy-100 font-semibold'
+                            : 'bg-canvas-light dark:bg-canvas-dark text-navy-700 dark:text-navy-300 border-hairline-light dark:border-hairline-dark hover:border-navy-400'
+                        ]"
+                      >
+                        {{ img.shortLabel || img.caption?.split(':')[0] || `Layar ${imgIdx + 1}` }}
                       </button>
                     </div>
 
@@ -965,6 +1139,27 @@ const handleTabKeydown = async (event: KeyboardEvent, index: number) => {
                     >
                       {{ activeGuideStageImage.caption }}
                     </p>
+
+                    <div
+                      v-if="allProjectGuideImages.length > 1"
+                      class="flex items-center justify-center gap-1.5 pt-1"
+                      role="group"
+                      aria-label="Lompat cepat ke layar panduan"
+                    >
+                      <button
+                        v-for="(img, gIdx) in allProjectGuideImages"
+                        :key="img.src"
+                        type="button"
+                        @click="openGuideLightboxAtIndex(gIdx)"
+                        :aria-label="`Buka layar ${gIdx + 1}: ${img.shortLabel || img.caption || img.stepTitle}`"
+                        :class="[
+                          'h-2 rounded-full cursor-pointer transition-all motion-reduce:transition-none',
+                          img.src === activeGuideStageImage.src
+                            ? 'w-7 bg-navy-900 dark:bg-navy-100'
+                            : 'w-2 bg-navy-300 dark:bg-navy-700 hover:bg-navy-500'
+                        ]"
+                      />
+                    </div>
                   </div>
                 </div>
               </div>
@@ -992,28 +1187,27 @@ const handleTabKeydown = async (event: KeyboardEvent, index: number) => {
               </div>
             </div>
 
-            <!-- FAQ Section -->
-            <div v-if="project.guide.faq?.length" class="space-y-4 pt-4">
-              <h2 class="text-lg font-bold text-navy-900 dark:text-navy-50 tracking-editorial flex items-center gap-2">
-                <HelpCircle class="w-5 h-5 text-navy-500" />
+            <!-- FAQ Section (Modern Web Guidance Accordion) -->
+            <section v-if="project.guide.faq?.length" class="space-y-4 pt-4" aria-labelledby="project-faq-heading">
+              <h2 id="project-faq-heading" class="text-lg font-bold text-navy-900 dark:text-navy-50 tracking-editorial flex items-center gap-2">
+                <HelpCircle class="w-5 h-5 text-navy-500" aria-hidden="true" />
                 <span>Pertanyaan Umum (FAQ)</span>
               </h2>
               <div class="space-y-3">
                 <details
                   v-for="item in project.guide.faq"
                   :key="item.question"
-                  class="group rounded-2xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark p-5"
+                  class="project-faq-item rounded-2xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark"
                 >
-                  <summary class="cursor-pointer font-semibold text-sm text-navy-900 dark:text-navy-100 list-none flex items-center justify-between gap-4">
+                  <summary class="project-faq-summary cursor-pointer select-none px-5 py-4 font-semibold text-sm text-navy-900 dark:text-navy-100">
                     <span>{{ item.question }}</span>
-                    <span class="font-mono text-xs text-navy-400 group-open:rotate-45 transition-transform">+</span>
                   </summary>
-                  <p class="mt-3 pt-3 border-t border-hairline-light dark:border-hairline-dark text-sm text-navy-600 dark:text-navy-400 leading-relaxed">
+                  <div class="px-5 pb-5 pt-3 border-t border-hairline-light dark:border-hairline-dark text-sm text-navy-600 dark:text-navy-400 leading-relaxed">
                     {{ item.answer }}
-                  </p>
+                  </div>
                 </details>
               </div>
-            </div>
+            </section>
 
             <!-- Tautan Legal Resmi di Tab Panduan (jika tersedia) -->
             <div
@@ -1152,86 +1346,201 @@ const handleTabKeydown = async (event: KeyboardEvent, index: number) => {
       closedby="any"
       @close="handleLightboxClose"
       :class="[
-        'project-lightbox m-auto max-h-[92dvh] overflow-hidden rounded-3xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark text-navy-900 dark:text-navy-100 p-0 shadow-2xl backdrop:bg-navy-950/90 backdrop:backdrop-blur-md',
-        lightboxMode === 'guide' ? 'w-[min(94vw,32rem)]' : 'w-[min(94vw,64rem)]'
+        'm-auto max-h-[92dvh] overflow-hidden rounded-3xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark text-navy-900 dark:text-navy-100 p-0 shadow-2xl backdrop:bg-navy-950/90 backdrop:backdrop-blur-md',
+        lightboxMode === 'guide' ? 'project-lightbox-split w-[min(94vw,52rem)]' : 'project-lightbox w-[min(94vw,64rem)]'
       ]"
     >
-      <div class="shrink-0 flex items-center justify-between gap-3 px-5 py-4 border-b border-hairline-light dark:border-hairline-dark">
-        <div class="min-w-0">
-          <span
-            v-if="currentLightboxItem?.subtitle"
-            class="block text-[10px] font-mono uppercase tracking-caps text-navy-500 dark:text-navy-400 truncate"
+      <!-- Split-View Mode untuk Screenshot Panduan Portrait -->
+      <template v-if="lightboxMode === 'guide'">
+        <div class="relative md:w-[56%] bg-navy-950 flex items-center justify-center p-4 sm:p-6 min-h-0">
+          <button
+            v-if="lightboxCount > 1"
+            type="button"
+            @click="prevLightboxItem"
+            aria-label="Layar sebelumnya"
+            class="absolute left-3 top-1/2 -translate-y-1/2 min-h-11 min-w-11 rounded-full bg-navy-900/85 hover:bg-navy-800 text-white border border-white/15 flex items-center justify-center cursor-pointer transition-colors motion-reduce:transition-none"
           >
-            {{ currentLightboxItem.subtitle }}
-          </span>
-          <h2 id="lightbox-title" class="text-xs sm:text-sm font-mono font-semibold truncate">
-            {{ currentLightboxItem?.title }}
-          </h2>
+            <ChevronLeft class="w-5 h-5 stroke-[1.75]" aria-hidden="true" />
+          </button>
+
+          <img
+            v-if="currentLightboxItem"
+            :src="currentLightboxItem.src"
+            :alt="currentLightboxItem.alt"
+            class="max-h-[50dvh] md:max-h-[78dvh] max-w-full w-auto h-auto object-contain rounded-2xl shadow-2xl ring-1 ring-white/10"
+          />
+
+          <button
+            v-if="lightboxCount > 1"
+            type="button"
+            @click="nextLightboxItem"
+            aria-label="Layar berikutnya"
+            class="absolute right-3 top-1/2 -translate-y-1/2 min-h-11 min-w-11 rounded-full bg-navy-900/85 hover:bg-navy-800 text-white border border-white/15 flex items-center justify-center cursor-pointer transition-colors motion-reduce:transition-none"
+          >
+            <ChevronRight class="w-5 h-5 stroke-[1.75]" aria-hidden="true" />
+          </button>
         </div>
-        <button
-          type="button"
-          autofocus
-          @click="closeLightbox"
-          aria-label="Tutup pratinjau"
-          class="min-h-11 min-w-11 rounded-xl border border-hairline-light dark:border-hairline-dark text-navy-500 hover:text-navy-900 dark:hover:text-white hover:border-navy-400 flex items-center justify-center cursor-pointer transition-colors motion-reduce:transition-none shrink-0"
-        >
-          <X class="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
-        </button>
-      </div>
 
-      <div class="relative flex-1 min-h-0 bg-navy-950 flex items-center justify-center p-4 sm:p-6">
-        <button
+        <div class="md:w-[44%] flex flex-col justify-between gap-4 p-5 sm:p-6 border-t md:border-t-0 md:border-l border-hairline-light dark:border-hairline-dark overflow-y-auto">
+          <div class="space-y-4">
+            <div class="flex items-start justify-between gap-3">
+              <div class="space-y-1 min-w-0">
+                <span v-if="currentLightboxItem?.subtitle" class="block text-[11px] font-mono uppercase tracking-caps text-navy-500 dark:text-navy-400 font-semibold">
+                  {{ currentLightboxItem.subtitle }}
+                </span>
+                <span class="block text-xs font-mono text-navy-500 dark:text-navy-400">
+                  Layar {{ lightboxCurrentNumber }} dari {{ lightboxCount }}
+                </span>
+              </div>
+              <button
+                type="button"
+                autofocus
+                @click="closeLightbox"
+                aria-label="Tutup pratinjau"
+                class="min-h-11 min-w-11 rounded-xl border border-hairline-light dark:border-hairline-dark text-navy-600 dark:text-navy-300 hover:text-navy-950 dark:hover:text-white hover:border-navy-400 flex items-center justify-center cursor-pointer transition-colors motion-reduce:transition-none shrink-0"
+              >
+                <X class="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
+              </button>
+            </div>
+
+            <div v-if="currentLightboxItem" class="space-y-2">
+              <h2 id="lightbox-title" class="text-base sm:text-lg font-bold text-navy-900 dark:text-navy-50 leading-snug">
+                {{ currentLightboxItem.title }}
+              </h2>
+              <p v-if="currentLightboxItem.description" class="text-xs sm:text-sm text-navy-600 dark:text-navy-400 leading-relaxed">
+                {{ currentLightboxItem.description }}
+              </p>
+            </div>
+          </div>
+
+          <div class="space-y-3 pt-3 border-t border-hairline-light dark:border-hairline-dark">
+            <div
+              v-if="allProjectGuideImages.length > 1"
+              class="grid grid-cols-7 gap-1.5"
+              role="group"
+              aria-label="Pilih layar pratinjau"
+            >
+              <button
+                v-for="(img, idx) in allProjectGuideImages"
+                :key="img.src"
+                type="button"
+                @click="openGuideLightboxAtIndex(idx)"
+                :aria-label="`Tampilkan layar ${idx + 1}: ${img.shortLabel || img.caption || img.stepTitle}`"
+                :class="[
+                  'aspect-[390/844] rounded-lg overflow-hidden border transition-all motion-reduce:transition-none cursor-pointer',
+                  guideLightboxIndex === idx
+                    ? 'ring-2 ring-navy-900 dark:ring-navy-100 border-navy-900 dark:border-navy-100 opacity-100'
+                    : 'border-hairline-light dark:border-hairline-dark opacity-55 hover:opacity-100'
+                ]"
+              >
+                <img :src="img.src" :alt="img.shortLabel || img.alt" class="w-full h-full object-cover object-top" />
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 text-xs font-mono">
+              <button
+                type="button"
+                @click="prevLightboxItem"
+                class="inline-flex items-center gap-1 min-h-11 px-3 py-2 rounded-xl border border-hairline-light dark:border-hairline-dark text-navy-700 dark:text-navy-300 hover:text-navy-950 dark:hover:text-white hover:border-navy-400 cursor-pointer transition-colors motion-reduce:transition-none"
+              >
+                <ChevronLeft class="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                <span>Sebelumnya</span>
+              </button>
+              <span class="hidden sm:inline text-[11px] text-navy-500 dark:text-navy-400">
+                ← → · Esc
+              </span>
+              <button
+                type="button"
+                @click="nextLightboxItem"
+                class="inline-flex items-center gap-1 min-h-11 px-3 py-2 rounded-xl border border-hairline-light dark:border-hairline-dark text-navy-700 dark:text-navy-300 hover:text-navy-950 dark:hover:text-white hover:border-navy-400 cursor-pointer transition-colors motion-reduce:transition-none"
+              >
+                <span>Berikutnya</span>
+                <ChevronRight class="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+        </div>
+      </template>
+
+      <!-- Standard Mode untuk Galeri Utama Proyek -->
+      <template v-else>
+        <div class="shrink-0 flex items-center justify-between gap-3 px-5 py-4 border-b border-hairline-light dark:border-hairline-dark">
+          <div class="min-w-0">
+            <span
+              v-if="currentLightboxItem?.subtitle"
+              class="block text-[10px] font-mono uppercase tracking-caps text-navy-500 dark:text-navy-400 truncate"
+            >
+              {{ currentLightboxItem.subtitle }}
+            </span>
+            <h2 id="lightbox-title" class="text-xs sm:text-sm font-mono font-semibold truncate">
+              {{ currentLightboxItem?.title }}
+            </h2>
+          </div>
+          <button
+            type="button"
+            autofocus
+            @click="closeLightbox"
+            aria-label="Tutup pratinjau"
+            class="min-h-11 min-w-11 rounded-xl border border-hairline-light dark:border-hairline-dark text-navy-500 hover:text-navy-900 dark:hover:text-white hover:border-navy-400 flex items-center justify-center cursor-pointer transition-colors motion-reduce:transition-none shrink-0"
+          >
+            <X class="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
+          </button>
+        </div>
+
+        <div class="relative flex-1 min-h-0 bg-navy-950 flex items-center justify-center p-4 sm:p-6">
+          <button
+            v-if="lightboxCount > 1"
+            type="button"
+            @click="prevLightboxItem"
+            aria-label="Pratinjau sebelumnya"
+            class="absolute left-3 top-1/2 -translate-y-1/2 min-h-11 min-w-11 rounded-full bg-navy-900/85 hover:bg-navy-800 text-white border border-white/15 flex items-center justify-center cursor-pointer transition-colors motion-reduce:transition-none"
+          >
+            <ChevronLeft class="w-5 h-5 stroke-[1.75]" aria-hidden="true" />
+          </button>
+
+          <img
+            v-if="currentLightboxItem"
+            :src="currentLightboxItem.src"
+            :alt="currentLightboxItem.alt"
+            class="max-h-[68dvh] max-w-full w-auto h-auto object-contain rounded-xl shadow-2xl"
+          />
+
+          <button
+            v-if="lightboxCount > 1"
+            type="button"
+            @click="nextLightboxItem"
+            aria-label="Pratinjau berikutnya"
+            class="absolute right-3 top-1/2 -translate-y-1/2 min-h-11 min-w-11 rounded-full bg-navy-900/85 hover:bg-navy-800 text-white border border-white/15 flex items-center justify-center cursor-pointer transition-colors motion-reduce:transition-none"
+          >
+            <ChevronRight class="w-5 h-5 stroke-[1.75]" aria-hidden="true" />
+          </button>
+        </div>
+
+        <div
           v-if="lightboxCount > 1"
-          type="button"
-          @click="prevLightboxItem"
-          aria-label="Pratinjau sebelumnya"
-          class="absolute left-3 top-1/2 -translate-y-1/2 min-h-11 min-w-11 rounded-full bg-navy-900/85 hover:bg-navy-800 text-white border border-white/15 flex items-center justify-center cursor-pointer transition-colors motion-reduce:transition-none"
+          class="shrink-0 flex items-center justify-between gap-3 px-5 py-3 border-t border-hairline-light dark:border-hairline-dark text-xs font-mono"
         >
-          <ChevronLeft class="w-5 h-5 stroke-[1.75]" aria-hidden="true" />
-        </button>
-
-        <img
-          v-if="currentLightboxItem"
-          :src="currentLightboxItem.src"
-          :alt="currentLightboxItem.alt"
-          class="max-h-[68dvh] max-w-full w-auto h-auto object-contain rounded-xl shadow-2xl"
-        />
-
-        <button
-          v-if="lightboxCount > 1"
-          type="button"
-          @click="nextLightboxItem"
-          aria-label="Pratinjau berikutnya"
-          class="absolute right-3 top-1/2 -translate-y-1/2 min-h-11 min-w-11 rounded-full bg-navy-900/85 hover:bg-navy-800 text-white border border-white/15 flex items-center justify-center cursor-pointer transition-colors motion-reduce:transition-none"
-        >
-          <ChevronRight class="w-5 h-5 stroke-[1.75]" aria-hidden="true" />
-        </button>
-      </div>
-
-      <div
-        v-if="lightboxCount > 1"
-        class="shrink-0 flex items-center justify-between gap-3 px-5 py-3 border-t border-hairline-light dark:border-hairline-dark text-xs font-mono"
-      >
-        <button
-          type="button"
-          @click="prevLightboxItem"
-          class="inline-flex items-center gap-1 min-h-11 px-3 py-2 rounded-xl border border-hairline-light dark:border-hairline-dark text-navy-700 dark:text-navy-300 hover:text-navy-950 dark:hover:text-white hover:border-navy-400 cursor-pointer transition-colors motion-reduce:transition-none"
-        >
-          <ChevronLeft class="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
-          <span>Sebelumnya</span>
-        </button>
-        <span class="text-navy-500 dark:text-navy-400">
-          {{ lightboxCurrentNumber }} / {{ lightboxCount }}
-        </span>
-        <button
-          type="button"
-          @click="nextLightboxItem"
-          class="inline-flex items-center gap-1 min-h-11 px-3 py-2 rounded-xl border border-hairline-light dark:border-hairline-dark text-navy-700 dark:text-navy-300 hover:text-navy-950 dark:hover:text-white hover:border-navy-400 cursor-pointer transition-colors motion-reduce:transition-none"
-        >
-          <span>Berikutnya</span>
-          <ChevronRight class="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
-        </button>
-      </div>
+          <button
+            type="button"
+            @click="prevLightboxItem"
+            class="inline-flex items-center gap-1 min-h-11 px-3 py-2 rounded-xl border border-hairline-light dark:border-hairline-dark text-navy-700 dark:text-navy-300 hover:text-navy-950 dark:hover:text-white hover:border-navy-400 cursor-pointer transition-colors motion-reduce:transition-none"
+          >
+            <ChevronLeft class="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+            <span>Sebelumnya</span>
+          </button>
+          <span class="text-navy-500 dark:text-navy-400">
+            {{ lightboxCurrentNumber }} / {{ lightboxCount }}
+          </span>
+          <button
+            type="button"
+            @click="nextLightboxItem"
+            class="inline-flex items-center gap-1 min-h-11 px-3 py-2 rounded-xl border border-hairline-light dark:border-hairline-dark text-navy-700 dark:text-navy-300 hover:text-navy-950 dark:hover:text-white hover:border-navy-400 cursor-pointer transition-colors motion-reduce:transition-none"
+          >
+            <span>Berikutnya</span>
+            <ChevronRight class="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+          </button>
+        </div>
+      </template>
     </dialog>
   </div>
 </template>
@@ -1240,6 +1549,63 @@ const handleTabKeydown = async (event: KeyboardEvent, index: number) => {
 .project-lightbox[open] {
   display: flex;
   flex-direction: column;
+}
+
+.project-lightbox-split[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+@media (min-width: 768px) {
+  .project-lightbox-split[open] {
+    flex-direction: row;
+  }
+}
+
+.project-faq-summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.project-faq-summary::-webkit-details-marker {
+  display: none;
+}
+
+.project-faq-summary::before {
+  content: '';
+  inline-size: 0.55rem;
+  block-size: 0.55rem;
+  flex-shrink: 0;
+  border-inline-end: 2px solid currentColor;
+  border-block-end: 2px solid currentColor;
+  transform: rotate(-45deg);
+  margin-inline-end: 0.15rem;
+}
+
+.project-faq-item[open] > .project-faq-summary::before {
+  transform: rotate(45deg);
+}
+
+.project-faq-item::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+.project-faq-item:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .project-faq-summary::before {
+    transition: transform 0.2s ease-out;
+  }
+
+  .project-faq-item::details-content {
+    transition: block-size 0.28s ease-in-out, content-visibility 0.28s allow-discrete;
+  }
 }
 
 .project-tab[aria-selected='true'] {

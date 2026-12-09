@@ -1,2 +1,3 @@
-/*    /index.html   200
-
+/cataty     /projects/cataty   301
+/cataty/*   /projects/cataty   301
+/*          /index.html        200
