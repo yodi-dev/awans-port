@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed, nextTick } from 'vue'
+import { ref, computed, nextTick, watch, onMounted, onUnmounted } from 'vue'
 import { projects, getProjectById } from '~/data/projects'
 import FadeIn from '~/components/common/FadeIn.vue'
 import {
@@ -8,6 +8,8 @@ import {
   ArrowUpRight,
   BookOpen,
   CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
   Cpu,
   ExternalLink,
   FileText,
@@ -83,6 +85,44 @@ useHead({
   ]
 })
 
+// Interactive Guide Walkthrough (for projects with step screenshots)
+const hasGuideImages = computed(() =>
+  Boolean(project.value?.guide?.steps.some((step) => step.images?.length))
+)
+const activeGuideStepIndex = ref(0)
+const activeGuideSubImageIndex = ref(0)
+
+const activeGuideStep = computed(
+  () => project.value?.guide?.steps[activeGuideStepIndex.value] ?? null
+)
+const activeGuideStageImage = computed(
+  () =>
+    activeGuideStep.value?.images?.[activeGuideSubImageIndex.value] ??
+    activeGuideStep.value?.images?.[0] ??
+    null
+)
+
+const allProjectGuideImages = computed(() =>
+  (project.value?.guide?.steps ?? []).flatMap((step) =>
+    (step.images ?? []).map((img) => ({
+      ...img,
+      stepTitle: step.title,
+      stepDescription: step.description
+    }))
+  )
+)
+
+const selectGuideStep = (index: number) => {
+  activeGuideStepIndex.value = index
+  activeGuideSubImageIndex.value = 0
+}
+
+watch(projectId, () => {
+  activeImageIndex.value = 0
+  activeGuideStepIndex.value = 0
+  activeGuideSubImageIndex.value = 0
+})
+
 // Screenshot gallery & native <dialog> lightbox
 const activeImageIndex = ref(0)
 const activeImage = computed(
@@ -90,12 +130,128 @@ const activeImage = computed(
 )
 
 const lightboxRef = ref<HTMLDialogElement | null>(null)
+const lightboxMode = ref<'gallery' | 'guide'>('gallery')
+const guideLightboxIndex = ref(0)
+
+const lightboxCount = computed(() =>
+  lightboxMode.value === 'guide'
+    ? allProjectGuideImages.value.length
+    : project.value?.screenshots.length || 0
+)
+
+const lightboxCurrentNumber = computed(() =>
+  lightboxMode.value === 'guide' ? guideLightboxIndex.value + 1 : activeImageIndex.value + 1
+)
+
+const currentLightboxItem = computed(() => {
+  if (lightboxMode.value === 'guide') {
+    const item = allProjectGuideImages.value[guideLightboxIndex.value]
+    return item
+      ? {
+          src: item.src,
+          alt: item.alt,
+          title: item.caption || item.stepTitle,
+          subtitle: item.stepTitle,
+          description: item.stepDescription
+        }
+      : null
+  }
+  return {
+    src: activeImage.value,
+    alt: `${project.value?.title} - Screenshot ${activeImageIndex.value + 1}`,
+    title: `${project.value?.title} — ${project.value?.screenshots.length ? `Screenshot ${activeImageIndex.value + 1} / ${project.value.screenshots.length}` : 'Pratinjau'}`,
+    subtitle: project.value?.category || '',
+    description: ''
+  }
+})
+
 const openLightbox = () => {
+  lightboxMode.value = 'gallery'
   lightboxRef.value?.showModal()
 }
+
+const openGuideImageLightbox = (src: string) => {
+  const idx = allProjectGuideImages.value.findIndex((item) => item.src === src)
+  guideLightboxIndex.value = idx >= 0 ? idx : 0
+  lightboxMode.value = 'guide'
+  lightboxRef.value?.showModal()
+}
+
+const prevLightboxItem = () => {
+  if (lightboxMode.value === 'guide') {
+    const len = allProjectGuideImages.value.length
+    if (!len) return
+    guideLightboxIndex.value = (guideLightboxIndex.value - 1 + len) % len
+  } else {
+    const len = project.value?.screenshots.length || 0
+    if (!len) return
+    activeImageIndex.value = (activeImageIndex.value - 1 + len) % len
+  }
+}
+
+const nextLightboxItem = () => {
+  if (lightboxMode.value === 'guide') {
+    const len = allProjectGuideImages.value.length
+    if (!len) return
+    guideLightboxIndex.value = (guideLightboxIndex.value + 1) % len
+  } else {
+    const len = project.value?.screenshots.length || 0
+    if (!len) return
+    activeImageIndex.value = (activeImageIndex.value + 1) % len
+  }
+}
+
 const closeLightbox = () => {
   lightboxRef.value?.close()
 }
+
+const handleLightboxClose = () => {
+  lightboxMode.value = 'gallery'
+}
+
+const handleLightboxKeydown = (e: KeyboardEvent) => {
+  if (!lightboxRef.value?.open) return
+  if (e.key === 'ArrowLeft') {
+    e.preventDefault()
+    prevLightboxItem()
+  } else if (e.key === 'ArrowRight') {
+    e.preventDefault()
+    nextLightboxItem()
+  }
+}
+
+let cleanupLightDismiss: (() => void) | null = null
+
+onMounted(() => {
+  window.addEventListener('keydown', handleLightboxKeydown)
+
+  const dialog = lightboxRef.value
+  if (dialog && !('closedBy' in HTMLDialogElement.prototype)) {
+    const isOutside = (e: PointerEvent) => {
+      const r = dialog.getBoundingClientRect()
+      return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom
+    }
+    let pressedOutside = false
+    const onPointerDown = (e: PointerEvent) => {
+      pressedOutside = isOutside(e)
+    }
+    const onPointerUp = (e: PointerEvent) => {
+      if (pressedOutside && isOutside(e)) dialog.close()
+      pressedOutside = false
+    }
+    dialog.addEventListener('pointerdown', onPointerDown)
+    dialog.addEventListener('pointerup', onPointerUp)
+    cleanupLightDismiss = () => {
+      dialog.removeEventListener('pointerdown', onPointerDown)
+      dialog.removeEventListener('pointerup', onPointerUp)
+    }
+  }
+})
+
+onUnmounted(() => {
+  window.removeEventListener('keydown', handleLightboxKeydown)
+  cleanupLightDismiss?.()
+})
 
 // Accessible Tabs (Selection follows focus + keyboard navigation)
 type TabId = 'overview' | 'guide' | 'tech'
@@ -179,7 +335,7 @@ const handleTabKeydown = async (event: KeyboardEvent, index: number) => {
             rel="noopener noreferrer"
             class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-navy-900 text-white hover:bg-navy-800 dark:bg-navy-100 dark:text-navy-950 dark:hover:bg-white transition-all font-semibold shadow-sm"
           >
-            <span>Buka Live Demo</span>
+            <span>{{ project.links.demoLabel || 'Buka Live Demo' }}</span>
             <ExternalLink class="w-3.5 h-3.5 stroke-[1.5]" />
           </a>
 
@@ -201,7 +357,7 @@ const handleTabKeydown = async (event: KeyboardEvent, index: number) => {
             class="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-emerald-500/40 bg-emerald-500/10 text-emerald-800 dark:text-emerald-300 hover:bg-emerald-500/20 transition-all font-semibold"
           >
             <BookOpen class="w-3.5 h-3.5 stroke-[1.5]" />
-            <span>Dokumentasi Lengkap</span>
+            <span>{{ project.links.docsLabel || 'Dokumentasi Lengkap' }}</span>
           </NuxtLink>
 
           <a
@@ -284,7 +440,7 @@ const handleTabKeydown = async (event: KeyboardEvent, index: number) => {
                 : 'border-transparent opacity-60 hover:opacity-100'
             ]"
           >
-            <img :src="img" :alt="`Thumbnail ${idx + 1}`" class="w-full h-full object-cover" />
+            <img :src="img" :alt="`Thumbnail ${idx + 1}`" class="w-full h-full object-cover object-top" />
           </button>
         </div>
       </section>
@@ -417,6 +573,38 @@ const handleTabKeydown = async (event: KeyboardEvent, index: number) => {
                 <span>{{ benefit }}</span>
               </li>
             </ul>
+          </div>
+
+          <!-- Tautan Legal Resmi (jika tersedia) -->
+          <div
+            v-if="project.legalLinks?.privacy || project.legalLinks?.terms"
+            class="p-5 rounded-2xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark flex flex-wrap items-center justify-between gap-4 text-xs font-mono"
+          >
+            <span class="uppercase tracking-caps text-navy-500 dark:text-navy-400 font-bold">
+              [ Tautan Legal Resmi ]
+            </span>
+            <div class="flex flex-wrap items-center gap-5">
+              <a
+                v-if="project.legalLinks?.privacy"
+                :href="project.legalLinks.privacy"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 text-navy-800 dark:text-navy-200 hover:text-navy-950 dark:hover:text-white underline underline-offset-4"
+              >
+                <span>Kebijakan Privasi</span>
+                <ExternalLink class="w-3 h-3 stroke-[1.5]" />
+              </a>
+              <a
+                v-if="project.legalLinks?.terms"
+                :href="project.legalLinks.terms"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 text-navy-800 dark:text-navy-200 hover:text-navy-950 dark:hover:text-white underline underline-offset-4"
+              >
+                <span>Syarat &amp; Ketentuan</span>
+                <ExternalLink class="w-3 h-3 stroke-[1.5]" />
+              </a>
+            </div>
           </div>
 
           <!-- Katalog Tema Tersedia (jika ada) -->
@@ -629,12 +817,160 @@ const handleTabKeydown = async (event: KeyboardEvent, index: number) => {
               </div>
             </div>
 
-            <!-- Step-by-Step Guide Cards -->
+            <!-- Step-by-Step Guide: Interactive Split-Stage if steps include screenshots, else standard cards -->
             <div class="space-y-4">
-              <h2 class="text-lg font-bold text-navy-900 dark:text-navy-50 tracking-editorial">
-                Langkah Penggunaan
-              </h2>
-              <div class="space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <h2 class="text-lg font-bold text-navy-900 dark:text-navy-50 tracking-editorial">
+                  Langkah Penggunaan
+                </h2>
+                <span
+                  v-if="hasGuideImages && project.guide.steps.length"
+                  class="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-surface-light dark:bg-surface-dark border border-hairline-light dark:border-hairline-dark text-navy-700 dark:text-navy-300"
+                >
+                  Langkah {{ activeGuideStepIndex + 1 }} / {{ project.guide.steps.length }}
+                </span>
+              </div>
+
+              <!-- Mode Walkthrough Interaktif -->
+              <div
+                v-if="hasGuideImages && activeGuideStep"
+                class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start"
+              >
+                <div class="lg:col-span-6 space-y-3">
+                  <div
+                    v-for="(step, sIdx) in project.guide.steps"
+                    :key="sIdx"
+                    :class="[
+                      'rounded-2xl border transition-colors motion-reduce:transition-none',
+                      activeGuideStepIndex === sIdx
+                        ? 'border-navy-900/40 dark:border-navy-200/40 bg-surface-light dark:bg-surface-dark shadow-sm'
+                        : 'border-hairline-light dark:border-hairline-dark bg-surface-light/70 dark:bg-surface-dark/60 hover:border-navy-400/50'
+                    ]"
+                  >
+                    <button
+                      type="button"
+                      @click="selectGuideStep(sIdx)"
+                      :aria-expanded="activeGuideStepIndex === sIdx"
+                      class="w-full min-h-14 px-5 py-4 flex items-center justify-between gap-3 text-left cursor-pointer rounded-2xl focus-visible:ring-2 focus-visible:ring-navy-600"
+                    >
+                      <span class="font-bold text-sm sm:text-base text-navy-900 dark:text-navy-50">
+                        {{ step.title }}
+                      </span>
+                      <span
+                        v-if="(step.images?.length || 0) > 1"
+                        class="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-canvas-light dark:bg-canvas-dark border border-hairline-light dark:border-hairline-dark text-navy-600 dark:text-navy-300 shrink-0"
+                      >
+                        {{ step.images?.length }} layar
+                      </span>
+                    </button>
+
+                    <div
+                      v-if="activeGuideStepIndex === sIdx"
+                      class="px-5 pb-5 pt-2 space-y-3 border-t border-hairline-light/70 dark:border-hairline-dark/70"
+                    >
+                      <p class="pt-2 text-sm text-navy-700 dark:text-navy-300 leading-relaxed">
+                        {{ step.description }}
+                      </p>
+                      <p
+                        v-if="step.tips"
+                        class="pt-2 text-xs font-mono text-navy-500 dark:text-navy-400 border-t border-hairline-light dark:border-hairline-dark"
+                      >
+                        Tips: {{ step.tips }}
+                      </p>
+                      <div v-if="(step.images?.length || 0) > 1" class="flex flex-wrap gap-2 pt-1">
+                        <button
+                          v-for="(img, imgIdx) in step.images"
+                          :key="img.src"
+                          type="button"
+                          @click="activeGuideSubImageIndex = imgIdx"
+                          :aria-pressed="activeGuideSubImageIndex === imgIdx"
+                          :class="[
+                            'min-h-10 px-3 py-1.5 rounded-xl text-xs font-mono border cursor-pointer transition-colors motion-reduce:transition-none',
+                            activeGuideSubImageIndex === imgIdx
+                              ? 'bg-navy-900 text-white border-navy-900 dark:bg-navy-100 dark:text-navy-950 dark:border-navy-100 font-semibold'
+                              : 'bg-canvas-light dark:bg-canvas-dark text-navy-700 dark:text-navy-300 border-hairline-light dark:border-hairline-dark'
+                          ]"
+                        >
+                          {{ img.caption?.split(':')[0] || `Layar ${imgIdx + 1}` }}
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="pt-2 flex items-center justify-between gap-3 text-xs font-mono">
+                    <button
+                      type="button"
+                      @click="selectGuideStep(Math.max(0, activeGuideStepIndex - 1))"
+                      :disabled="activeGuideStepIndex === 0"
+                      class="inline-flex items-center gap-1.5 min-h-11 px-4 py-2.5 rounded-xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark text-navy-800 dark:text-navy-200 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-colors motion-reduce:transition-none"
+                    >
+                      <ChevronLeft class="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
+                      <span>Sebelumnya</span>
+                    </button>
+                    <button
+                      type="button"
+                      @click="selectGuideStep(Math.min(project.guide.steps.length - 1, activeGuideStepIndex + 1))"
+                      :disabled="activeGuideStepIndex === project.guide.steps.length - 1"
+                      class="inline-flex items-center gap-1.5 min-h-11 px-4 py-2.5 rounded-xl bg-navy-900 text-white hover:bg-navy-800 dark:bg-navy-100 dark:text-navy-950 dark:hover:bg-white font-semibold disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-colors motion-reduce:transition-none"
+                    >
+                      <span>Berikutnya</span>
+                      <ChevronRight class="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Panggung Pratinjau HP Sticky -->
+                <div class="lg:col-span-6 lg:sticky lg:top-28">
+                  <div
+                    v-if="activeGuideStageImage"
+                    class="rounded-3xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark p-6 sm:p-8 shadow-sm space-y-5"
+                  >
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                      <span class="font-mono text-xs font-semibold text-navy-800 dark:text-navy-200">
+                        {{ activeGuideStep.title }}
+                      </span>
+                      <button
+                        type="button"
+                        @click="openGuideImageLightbox(activeGuideStageImage.src)"
+                        class="inline-flex items-center gap-1.5 min-h-10 px-3 py-1.5 rounded-xl border border-hairline-light dark:border-hairline-dark bg-canvas-light dark:bg-canvas-dark text-navy-800 dark:text-navy-200 hover:border-navy-400 text-xs font-mono font-semibold cursor-pointer transition-colors motion-reduce:transition-none"
+                      >
+                        <Maximize2 class="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+                        <span>Perbesar</span>
+                      </button>
+                    </div>
+
+                    <div class="flex justify-center py-1">
+                      <button
+                        type="button"
+                        @click="openGuideImageLightbox(activeGuideStageImage.src)"
+                        :aria-label="`Perbesar pratinjau ${activeGuideStageImage.caption || activeGuideStep.title}`"
+                        class="group relative w-[216px] sm:w-[240px] rounded-[34px] p-2 bg-navy-950 dark:bg-navy-900 ring-1 ring-white/15 shadow-2xl hover:-translate-y-0.5 transition-transform motion-reduce:transition-none cursor-pointer"
+                      >
+                        <div class="w-16 h-1 rounded-full bg-white/15 mx-auto mb-1.5" aria-hidden="true"></div>
+                        <div class="relative overflow-hidden rounded-[26px] bg-white aspect-[390/844]">
+                          <img
+                            :src="activeGuideStageImage.src"
+                            :alt="activeGuideStageImage.alt"
+                            width="560"
+                            height="1212"
+                            class="w-full h-full object-cover"
+                          />
+                        </div>
+                      </button>
+                    </div>
+
+                    <p
+                      v-if="activeGuideStageImage.caption"
+                      class="text-xs font-mono text-navy-600 dark:text-navy-400 text-center max-w-sm mx-auto leading-relaxed"
+                    >
+                      {{ activeGuideStageImage.caption }}
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Mode Kartu Standar (Proyek tanpa screenshot langkah) -->
+              <div v-else class="space-y-4">
                 <div
                   v-for="(step, sIdx) in project.guide.steps"
                   :key="sIdx"
@@ -676,6 +1012,38 @@ const handleTabKeydown = async (event: KeyboardEvent, index: number) => {
                     {{ item.answer }}
                   </p>
                 </details>
+              </div>
+            </div>
+
+            <!-- Tautan Legal Resmi di Tab Panduan (jika tersedia) -->
+            <div
+              v-if="project.legalLinks?.privacy || project.legalLinks?.terms"
+              class="p-5 rounded-2xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark flex flex-wrap items-center justify-between gap-4 text-xs font-mono"
+            >
+              <span class="uppercase tracking-caps text-navy-500 dark:text-navy-400 font-bold">
+                [ Dokumen Legal ]
+              </span>
+              <div class="flex flex-wrap items-center gap-5">
+                <a
+                  v-if="project.legalLinks?.privacy"
+                  :href="project.legalLinks.privacy"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 text-navy-800 dark:text-navy-200 hover:text-navy-950 dark:hover:text-white underline underline-offset-4"
+                >
+                  <span>Kebijakan Privasi</span>
+                  <ExternalLink class="w-3 h-3 stroke-[1.5]" />
+                </a>
+                <a
+                  v-if="project.legalLinks?.terms"
+                  :href="project.legalLinks.terms"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 text-navy-800 dark:text-navy-200 hover:text-navy-950 dark:hover:text-white underline underline-offset-4"
+                >
+                  <span>Syarat &amp; Ketentuan</span>
+                  <ExternalLink class="w-3 h-3 stroke-[1.5]" />
+                </a>
               </div>
             </div>
           </template>
@@ -777,39 +1145,103 @@ const handleTabKeydown = async (event: KeyboardEvent, index: number) => {
       </NuxtLink>
     </nav>
 
-    <!-- Native <dialog> Lightbox Modal (modern-web-guidance) -->
+    <!-- Native <dialog> Lightbox Modal (modern-web-guidance + ui-ux-pro-max) -->
     <dialog
       ref="lightboxRef"
       aria-labelledby="lightbox-title"
       closedby="any"
-      class="w-full max-w-5xl rounded-2xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark text-navy-900 dark:text-navy-100 p-0 shadow-2xl backdrop:bg-navy-950/80 backdrop:backdrop-blur-sm"
+      @close="handleLightboxClose"
+      :class="[
+        'project-lightbox m-auto max-h-[92dvh] overflow-hidden rounded-3xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark text-navy-900 dark:text-navy-100 p-0 shadow-2xl backdrop:bg-navy-950/90 backdrop:backdrop-blur-md',
+        lightboxMode === 'guide' ? 'w-[min(94vw,32rem)]' : 'w-[min(94vw,64rem)]'
+      ]"
     >
-      <div class="flex items-center justify-between px-5 py-4 border-b border-hairline-light dark:border-hairline-dark">
-        <h2 id="lightbox-title" class="text-sm font-mono font-semibold truncate">
-          {{ project.title }} — Screenshot {{ activeImageIndex + 1 }} / {{ project.screenshots.length }}
-        </h2>
+      <div class="shrink-0 flex items-center justify-between gap-3 px-5 py-4 border-b border-hairline-light dark:border-hairline-dark">
+        <div class="min-w-0">
+          <span
+            v-if="currentLightboxItem?.subtitle"
+            class="block text-[10px] font-mono uppercase tracking-caps text-navy-500 dark:text-navy-400 truncate"
+          >
+            {{ currentLightboxItem.subtitle }}
+          </span>
+          <h2 id="lightbox-title" class="text-xs sm:text-sm font-mono font-semibold truncate">
+            {{ currentLightboxItem?.title }}
+          </h2>
+        </div>
         <button
           type="button"
           autofocus
           @click="closeLightbox"
           aria-label="Tutup pratinjau"
-          class="p-1.5 rounded-lg text-navy-500 hover:text-navy-900 dark:hover:text-white hover:bg-navy-100/60 dark:hover:bg-navy-800/60 transition-colors"
+          class="min-h-11 min-w-11 rounded-xl border border-hairline-light dark:border-hairline-dark text-navy-500 hover:text-navy-900 dark:hover:text-white hover:border-navy-400 flex items-center justify-center cursor-pointer transition-colors motion-reduce:transition-none shrink-0"
         >
-          <X class="w-4 h-4 stroke-[1.75]" />
+          <X class="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
         </button>
       </div>
-      <div class="bg-navy-950 flex items-center justify-center p-2 sm:p-4 max-h-[80vh]">
+
+      <div class="relative flex-1 min-h-0 bg-navy-950 flex items-center justify-center p-4 sm:p-6">
+        <button
+          v-if="lightboxCount > 1"
+          type="button"
+          @click="prevLightboxItem"
+          aria-label="Pratinjau sebelumnya"
+          class="absolute left-3 top-1/2 -translate-y-1/2 min-h-11 min-w-11 rounded-full bg-navy-900/85 hover:bg-navy-800 text-white border border-white/15 flex items-center justify-center cursor-pointer transition-colors motion-reduce:transition-none"
+        >
+          <ChevronLeft class="w-5 h-5 stroke-[1.75]" aria-hidden="true" />
+        </button>
+
         <img
-          :src="activeImage"
-          :alt="`${project.title} - Screenshot ${activeImageIndex + 1}`"
-          class="max-h-[72vh] w-auto object-contain rounded-lg"
+          v-if="currentLightboxItem"
+          :src="currentLightboxItem.src"
+          :alt="currentLightboxItem.alt"
+          class="max-h-[68dvh] max-w-full w-auto h-auto object-contain rounded-xl shadow-2xl"
         />
+
+        <button
+          v-if="lightboxCount > 1"
+          type="button"
+          @click="nextLightboxItem"
+          aria-label="Pratinjau berikutnya"
+          class="absolute right-3 top-1/2 -translate-y-1/2 min-h-11 min-w-11 rounded-full bg-navy-900/85 hover:bg-navy-800 text-white border border-white/15 flex items-center justify-center cursor-pointer transition-colors motion-reduce:transition-none"
+        >
+          <ChevronRight class="w-5 h-5 stroke-[1.75]" aria-hidden="true" />
+        </button>
+      </div>
+
+      <div
+        v-if="lightboxCount > 1"
+        class="shrink-0 flex items-center justify-between gap-3 px-5 py-3 border-t border-hairline-light dark:border-hairline-dark text-xs font-mono"
+      >
+        <button
+          type="button"
+          @click="prevLightboxItem"
+          class="inline-flex items-center gap-1 min-h-11 px-3 py-2 rounded-xl border border-hairline-light dark:border-hairline-dark text-navy-700 dark:text-navy-300 hover:text-navy-950 dark:hover:text-white hover:border-navy-400 cursor-pointer transition-colors motion-reduce:transition-none"
+        >
+          <ChevronLeft class="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+          <span>Sebelumnya</span>
+        </button>
+        <span class="text-navy-500 dark:text-navy-400">
+          {{ lightboxCurrentNumber }} / {{ lightboxCount }}
+        </span>
+        <button
+          type="button"
+          @click="nextLightboxItem"
+          class="inline-flex items-center gap-1 min-h-11 px-3 py-2 rounded-xl border border-hairline-light dark:border-hairline-dark text-navy-700 dark:text-navy-300 hover:text-navy-950 dark:hover:text-white hover:border-navy-400 cursor-pointer transition-colors motion-reduce:transition-none"
+        >
+          <span>Berikutnya</span>
+          <ChevronRight class="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
+        </button>
       </div>
     </dialog>
   </div>
 </template>
 
 <style scoped>
+.project-lightbox[open] {
+  display: flex;
+  flex-direction: column;
+}
+
 .project-tab[aria-selected='true'] {
   @apply text-navy-950 dark:text-white font-semibold;
 }

@@ -1,7 +1,14 @@
+export interface ProjectGuideImage {
+  src: string
+  alt: string
+  caption?: string
+}
+
 export interface ProjectGuideStep {
   title: string
   description: string
   tips?: string
+  images?: ProjectGuideImage[]
 }
 
 export interface ProjectFaqItem {
@@ -81,8 +88,14 @@ export interface Project {
   }
   links: {
     demo?: string
+    demoLabel?: string
     github?: string
     docs?: string
+    docsLabel?: string
+  }
+  legalLinks?: {
+    privacy?: string
+    terms?: string
   }
   screenshots: string[]
   guide?: ProjectGuide
@@ -174,6 +187,161 @@ export const projects: Project[] = [
         {
           question: 'Printer thermal apa saja yang didukung?',
           answer: 'Mendukung printer thermal 58mm dan 80mm melalui Web Bluetooth (Android/PC), WebUSB (kabel OTG/PC), Web Serial, serta printer OS biasa lewat dialog cetak browser.'
+        }
+      ]
+    }
+  },
+  {
+    id: 'cataty',
+    title: 'Cataty by Awanbeo',
+    subtitle: 'Catatan keuangan pribadi offline-first (PWA) dengan ledger akurat, pemisahan saldo siap pakai, & backup Google Drive pribadi',
+    category: 'Produk Digital',
+    badge: 'Produk Utama · PWA Offline',
+    featured: true,
+    status: 'Digunakan Aktif',
+    year: '2026',
+    banner: '/images/og/cataty.png',
+    clientView: {
+      targetAudience: 'Individu, Pekerja, Mahasiswa, & Keluarga yang Ingin Mencatat Keuangan Harian secara Rapi & Privat',
+      problem: 'Banyak aplikasi pencatat keuangan mewajibkan pembuatan akun, bergantung pada koneksi internet, penuh iklan atau langganan, serta mencampurkan uang siap pakai harian dengan tabungan sehingga saldo operasional sulit dipantau.',
+      solution: 'Aplikasi PWA catatan keuangan pribadi 100% gratis (tanpa iklan, tanpa langganan) dan offline-first. Seluruh catatan disimpan lokal di perangkat (IndexedDB) tanpa server backend, memakai perhitungan ledger-first akurat, memisahkan Available Balance vs Total Aset & Net Worth, dan mendukung backup opsional ke Google Drive pribadi.',
+      keyBenefits: [
+        '100% Offline-First & Bisa Di-install (PWA): langsung jalan di browser HP/desktop dan dapat dipasang ke Home Screen Android & iOS Safari tanpa internet',
+        'Privasi Penuh (Data Milik Sendiri): seluruh data tersimpan lokal di IndexedDB browser tanpa akun wajib maupun pelacakan, dengan backup opsional Google Drive pribadi (drive.file)',
+        'Ledger-First & Akurat: saldo akun dihitung otomatis dari saldo awal + pemasukan − pengeluaran + transfer ± reconcile + mutasi utang/piutang',
+        'Pisahkan Available Balance vs Total Aset & Net Worth: uang siap pakai harian terpisah dari tabungan/investasi, lengkap dengan tombol ikon mata untuk menyembunyikan nominal',
+        'Multi-Item dalam Satu Struk & Otomatisasi: pecah satu struk menjadi beberapa item/kategori, saran auto-fill pintar, transaksi berulang 1-tap, serta pencatatan utang & piutang'
+      ]
+    },
+    techView: {
+      stack: ['PWA (Offline-First)', 'IndexedDB (12 Tabel)', 'Google Drive API (drive.file)', 'JSON & CSV Export', 'Cloudflare Pages'],
+      architecture: 'Arsitektur Offline-First PWA tanpa server backend: seluruh data ledger (12 tabel) tersimpan lokal di IndexedDB browser dengan preferensi tampilan privasi di localStorage, serta pencadangan opsional langsung ke Google Drive pribadi pengguna (cataty-backup.json).',
+      technicalHighlights: [
+        'Ledger-first calculation engine tanpa edit saldo langsung; penyesuaian saldo menggunakan fitur Cocokkan Saldo (Reconcile) yang tercatat rapi di riwayat',
+        'Google Drive Sync (scope terbatas drive.file) dengan Smart Auto-Backup saat online, proteksi konflik perangkat baru, dan Riwayat Versi Google Drive',
+        'Ekspor & Impor snapshot lengkap JSON (seluruh 12 tabel data) serta ekspor transaksi ke format CSV',
+        'Proteksi saldo kurang pada transaksi berulang untuk jenis Pengeluaran dan Transfer guna mencegah saldo minus tak sengaja'
+      ]
+    },
+    links: {
+      demo: 'https://cataty.awanbeo.my.id',
+      demoLabel: 'Buka Aplikasi',
+      docs: '/cataty',
+      docsLabel: 'Halaman Perkenalan & Panduan'
+    },
+    legalLinks: {
+      privacy: 'https://cataty.awanbeo.my.id/privacy.html',
+      terms: 'https://cataty.awanbeo.my.id/terms.html'
+    },
+    screenshots: [
+      '/images/cataty/banner.webp',
+      '/images/cataty/ss-beranda.webp',
+      '/images/cataty/ss-akun.webp',
+      '/images/cataty/ss-catat.webp',
+      '/images/cataty/ss-berulang.webp',
+      '/images/cataty/ss-laporan.webp',
+      '/images/cataty/ss-anggaran.webp',
+      '/images/cataty/ss-backup.webp'
+    ],
+    seo: {
+      title: 'Cataty — Catatan Keuangan Pribadi | Detail & Panduan | Awanbeo',
+      description: 'Catat keuangan harian lebih rapi, cepat di HP, tanpa server, dan tetap tersinkron ke Google Drive pribadi. 100% gratis & offline-first PWA oleh Awanbeo.',
+      ogImage: '/images/og/cataty.png',
+      ogImageAlt: 'Cataty — Catatan Keuangan Pribadi Offline-First PWA oleh Awanbeo'
+    },
+    guide: {
+      intro: 'Cataty siap digunakan dalam 3 menit langsung dari browser HP atau desktop tanpa membuat akun, tanpa iklan, dan tanpa biaya langganan.',
+      quickStartNote: 'Buka https://cataty.awanbeo.my.id (atau cerminan Cloudflare Pages di https://cataty.pages.dev). Di Chrome Android pilih "Tambahkan ke Layar Utama / Install App", atau di Safari iPhone/iPad tekan Share → Add to Home Screen.',
+      steps: [
+        {
+          title: '1. Buka & Pasang di HP (Opsional)',
+          description: 'Buka https://cataty.awanbeo.my.id di browser HP atau desktop. Di Chrome Android pilih "Tambahkan ke Layar Utama / Install App", atau di Safari iPhone/iPad tekan tombol Share → Add to Home Screen agar dapat dipakai layaknya aplikasi native meski offline.',
+          images: [
+            {
+              src: '/images/cataty/ss-beranda.webp',
+              alt: 'Tampilan Beranda Cataty menampilkan Available Balance, Total Aset, Net Worth, Arus Kas Hari Ini, dan transaksi terbaru',
+              caption: 'Beranda: Available Balance, ikon mata privasi, & tombol +'
+            }
+          ]
+        },
+        {
+          title: '2. Atur Akun & Saldo Awal',
+          description: 'Masuk ke Lainnya → Kelola Akun. Edit atau tambah rekening, tunai, e-wallet, tabungan, maupun investasi kamu, lalu tentukan mana yang masuk Available Balance (uang siap pakai) dan mana yang dipisah.',
+          tips: 'Gunakan tombol Timbangan (Cocokkan Saldo / Reconcile) jika ingin menyamakan saldo awal dengan kondisi rekening sekarang.',
+          images: [
+            {
+              src: '/images/cataty/ss-akun.webp',
+              alt: 'Tampilan menu Kelola Akun Cataty menampilkan Total Available, Total Non-Available, daftar akun, dan tombol Timbangan Reconcile',
+              caption: 'Kelola Akun: Available vs Non-Available & ikon Timbangan'
+            }
+          ]
+        },
+        {
+          title: '3. Catat Transaksi Harian',
+          description: 'Tekan tombol + di tengah bawah (atau pintasan di Beranda). Pilih Pengeluaran, Pemasukan, atau Transfer. Saat mengetik judul, Cataty juga memberi saran auto-fill dari histori transaksi sebelumnya.',
+          tips: 'Jika satu struk berisi beberapa jenis barang atau kategori berbeda, aktifkan mode Multi-Item.',
+          images: [
+            {
+              src: '/images/cataty/ss-catat.webp',
+              alt: 'Form Catat Transaksi Cataty dalam Mode Multi-Item dengan dua baris item dan kategori berbeda',
+              caption: 'Form + Catat: Mode Multi-Item dalam satu struk'
+            }
+          ]
+        },
+        {
+          title: '4. Jadwalkan Tagihan Rutin & Pantau Laporan',
+          description: 'Tambahkan rutinitas harian, mingguan, bulanan, atau tahunan di Lainnya → Transaksi Berulang, lalu pantau arus kas, grafik tren 6 bulan, serta anggaran bulanan di tab Laporan.',
+          images: [
+            {
+              src: '/images/cataty/ss-berulang.webp',
+              alt: 'Daftar Transaksi Berulang Cataty dengan jadwal rutin dan tombol konfirmasi 1-tap Catat',
+              caption: 'Transaksi Berulang: jadwal rutin & konfirmasi 1-tap'
+            },
+            {
+              src: '/images/cataty/ss-laporan.webp',
+              alt: 'Halaman Laporan Keuangan Cataty menampilkan ringkasan periode, breakdown kategori, dan grafik tren 6 bulan terakhir',
+              caption: 'Laporan: breakdown kategori & tren 6 bulan'
+            },
+            {
+              src: '/images/cataty/ss-anggaran.webp',
+              alt: 'Tab Anggaran (Budget) Cataty menampilkan progres batas pengeluaran bulanan per kategori',
+              caption: 'Anggaran: pantau progres batas pengeluaran bulanan'
+            }
+          ]
+        },
+        {
+          title: '5. Aktifkan Cadangan Google Drive',
+          description: 'Buka Lainnya → Pencadangan & Ekspor Data (atau ketuk indikator status di kanan atas), lalu hubungkan akun Google kamu. Data cadangan tersimpan aman di Google Drive pribadi (cataty-backup.json).',
+          tips: 'Kamu juga bisa mengunduh cadangan JSON lengkap (12 tabel) atau ekspor CSV kapan saja.',
+          images: [
+            {
+              src: '/images/cataty/ss-backup.webp',
+              alt: 'Menu Pencadangan & Ekspor Data Cataty menampilkan Google Drive Backup serta Ekspor JSON, Impor JSON, dan Ekspor CSV',
+              caption: 'Pencadangan: Google Drive Backup & Ekspor/Impor JSON/CSV'
+            }
+          ]
+        }
+      ],
+      faq: [
+        {
+          question: 'Apakah Cataty berbayar atau ada iklannya?',
+          answer: 'Tidak. Cataty 100% gratis dan bebas iklan serta tanpa biaya langganan.'
+        },
+        {
+          question: 'Di mana data keuangan saya disimpan?',
+          answer: 'Di browser perangkat kamu sendiri (IndexedDB). Jika kamu menghubungkan Google Drive, salinan cadangannya hanya disimpan di Google Drive pribadi kamu.'
+        },
+        {
+          question: 'Apakah pengembang bisa melihat isi catatan keuangan atau file Google Drive saya?',
+          answer: 'Tidak. Cataty tidak punya server backend untuk membaca data pengguna, dan integrasi Google Drive memakai izin terbatas drive.file sehingga hanya bisa menyentuh file cataty-backup.json yang dibuat oleh Cataty sendiri.'
+        },
+        {
+          question: 'Bagaimana jika saya ganti HP atau membersihkan data browser?',
+          answer: 'Sebelum reset/ganti HP, pastikan sudah menekan Sinkronkan Sekarang di menu Pencadangan Google Drive atau mengunduh file cadangan JSON. Di perangkat baru, cukup buka Cataty dan pulihkan dari Google Drive atau file JSON tersebut.'
+        },
+        {
+          question: 'Kenapa saldo akun saya tidak bisa diedit langsung?',
+          answer: 'Cataty memakai prinsip ledger-first supaya setiap perubahan saldo punya jejak yang jelas. Gunakan fitur Cocokkan Saldo (Reconcile) di menu Kelola Akun untuk menyesuaikan saldo aktual.'
         }
       ]
     }

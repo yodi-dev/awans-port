@@ -131,7 +131,7 @@ const closeProjectModal = () => {
                     rel="noopener noreferrer"
                     class="inline-flex items-center gap-1 text-emerald-700 dark:text-emerald-400 hover:text-emerald-900 dark:hover:text-emerald-300 transition-colors font-semibold group/demo"
                   >
-                    <span class="underline underline-offset-4">Live Demo</span>
+                    <span class="underline underline-offset-4">{{ project.links.demoLabel || 'Live Demo' }}</span>
                     <ExternalLink class="w-3 h-3 stroke-[1.5] group-hover/demo:-translate-y-0.5 group-hover/demo:translate-x-0.5 transition-transform" />
                   </a>
 

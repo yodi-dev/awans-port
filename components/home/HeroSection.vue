@@ -29,7 +29,7 @@ import { ArrowDownRight, ArrowUpRight } from '@lucide/vue'
 
           <p
             class="text-lg sm:text-xl text-navy-800/80 dark:text-navy-200/80 leading-relaxed max-w-2xl font-normal animate-fade-up [animation-delay:150ms]">
-            <strong>Awanbeo</strong> merancang dan membangun sistem web serta produk digital mandiri seperti <strong>Kasiry</strong>, <strong>Undangy</strong>, dan <strong>Pesany</strong>—rapi, cepat, dan mudah digunakan oleh UMKM, sekolah, maupun staf lapangan.
+            <strong>Awanbeo</strong> merancang dan membangun sistem web serta produk digital mandiri seperti <strong>Kasiry</strong>, <strong>Cataty</strong>, <strong>Undangy</strong>, dan <strong>Pesany</strong>—rapi, cepat, dan mudah digunakan oleh UMKM, sekolah, maupun staf lapangan.
           </p>
 
           <!-- Action Buttons (Tactile & Refined) -->

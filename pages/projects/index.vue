@@ -7,7 +7,7 @@ import IconGithub from '~/components/icons/IconGithub.vue'
 
 useSeoMeta({
   title: 'Daftar Seluruh Proyek & Produk Digital | Awanbeo',
-  description: 'Katalog lengkap produk digital dan sistem web yang dibangun oleh Awanbeo: Kasiry, Undangy, Jef Lee Photography, POS App, sistem sekolah, dan layanan klinik.',
+  description: 'Katalog lengkap produk digital dan sistem web yang dibangun oleh Awanbeo: Kasiry, Cataty, Undangy, Jef Lee Photography, POS App, sistem sekolah, dan layanan klinik.',
   ogTitle: 'Daftar Seluruh Proyek & Produk Digital | Awanbeo',
   ogDescription: 'Katalog lengkap produk digital dan sistem web yang dibangun oleh Awanbeo untuk UMKM, sekolah, dan institusi.',
   ogUrl: 'https://awanbeo.my.id/projects',
@@ -106,7 +106,7 @@ const filteredProjects = computed(() => {
               onlyWithDemo ? 'bg-emerald-500' : 'bg-navy-300 dark:bg-navy-700'
             ]"
           ></span>
-          <span>Punya Live Demo ({{ projects.filter(p => p.links.demo).length }})</span>
+          <span>Live App &amp; Demo ({{ projects.filter(p => p.links.demo).length }})</span>
         </button>
       </div>
     </FadeIn>
@@ -208,7 +208,7 @@ const filteredProjects = computed(() => {
                   rel="noopener noreferrer"
                   class="inline-flex items-center gap-1 text-emerald-700 dark:text-emerald-400 hover:text-emerald-900 dark:hover:text-emerald-300 font-semibold"
                 >
-                  <span class="underline underline-offset-4">Live Demo</span>
+                  <span class="underline underline-offset-4">{{ project.links.demoLabel || 'Live Demo' }}</span>
                   <ExternalLink class="w-3 h-3 stroke-[1.5]" />
                 </a>
 

@@ -7,7 +7,7 @@ export default defineNuxtConfig({
     preset: 'cloudflare-pages',
     prerender: {
       crawlLinks: true,
-      routes: ['/', '/projects', '/blog']
+      routes: ['/', '/projects', '/blog', '/cataty']
     }
   },
 

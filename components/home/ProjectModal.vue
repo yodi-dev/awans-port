@@ -111,11 +111,11 @@ onUnmounted(() => {
             
             <!-- Screenshots Frame -->
             <div
-              v-if="project.screenshots && project.screenshots.length"
+              v-if="project.screenshots?.length || project.banner"
               class="relative rounded-xl overflow-hidden bg-navy-950 border border-hairline-light dark:border-hairline-dark aspect-video flex items-center justify-center group"
             >
               <img
-                :src="project.screenshots[currentSlide]"
+                :src="project.screenshots?.length ? project.screenshots[currentSlide] : project.banner"
                 :alt="project.title + ' Screenshot'"
                 class="w-full h-full object-contain"
               />
@@ -286,7 +286,7 @@ onUnmounted(() => {
                 rel="noopener noreferrer"
                 class="inline-flex items-center gap-1.5 text-navy-900 dark:text-navy-100 hover:text-navy-600 dark:hover:text-white transition-colors underline underline-offset-4"
               >
-                <span>Kunjungi Live Demo</span>
+                <span>{{ project.links.demoLabel || 'Kunjungi Live Demo' }}</span>
                 <ExternalLink class="w-3.5 h-3.5 stroke-[1.5]" />
               </a>
 
