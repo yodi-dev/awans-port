@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { projects, featuredProjects, type Project } from '~/data/projects'
+import { projects, customProjects, archiveProjects, type Project } from '~/data/projects'
 import ProjectModal from '~/components/home/ProjectModal.vue'
 import FadeIn from '~/components/common/FadeIn.vue'
-import { ArrowUpRight, ArrowRight, Eye, ExternalLink, BookOpen } from '@lucide/vue'
+import { ArrowRight, ArrowUpRight, ExternalLink, Eye } from '@lucide/vue'
 import IconGithub from '~/components/icons/IconGithub.vue'
 
 const selectedProject = ref<Project | null>(null)
@@ -21,201 +21,204 @@ const closeProjectModal = () => {
 </script>
 
 <template>
-  <section id="proyek" class="py-24 md:py-32 border-b border-hairline-light dark:border-hairline-dark">
+  <section id="proyek" class="py-16 md:py-20 border-b border-hairline-light dark:border-hairline-dark">
     <div class="max-w-6xl mx-auto px-6">
-      
+
       <!-- Section Header -->
       <FadeIn>
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-20 pb-8 border-b border-hairline-light dark:border-hairline-dark">
-          <div class="lg:col-span-8 space-y-3">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-12 pb-8 border-b border-hairline-light dark:border-hairline-dark">
+          <div class="lg:col-span-7 space-y-3">
             <span class="font-mono text-xs uppercase tracking-caps text-navy-500/80 dark:text-navy-400">
-              [ 02 — Studi Kasus & Karya Terpilih ]
+              [ 02 — Web Custom &amp; Arsip ]
             </span>
-            <h2 class="text-3xl sm:text-4xl font-bold text-navy-900 dark:text-navy-50 tracking-editorial">
-              Bukti Rekayasa yang Telah Diuji di Lapangan
+            <h2 class="text-3xl sm:text-4xl font-bold text-navy-900 dark:text-navy-50 tracking-editorial [text-wrap:balance]">
+              Web Custom Pesanan Klien
             </h2>
           </div>
-          <div class="lg:col-span-4 lg:text-right">
-            <p class="text-sm text-navy-600/70 dark:text-navy-400 leading-relaxed font-normal">
-              Karya nyata yang memecahkan masalah operasional nyata, dari institusi pendidikan kejuruan hingga toko ritel lokal.
+          <div class="lg:col-span-5 lg:text-right">
+            <p class="text-sm text-navy-600/80 dark:text-navy-400 leading-relaxed [text-wrap:balance]">
+              Website &amp; sistem khusus sesuai kebutuhan klien.
             </p>
           </div>
         </div>
       </FadeIn>
 
-      <!-- Expansive Project Showcase (Proyek Highlight Ber-Demo) -->
-      <div class="space-y-24 md:space-y-32">
-        <article
-          v-for="(project, index) in featuredProjects"
+      <!-- Custom Client Projects (2-Column Clean Grid, No Subtitle Clutter) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+        <FadeIn
+          v-for="(project, idx) in customProjects"
           :key="project.id"
-          class="space-y-8 group"
+          :delay="idx * 80"
         >
-          <FadeIn :delay="index * 120">
-            <!-- Top Meta Row -->
-            <div class="flex flex-wrap items-center justify-between gap-4 text-xs font-mono uppercase tracking-caps text-navy-500/70 dark:text-navy-400 border-b border-hairline-light dark:border-hairline-dark pb-4">
-              <div class="flex items-center gap-3">
-                <span class="text-navy-900 dark:text-navy-100 font-bold">0{{ index + 1 }}</span>
-                <span>/</span>
-                <span>{{ project.category }}</span>
-              </div>
-              <div class="flex items-center gap-2">
-                <span v-for="t in project.techView.stack.slice(0, 3)" :key="t" class="text-navy-600/80 dark:text-navy-400">
-                  #{{ t }}
-                </span>
-              </div>
-            </div>
-
-            <!-- Project Focal Preview (Large Canvas Frame with Subtle Zoom on Hover) -->
+          <article class="h-full flex flex-col rounded-2xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark overflow-hidden shadow-sm hover:shadow-xl hover:border-navy-400/50 dark:hover:border-navy-600/50 transition-all duration-300 group">
+            <!-- Preview / Clean Placeholder -->
             <div
+              v-if="project.banner"
               @click="openProjectModal(project)"
               @keydown.enter.prevent="openProjectModal(project)"
               @keydown.space.prevent="openProjectModal(project)"
               role="button"
               tabindex="0"
-              :aria-label="`Buka galeri screenshot dan analisis sistem ${project.title}`"
-              class="mt-6 relative overflow-hidden rounded-2xl border border-hairline-light dark:border-hairline-dark bg-navy-950/5 dark:bg-navy-950/40 cursor-pointer shadow-sm hover:shadow-xl hover:border-navy-400/50 dark:hover:border-navy-600/50 transition-all duration-500 group/canvas focus:outline-none focus-visible:ring-2 focus-visible:ring-navy-600 dark:focus-visible:ring-linen-200"
+              :aria-label="`Pratinjau screenshot ${project.title}`"
+              class="relative aspect-[1200/630] overflow-hidden bg-navy-950 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-navy-600"
             >
-              <!-- Minimal Browser-Style Chrome Bar -->
-              <div class="px-4 py-3 border-b border-hairline-light dark:border-hairline-dark bg-surface-light/80 dark:bg-surface-dark/80 flex items-center justify-between">
-                <div class="flex items-center gap-1.5">
-                  <span class="w-2.5 h-2.5 rounded-full bg-navy-200 dark:bg-navy-800 group-hover/canvas:bg-rose-400/80 transition-colors"></span>
-                  <span class="w-2.5 h-2.5 rounded-full bg-navy-200 dark:bg-navy-800 group-hover/canvas:bg-amber-400/80 transition-colors"></span>
-                  <span class="w-2.5 h-2.5 rounded-full bg-navy-200 dark:bg-navy-800 group-hover/canvas:bg-emerald-400/80 transition-colors"></span>
-                </div>
-                <span class="font-mono text-[11px] text-navy-500/80 dark:text-navy-400">
-                  {{ project.id }}.system
-                </span>
-                <div class="flex items-center gap-1 text-[11px] font-mono text-navy-600 dark:text-navy-400 group-hover/canvas:text-navy-950 dark:group-hover/canvas:text-white transition-colors">
-                  <Eye class="w-3.5 h-3.5 stroke-[1.5]" />
-                  <span class="hidden sm:inline">Pratinjau Screenshot</span>
-                </div>
-              </div>
-
-              <!-- Banner Image -->
-              <div class="aspect-[1200/630] overflow-hidden bg-navy-950 flex items-center justify-center">
-                <img
-                  :src="project.banner"
-                  :alt="project.title"
-                  loading="lazy"
-                  class="w-full h-full object-cover group-hover/canvas:scale-[1.025] transition-transform duration-700 ease-out"
-                />
-              </div>
+              <img
+                :src="project.banner"
+                :alt="project.title"
+                loading="lazy"
+                class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500 ease-out"
+              />
+              <span class="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-navy-950/80 text-white text-[10px] font-mono backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-opacity">
+                <Eye class="w-3 h-3 stroke-[1.5]" />
+                <span>Pratinjau</span>
+              </span>
             </div>
+            <NuxtLink
+              v-else
+              :to="`/projects/${project.id}`"
+              class="aspect-[1200/630] bg-gradient-to-br from-navy-900 via-navy-950 to-slate-900 flex flex-col items-center justify-center p-6 text-center select-none"
+            >
+              <span class="font-mono text-[10px] uppercase tracking-caps text-navy-300/80 border border-navy-700 bg-navy-900/60 px-3 py-1 rounded-full mb-3">
+                {{ project.status }}
+              </span>
+              <span class="text-xl sm:text-2xl font-bold text-white tracking-editorial">
+                {{ project.title }}
+              </span>
+            </NuxtLink>
 
-            <!-- Project Narrative & Dual Perspective -->
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 pt-6">
-              
-              <!-- Left: Title & Subtitle -->
-              <div class="lg:col-span-5 space-y-4">
-                <h3 class="text-2xl sm:text-3xl font-bold text-navy-900 dark:text-navy-50 tracking-editorial group-hover:text-navy-700 dark:group-hover:text-navy-200 transition-colors">
-                  {{ project.title }}
-                </h3>
-                <p class="text-sm text-navy-600 dark:text-navy-400 leading-relaxed font-normal">
-                  {{ project.subtitle }}
+            <!-- Compact Body -->
+            <div class="p-6 flex-1 flex flex-col justify-between gap-5">
+              <div class="space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-navy-500/80 dark:text-navy-400">
+                  <span>{{ project.year }}</span>
+                  <span class="text-navy-600 dark:text-navy-300">{{ project.badge }}</span>
+                </div>
+
+                <NuxtLink :to="`/projects/${project.id}`" class="block">
+                  <h3 class="text-xl sm:text-2xl font-bold text-navy-900 dark:text-navy-50 tracking-editorial group-hover:text-navy-600 dark:group-hover:text-navy-300 transition-colors">
+                    {{ project.title }}
+                  </h3>
+                </NuxtLink>
+
+                <p
+                  v-if="project.tagline"
+                  class="text-sm text-navy-600 dark:text-navy-400 leading-snug [text-wrap:balance]"
+                >
+                  {{ project.tagline }}
                 </p>
+              </div>
 
-                <!-- Actions -->
-                <div class="pt-2 flex flex-wrap items-center gap-5 text-xs font-mono">
-                  <NuxtLink
-                    :to="`/projects/${project.id}`"
-                    class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-navy-900 text-white hover:bg-navy-800 dark:bg-navy-100 dark:text-navy-950 dark:hover:bg-white transition-colors font-medium"
-                  >
-                    <BookOpen class="w-3.5 h-3.5 stroke-[1.5]" />
-                    <span>Detail &amp; Panduan</span>
-                  </NuxtLink>
+              <!-- Footer Actions -->
+              <div class="pt-4 border-t border-hairline-light dark:border-hairline-dark flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
+                <NuxtLink
+                  :to="`/projects/${project.id}`"
+                  class="editorial-link text-navy-900 dark:text-navy-100 hover:text-navy-600 dark:hover:text-navy-300 font-semibold"
+                >
+                  <span>Studi Kasus</span>
+                  <ArrowRight class="w-3.5 h-3.5 stroke-[1.5] ml-1" />
+                </NuxtLink>
 
+                <div class="flex items-center gap-4">
                   <a
                     v-if="project.links.demo"
                     :href="project.links.demo"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="inline-flex items-center gap-1 text-emerald-700 dark:text-emerald-400 hover:text-emerald-900 dark:hover:text-emerald-300 transition-colors font-semibold group/demo"
+                    class="inline-flex items-center gap-1 text-emerald-700 dark:text-emerald-400 hover:text-emerald-900 dark:hover:text-emerald-300 font-medium"
                   >
                     <span class="underline underline-offset-4">{{ project.links.demoLabel || 'Live Demo' }}</span>
-                    <ExternalLink class="w-3 h-3 stroke-[1.5] group-hover/demo:-translate-y-0.5 group-hover/demo:translate-x-0.5 transition-transform" />
+                    <ExternalLink class="w-3 h-3 stroke-[1.5]" />
                   </a>
-
-                  <button
-                    @click="openProjectModal(project)"
-                    type="button"
-                    class="editorial-link text-navy-600 dark:text-navy-400 hover:text-navy-950 dark:hover:text-navy-100 font-medium"
-                  >
-                    <span>Galeri</span>
-                    <Eye class="w-3.5 h-3.5 stroke-[1.5] ml-1.5" />
-                  </button>
-
                   <NuxtLink
                     v-if="project.links.docs"
                     :to="project.links.docs"
-                    class="inline-flex items-center gap-1 text-navy-500 hover:text-navy-950 dark:hover:text-navy-100 transition-colors"
+                    class="inline-flex items-center gap-1 text-navy-600 dark:text-navy-400 hover:text-navy-950 dark:hover:text-white"
                   >
-                    <span class="underline underline-offset-4">Dok. Khusus</span>
+                    <span class="underline underline-offset-4">Dok.</span>
                     <ArrowUpRight class="w-3 h-3 stroke-[1.5]" />
                   </NuxtLink>
-
-                  <a
-                    v-if="project.links.github"
-                    :href="project.links.github"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="inline-flex items-center gap-1.5 text-navy-500 hover:text-navy-950 dark:hover:text-navy-100 transition-colors"
-                  >
-                    <IconGithub class="w-3.5 h-3.5 shrink-0" />
-                    <span class="underline underline-offset-4">GitHub</span>
-                  </a>
                 </div>
               </div>
-
-              <!-- Right: Impact & Technical Highlights (Editorial Comparison) -->
-              <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5 text-xs leading-relaxed">
-                <!-- Sisi Klien / Dampak -->
-                <div class="p-5 rounded-2xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark space-y-2.5 shadow-sm">
-                  <span class="font-mono text-[10px] uppercase tracking-caps text-navy-500 dark:text-navy-400 font-bold block">
-                    [ Nilai Solusi Klien ]
-                  </span>
-                  <p class="text-navy-800 dark:text-navy-200">
-                    {{ project.clientView.solution }}
-                  </p>
-                </div>
-
-                <!-- Sisi Teknis / Engineering -->
-                <div class="p-5 rounded-2xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark space-y-2.5 shadow-sm">
-                  <span class="font-mono text-[10px] uppercase tracking-caps text-navy-500 dark:text-navy-400 font-bold block">
-                    [ Arsitektur & Stack ]
-                  </span>
-                  <p class="text-navy-800 dark:text-navy-200 font-mono">
-                    {{ project.techView.architecture }}
-                  </p>
-                </div>
-              </div>
-
             </div>
-          </FadeIn>
-        </article>
+          </article>
+        </FadeIn>
       </div>
 
-      <!-- View All Projects CTA -->
-      <FadeIn :delay="150">
-        <div class="mt-20 pt-10 border-t border-hairline-light dark:border-hairline-dark flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+      <!-- Compact Tier 3: Exploration & Learning Archive -->
+      <FadeIn v-if="archiveProjects.length" :delay="120">
+        <div class="mt-16 pt-10 border-t border-hairline-light dark:border-hairline-dark space-y-6">
           <div class="space-y-1">
-            <p class="text-sm font-medium text-navy-900 dark:text-navy-100">
-              Ingin melihat arsip lengkap seluruh karya &amp; sistem yang pernah dibangun?
-            </p>
-            <p class="text-xs text-navy-600/70 dark:text-navy-400 font-mono">
-              Menampilkan {{ featuredProjects.length }} proyek highlight ber-demo dari total {{ projects.length }} proyek Awanbeo.
+            <span class="font-mono text-[11px] uppercase tracking-caps text-navy-500/80 dark:text-navy-400 font-semibold">
+              Eksplorasi &amp; Arsip Belajar
+            </span>
+            <p class="text-xs text-navy-600/80 dark:text-navy-400">
+              Proyek pribadi, prototipe, dan riwayat sistem yang pernah dibangun sebagai proses belajar.
             </p>
           </div>
+
+          <div class="divide-y divide-hairline-light dark:divide-hairline-dark border-y border-hairline-light dark:border-hairline-dark">
+            <div
+              v-for="item in archiveProjects"
+              :key="item.id"
+              class="py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-navy-50/50 dark:hover:bg-navy-950/40 transition-colors px-2"
+            >
+              <div class="space-y-1 max-w-2xl">
+                <div class="flex flex-wrap items-center gap-2 text-xs font-mono text-navy-500/80 dark:text-navy-400">
+                  <span>{{ item.year }}</span>
+                  <span>·</span>
+                  <span>{{ item.category }}</span>
+                </div>
+                <NuxtLink :to="`/projects/${item.id}`" class="block">
+                  <h3 class="text-base sm:text-lg font-bold text-navy-900 dark:text-navy-50 hover:text-navy-600 dark:hover:text-navy-300 transition-colors">
+                    {{ item.title }}
+                  </h3>
+                </NuxtLink>
+                <p class="text-xs text-navy-600 dark:text-navy-400 leading-relaxed">
+                  {{ item.subtitle }}
+                </p>
+              </div>
+
+              <div class="flex items-center gap-4 text-xs font-mono shrink-0">
+                <a
+                  v-if="item.links.github"
+                  :href="item.links.github"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1 text-navy-500 hover:text-navy-950 dark:hover:text-white"
+                >
+                  <IconGithub class="w-3.5 h-3.5" />
+                  <span class="underline underline-offset-4">GitHub</span>
+                </a>
+                <NuxtLink
+                  :to="`/projects/${item.id}`"
+                  class="editorial-link text-navy-700 dark:text-navy-300 hover:text-navy-950 dark:hover:text-white font-medium"
+                >
+                  <span>Ringkasan</span>
+                  <ArrowRight class="w-3.5 h-3.5 stroke-[1.5] ml-1" />
+                </NuxtLink>
+              </div>
+            </div>
+          </div>
+        </div>
+      </FadeIn>
+
+      <!-- View All Catalog CTA -->
+      <FadeIn :delay="150">
+        <div class="mt-12 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <p class="text-xs font-mono text-navy-600/80 dark:text-navy-400">
+            Total {{ projects.length }} karya tersimpan dalam 3 kelompok.
+          </p>
           <NuxtLink
             to="/projects"
-            class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark text-sm font-mono font-medium text-navy-900 dark:text-navy-100 hover:border-navy-400 dark:hover:border-navy-600 hover:bg-navy-50/50 dark:hover:bg-navy-900/50 transition-all group shrink-0"
+            class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark text-xs font-mono font-medium text-navy-900 dark:text-navy-100 hover:border-navy-400 dark:hover:border-navy-600 transition-all group shrink-0"
           >
-            <span>Lihat Semua Proyek ({{ projects.length }})</span>
-            <ArrowRight class="w-4 h-4 stroke-[1.5] group-hover:translate-x-1 transition-transform" />
+            <span>Buka Katalog Lengkap ({{ projects.length }})</span>
+            <ArrowRight class="w-3.5 h-3.5 stroke-[1.5] group-hover:translate-x-1 transition-transform" />
           </NuxtLink>
         </div>
       </FadeIn>
 
-      <!-- Project Modal -->
+      <!-- Quick Screenshot Modal -->
       <ProjectModal
         :project="selectedProject"
         :show="isModalOpen"

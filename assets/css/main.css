@@ -5,7 +5,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5.5rem; /* Offsets sticky navbar (h-20 = 5rem + breathing room) for WCAG 2.2 focus visibility */
+    scroll-padding-top: 5.0625rem; /* Exact offset for sticky navbar (h-20 + 1px border = 81px) */
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;

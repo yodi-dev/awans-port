@@ -9,7 +9,7 @@ const toggleDark = useToggle(isDark)
 const isMobileOpen = ref(false)
 
 const navLinks = [
-  { label: 'Solusi', href: '/#solusi' },
+  { label: 'Produk', href: '/#produk' },
   { label: 'Proyek', href: '/projects' },
   { label: 'Tentang', href: '/#tentang' },
   { label: 'Jurnal', href: '/blog' },
@@ -20,13 +20,13 @@ const navLinks = [
   <header class="sticky top-0 z-40 w-full border-b border-hairline-light dark:border-hairline-dark bg-canvas-light/95 dark:bg-canvas-dark/95 backdrop-blur-md transition-colors duration-300">
     <div class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
       
-      <!-- Wordmark -->
-      <NuxtLink to="/" class="group flex items-baseline gap-2.5">
-        <span class="font-bold text-lg text-navy-900 dark:text-navy-50 tracking-tight group-hover:text-navy-600 dark:group-hover:text-navy-300 transition-colors">
+      <!-- Wordmark (Stacked: Awanbeo / Web Studio) -->
+      <NuxtLink to="/" class="group flex flex-col leading-none">
+        <span class="font-bold text-lg leading-[1.05] text-navy-900 dark:text-navy-50 tracking-tight group-hover:text-navy-600 dark:group-hover:text-navy-300 transition-colors">
           Awanbeo
         </span>
-        <span class="font-mono text-xs text-navy-600/60 dark:text-navy-400/60">
-          / web &amp; product studio
+        <span class="font-mono text-[9px] leading-none uppercase tracking-[0.16em] text-navy-600/70 dark:text-navy-400/70 mt-0.5">
+          Web Studio
         </span>
       </NuxtLink>
 
@@ -44,15 +44,20 @@ const navLinks = [
 
       <!-- Desktop Right Controls -->
       <div class="hidden md:flex items-center gap-6">
-        <!-- Theme Switcher with micro-interaction -->
+        <!-- Theme Switcher with ClientOnly to prevent SSR hydration mismatch -->
         <button
           @click="toggleDark()"
           type="button"
           aria-label="Ganti Tema"
           class="text-navy-600 dark:text-navy-400 hover:text-navy-950 dark:hover:text-white transition-colors p-1.5 hover:rotate-12 transition-transform duration-300"
         >
-          <Sun v-if="isDark" class="w-4 h-4 stroke-[1.5]" />
-          <Moon v-else class="w-4 h-4 stroke-[1.5]" />
+          <ClientOnly>
+            <Sun v-if="isDark" class="w-4 h-4 stroke-[1.5]" />
+            <Moon v-else class="w-4 h-4 stroke-[1.5]" />
+            <template #fallback>
+              <span class="block w-4 h-4" aria-hidden="true"></span>
+            </template>
+          </ClientOnly>
         </button>
 
         <span class="w-px h-4 bg-hairline-light dark:bg-hairline-dark"></span>
@@ -77,8 +82,13 @@ const navLinks = [
           aria-label="Ganti Tema"
           class="p-2 text-navy-700 dark:text-navy-300"
         >
-          <Sun v-if="isDark" class="w-4 h-4 stroke-[1.5]" />
-          <Moon v-else class="w-4 h-4 stroke-[1.5]" />
+          <ClientOnly>
+            <Sun v-if="isDark" class="w-4 h-4 stroke-[1.5]" />
+            <Moon v-else class="w-4 h-4 stroke-[1.5]" />
+            <template #fallback>
+              <span class="block w-4 h-4" aria-hidden="true"></span>
+            </template>
+          </ClientOnly>
         </button>
         <button
           @click="isMobileOpen = !isMobileOpen"

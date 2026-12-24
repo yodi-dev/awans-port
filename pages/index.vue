@@ -1,15 +1,15 @@
 <script setup lang="ts">
 import HeroSection from '~/components/home/HeroSection.vue'
-import SolutionsSection from '~/components/home/SolutionsSection.vue'
+import ProductsSection from '~/components/home/ProductsSection.vue'
 import ProjectsSection from '~/components/home/ProjectsSection.vue'
 import AboutSection from '~/components/home/AboutSection.vue'
 import ContactSection from '~/components/home/ContactSection.vue'
 
 useSeoMeta({
-  title: 'Awanbeo | Rekayasa Web & Produk Digital Mandiri',
-  description: 'Awanbeo membangun sistem web dan produk digital fungsional, mandiri, dan ramah pengguna awam untuk UMKM, institusi pendidikan, dan layanan daerah.',
-  ogTitle: 'Awanbeo | Rekayasa Web & Produk Digital Mandiri',
-  ogDescription: 'Awanbeo membangun sistem web dan produk digital fungsional, mandiri, dan ramah pengguna awam untuk UMKM, institusi pendidikan, dan layanan daerah.',
+  title: 'Awanbeo Web Studio | Aplikasi Web, Produk Digital & Sistem Custom',
+  description: 'Showcase produk digital mandiri (Kasiry, Cataty, Undangy), web custom pesanan klien, dan eksplorasi rekayasa web oleh Awanbeo Web Studio.',
+  ogTitle: 'Awanbeo Web Studio | Aplikasi Web, Produk Digital & Sistem Custom',
+  ogDescription: 'Aplikasi web, produk digital mandiri, dan sistem custom yang ramah pengguna awam.',
   ogUrl: 'https://awanbeo.my.id/',
   ogImage: 'https://awanbeo.my.id/og-image.png',
   twitterCard: 'summary_large_image',
@@ -31,7 +31,8 @@ useHead({
             '@id': 'https://awanbeo.my.id/#website',
             'url': 'https://awanbeo.my.id/',
             'name': 'Awanbeo',
-            'description': 'Awanbeo membangun sistem web dan produk digital fungsional, mandiri, dan ramah pengguna awam.',
+            'alternateName': 'Awanbeo Web Studio',
+            'description': 'Aplikasi web, produk digital mandiri, dan sistem custom yang ramah pengguna awam.',
             'inLanguage': 'id-ID'
           },
           {
@@ -39,22 +40,20 @@ useHead({
             '@id': 'https://awanbeo.my.id/#person',
             'name': 'Yodi Irawan',
             'alternateName': 'Awanbeo',
-            'jobTitle': 'Founder & Lead Software Engineer at Awanbeo',
+            'jobTitle': 'Founder & Lead Engineer at Awanbeo Web Studio',
             'url': 'https://awanbeo.my.id/',
             'image': 'https://awanbeo.my.id/images/profil.webp',
             'knowsAbout': [
               'Web Engineering',
+              'Progressive Web Apps (PWA)',
               'Laravel',
               'Vue.js',
               'Nuxt 3',
               'CodeIgniter 4',
-              'Pendidikan TIK',
-              'Sistem Informasi Sekolah',
-              'Aplikasi Kasir POS'
+              'Pendidikan TIK'
             ],
             'sameAs': [
-              'https://github.com/yodi-dev',
-              'https://www.linkedin.com/in/yodi-irawan/'
+              'https://github.com/yodi-dev'
             ]
           }
         ]
@@ -67,10 +66,9 @@ useHead({
 <template>
   <div>
     <HeroSection />
-    <SolutionsSection />
+    <ProductsSection />
     <ProjectsSection />
     <AboutSection />
     <ContactSection />
   </div>
 </template>
-

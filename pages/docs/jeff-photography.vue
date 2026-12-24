@@ -49,9 +49,9 @@ const handleTabKeydown = async (event: KeyboardEvent, index: number) => {
 }
 
 useSeoMeta({
-  title: 'Client Guide & Case Study: Jef Lee Photography | Awanbeo',
-  description: 'Client handover guide and decoupled architecture case study for Jef Lee Photography (Australia), built by Awanbeo with zero monthly server cost.',
-  ogTitle: 'Client Guide & Case Study: Jef Lee Photography | Awanbeo',
+  title: 'Client Guide & Case Study: Jef Lee Photography | Awanbeo Web Studio',
+  description: 'Client handover guide and decoupled architecture case study for Jef Lee Photography (Australia), built by Awanbeo Web Studio with zero monthly server cost.',
+  ogTitle: 'Client Guide & Case Study: Jef Lee Photography | Awanbeo Web Studio',
   ogDescription: 'Decoupled architecture: Nuxt 3 public portfolio, Laravel 12 headless CMS dashboard, Cloudflare R2, and TiDB Serverless.',
   ogType: 'article',
   ogUrl: 'https://awanbeo.my.id/docs/jeff-photography',
@@ -559,7 +559,7 @@ useHead({
           </a>
 
           <a
-            href="mailto:irawanyodi10@gmail.com?subject=Inquiry%20Custom%20Portfolio%20Website"
+            href="mailto:yodiirawan.jobs@gmail.com?subject=Inquiry%20Custom%20Portfolio%20Website"
             class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl border border-hairline-light dark:border-hairline-dark text-navy-700 dark:text-navy-300 hover:text-navy-950 dark:hover:text-white transition-colors"
           >
             <span>Send Email</span>

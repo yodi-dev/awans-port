@@ -11,8 +11,8 @@ const channels = [
   },
   {
     label: 'Surat Elektronik',
-    value: 'irawanyodi10@gmail.com',
-    href: 'mailto:irawanyodi10@gmail.com?subject=Inquiry%20Proyek%20Website',
+    value: 'yodiirawan.jobs@gmail.com',
+    href: 'mailto:yodiirawan.jobs@gmail.com?subject=Inquiry%20Proyek%20Website',
     description: 'Untuk pengiriman kerangka acuan kerja (TOR), proposal resmi, atau dokumen proyek.'
   },
   {
@@ -20,18 +20,12 @@ const channels = [
     value: 'github.com/yodi-dev',
     href: 'https://github.com/yodi-dev',
     description: 'Eksplorasi kode sumber terbuka dan arsitektur proyek nyata.'
-  },
-  {
-    label: 'LinkedIn',
-    value: 'linkedin.com/in/yodi-irawan',
-    href: 'https://www.linkedin.com/in/yodi-irawan/',
-    description: 'Jejaring profesional dan rekam jejak kolaborasi.'
   }
 ]
 </script>
 
 <template>
-  <section id="kontak" class="py-24 md:py-32">
+  <section id="kontak" class="py-16 md:py-24">
     <div class="max-w-6xl mx-auto px-6">
       
       <!-- Section Header -->
@@ -40,8 +34,8 @@ const channels = [
           <span class="font-mono text-xs uppercase tracking-caps text-navy-500/80 dark:text-navy-400 block font-semibold">
             [ 04 — Kontak & Kolaborasi ]
           </span>
-          <h2 class="text-3xl sm:text-5xl font-bold text-navy-900 dark:text-navy-50 tracking-editorial leading-tight">
-            Punya alur kerja yang ingin dipermudah di sekolah, desa, atau usaha Anda?
+          <h2 class="text-3xl sm:text-5xl font-bold text-navy-900 dark:text-navy-50 tracking-editorial leading-tight [text-wrap:balance]">
+            Punya alur kerja yang ingin dibuatkan web atau aplikasi?
           </h2>
           <p class="text-base sm:text-lg text-navy-700/80 dark:text-navy-300/80 leading-relaxed font-normal">
             Anda tidak perlu menyusun dokumen teknis yang rumit. Cukup ceritakan bagaimana alur kerja Anda berjalan hari ini, dan mari kita petakan solusinya bersama secara bertahap.
@@ -58,7 +52,7 @@ const channels = [
             :href="c.href"
             target="_blank"
             rel="noopener noreferrer"
-            class="py-8 grid grid-cols-1 md:grid-cols-12 gap-4 items-baseline group hover:bg-navy-50/40 dark:hover:bg-navy-950/30 transition-all duration-300 px-4 -mx-4 rounded-xl"
+            class="py-8 grid grid-cols-1 md:grid-cols-12 gap-4 items-baseline group hover:bg-navy-50/50 dark:hover:bg-navy-950/40 transition-colors duration-200 px-2"
           >
             <!-- Channel Name -->
             <div class="md:col-span-3">
