@@ -21,14 +21,14 @@ const closeProjectModal = () => {
 </script>
 
 <template>
-  <section id="proyek" class="py-16 md:py-20 border-b border-hairline-light dark:border-hairline-dark">
+  <section id="proyek" class="pt-10 pb-16 md:pt-12 md:pb-20 border-b border-hairline-light dark:border-hairline-dark">
     <div class="max-w-6xl mx-auto px-6">
 
       <!-- Section Header -->
       <FadeIn>
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-12 pb-8 border-b border-hairline-light dark:border-hairline-dark">
-          <div class="lg:col-span-7 space-y-3">
-            <span class="font-mono text-xs uppercase tracking-caps text-navy-500/80 dark:text-navy-400">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-8 pb-6 border-b border-hairline-light dark:border-hairline-dark">
+          <div class="lg:col-span-7 space-y-2.5">
+            <span class="block font-mono text-xs uppercase tracking-caps text-navy-500/80 dark:text-navy-400">
               [ 02 — Web Custom &amp; Arsip ]
             </span>
             <h2 class="text-3xl sm:text-4xl font-bold text-navy-900 dark:text-navy-50 tracking-editorial [text-wrap:balance]">

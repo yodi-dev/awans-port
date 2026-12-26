@@ -26,14 +26,14 @@ const coreTools = ['Vue', 'Nuxt', 'Laravel', 'MySQL', 'Tailwind', 'Cloudflare']
 </script>
 
 <template>
-  <section id="tentang" class="py-16 md:py-20 border-b border-hairline-light dark:border-hairline-dark">
+  <section id="tentang" class="pt-10 pb-16 md:pt-12 md:pb-20 border-b border-hairline-light dark:border-hairline-dark">
     <div class="max-w-6xl mx-auto px-6">
 
       <!-- Section Header (One Clear Idea) -->
       <FadeIn>
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-12 pb-8 border-b border-hairline-light dark:border-hairline-dark">
-          <div class="lg:col-span-8 space-y-3">
-            <span class="font-mono text-xs uppercase tracking-caps text-navy-600 dark:text-navy-400">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-8 pb-6 border-b border-hairline-light dark:border-hairline-dark">
+          <div class="lg:col-span-8 space-y-2.5">
+            <span class="block font-mono text-xs uppercase tracking-caps text-navy-600 dark:text-navy-400">
               [ 03 — Tentang Awanbeo ]
             </span>
             <h2 class="text-3xl sm:text-4xl font-bold text-navy-900 dark:text-navy-50 tracking-editorial leading-[1.15] [text-wrap:balance]">

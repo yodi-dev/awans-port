@@ -25,12 +25,12 @@ const channels = [
 </script>
 
 <template>
-  <section id="kontak" class="py-16 md:py-24">
+  <section id="kontak" class="pt-10 pb-16 md:pt-12 md:pb-20">
     <div class="max-w-6xl mx-auto px-6">
       
       <!-- Section Header -->
       <FadeIn>
-        <div class="max-w-3xl space-y-4 mb-16">
+        <div class="max-w-3xl space-y-3 mb-10">
           <span class="font-mono text-xs uppercase tracking-caps text-navy-500/80 dark:text-navy-400 block font-semibold">
             [ 04 — Kontak & Kolaborasi ]
           </span>
