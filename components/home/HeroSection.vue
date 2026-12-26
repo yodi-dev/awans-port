@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ArrowDownRight, ArrowUpRight } from '@lucide/vue'
+import { ArrowDownRight } from '@lucide/vue'
 </script>
 
 <template>
@@ -36,14 +36,6 @@ import { ArrowDownRight, ArrowUpRight } from '@lucide/vue'
               <span>Karya Custom</span>
               <ArrowDownRight
                 class="w-4 h-4 stroke-[1.5] group-hover:translate-x-0.5 group-hover:translate-y-0.5 transition-transform" />
-            </a>
-
-            <a href="https://wa.me/6285183310065?text=Halo%20Awan,%20saya%20tertarik%20berkonsultasi%20mengenai%20pembuatan%20sistem%20web."
-              target="_blank" rel="noopener noreferrer"
-              class="inline-flex items-center gap-1.5 px-2.5 py-2 text-navy-600 dark:text-navy-400 hover:text-navy-950 dark:hover:text-white transition-colors group">
-              <span class="underline underline-offset-4">Konsultasi</span>
-              <ArrowUpRight
-                class="w-4 h-4 stroke-[1.5] group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-transform" />
             </a>
           </div>
         </div>
