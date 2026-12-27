@@ -79,7 +79,7 @@ const filteredProjects = computed(() => {
     <FadeIn :delay="80">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
         <!-- 3-Pillar Tabs -->
-        <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter kelompok proyek">
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar -mx-6 px-6 pb-1 sm:mx-0 sm:px-0 sm:pb-0 sm:flex-wrap" role="group" aria-label="Filter kelompok proyek">
           <button
             v-for="kind in kinds"
             :key="kind"
@@ -87,7 +87,7 @@ const filteredProjects = computed(() => {
             @click="selectedKind = kind"
             :aria-pressed="selectedKind === kind"
             :class="[
-              'px-3.5 py-2 rounded-xl text-xs font-mono transition-all border',
+              'whitespace-nowrap shrink-0 min-h-[40px] px-3.5 py-2 rounded-xl text-xs font-mono transition-all border',
               selectedKind === kind
                 ? 'bg-navy-900 text-white border-navy-900 dark:bg-navy-100 dark:text-navy-950 dark:border-navy-100 font-semibold'
                 : 'bg-surface-light dark:bg-surface-dark text-navy-700 dark:text-navy-300 border-hairline-light dark:border-hairline-dark hover:border-navy-400 dark:hover:border-navy-600'
@@ -103,7 +103,7 @@ const filteredProjects = computed(() => {
           @click="onlyWithDemo = !onlyWithDemo"
           :aria-pressed="onlyWithDemo"
           :class="[
-            'inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-mono border transition-all self-start md:self-auto',
+            'inline-flex items-center gap-2 min-h-[40px] px-3.5 py-2 rounded-xl text-xs font-mono border transition-all self-start md:self-auto',
             onlyWithDemo
               ? 'bg-emerald-600/10 text-emerald-800 dark:text-emerald-300 border-emerald-500/40 font-semibold'
               : 'bg-surface-light dark:bg-surface-dark text-navy-600 dark:text-navy-400 border-hairline-light dark:border-hairline-dark hover:border-navy-400'
@@ -154,7 +154,7 @@ const filteredProjects = computed(() => {
           </NuxtLink>
 
           <!-- Body -->
-          <div class="p-6 flex-1 flex flex-col justify-between gap-6">
+          <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-6">
             <div class="space-y-3">
               <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-navy-500/80 dark:text-navy-400">
                 <div class="flex flex-wrap items-center gap-2">
@@ -200,7 +200,7 @@ const filteredProjects = computed(() => {
             <div class="pt-4 border-t border-hairline-light dark:border-hairline-dark flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
               <NuxtLink
                 :to="`/projects/${project.id}`"
-                class="editorial-link text-navy-900 dark:text-navy-100 hover:text-navy-600 dark:hover:text-navy-300 font-semibold"
+                class="editorial-link py-2 -my-2 text-navy-900 dark:text-navy-100 hover:text-navy-600 dark:hover:text-navy-300 font-semibold"
               >
                 <span>Ringkasan</span>
                 <ArrowRight class="w-3.5 h-3.5 stroke-[1.5] ml-1" />
@@ -212,7 +212,7 @@ const filteredProjects = computed(() => {
                   :href="project.links.demo"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="inline-flex items-center gap-1 text-emerald-700 dark:text-emerald-400 hover:text-emerald-900 dark:hover:text-emerald-300 font-semibold"
+                  class="inline-flex items-center gap-1 py-2 -my-2 text-emerald-700 dark:text-emerald-400 hover:text-emerald-900 dark:hover:text-emerald-300 font-semibold"
                 >
                   <span class="underline underline-offset-4">{{ project.links.demoLabel || 'Live Demo' }}</span>
                   <ExternalLink class="w-3 h-3 stroke-[1.5]" />
@@ -224,7 +224,7 @@ const filteredProjects = computed(() => {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Repositori GitHub"
-                  class="inline-flex items-center gap-1 text-navy-500 hover:text-navy-950 dark:hover:text-navy-100 transition-colors"
+                  class="inline-flex items-center gap-1 py-2 -my-2 text-navy-500 hover:text-navy-950 dark:hover:text-navy-100 transition-colors"
                 >
                   <IconGithub class="w-3.5 h-3.5" />
                   <span class="underline underline-offset-4">GitHub</span>

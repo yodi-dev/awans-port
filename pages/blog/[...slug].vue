@@ -95,7 +95,7 @@ useHead({
     <!-- Return Navigation -->
     <NuxtLink
       to="/blog"
-      class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-caps text-navy-500/80 hover:text-navy-950 dark:hover:text-white mb-8 transition-colors group"
+      class="inline-flex items-center gap-2 py-2 -my-2 text-xs font-mono uppercase tracking-caps text-navy-500/80 hover:text-navy-950 dark:hover:text-white mb-8 transition-colors group"
     >
       <ArrowLeft class="w-3.5 h-3.5 stroke-[1.5] group-hover:-translate-x-1 transition-transform" />
       <span>Kembali ke Indeks Jurnal</span>
@@ -106,14 +106,15 @@ useHead({
       <!-- Article Header -->
       <header class="space-y-6 pb-8 border-b border-hairline-light dark:border-hairline-dark">
         <!-- Metadata -->
-        <div class="flex flex-wrap items-center gap-3 text-xs font-mono uppercase tracking-caps text-navy-500/80 dark:text-navy-400">
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-mono uppercase tracking-caps text-navy-500/80 dark:text-navy-400">
           <span class="text-navy-900 dark:text-navy-100 font-bold">
             {{ post.category || 'Artikel' }}
           </span>
-          <span>·</span>
-          <span>{{ post.date }}</span>
-          <span v-if="post.readTime">·</span>
-          <span v-if="post.readTime">{{ post.readTime }} baca</span>
+          <span class="inline-flex items-center gap-2 whitespace-nowrap">
+            <span>{{ post.date }}</span>
+            <span v-if="post.readTime" aria-hidden="true">·</span>
+            <span v-if="post.readTime">{{ post.readTime }} baca</span>
+          </span>
         </div>
 
         <!-- Headline -->
@@ -128,7 +129,7 @@ useHead({
       </header>
 
       <!-- Editorial Body Reading Content -->
-      <div class="prose prose-stone dark:prose-invert max-w-none text-navy-900 dark:text-navy-100 text-base leading-[1.85] font-normal space-y-6 [&>h2]:text-2xl [&>h2]:font-bold [&>h2]:text-navy-900 dark:[&>h2]:text-navy-50 [&>h2]:tracking-editorial [&>h2]:mt-12 [&>h2]:mb-4 [&>ul]:list-none [&>ul]:pl-0 [&>ul]:space-y-2 [&>ul>li]:relative [&>ul>li]:pl-5 [&>ul>li]:before:content-['―'] [&>ul>li]:before:absolute [&>ul>li]:before:left-0 [&>ul>li]:before:text-navy-400 [&>ol]:list-decimal [&>ol]:pl-5 [&>ol]:space-y-2.5">
+      <div class="article-prose text-navy-900 dark:text-navy-100 text-base leading-[1.85] font-normal">
         <ContentRenderer :value="post" />
       </div>
 
@@ -151,7 +152,7 @@ useHead({
             :href="`https://wa.me/6285183310065?text=Halo%20Awan,%20saya%20membaca%20artikel%20'${encodeURIComponent(post.title)}'%20dan%20tertarik%20konsultasi.`"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 text-xs font-mono font-medium text-navy-900 dark:text-navy-100 hover:text-navy-600 dark:hover:text-white transition-colors underline underline-offset-4"
+            class="inline-flex items-center gap-1.5 py-2 -my-2 text-xs font-mono font-medium text-navy-900 dark:text-navy-100 hover:text-navy-600 dark:hover:text-white transition-colors underline underline-offset-4"
           >
             <span>Mulai Diskusi via WhatsApp</span>
             <ArrowUpRight class="w-3.5 h-3.5 stroke-[1.5]" />
@@ -162,3 +163,71 @@ useHead({
     </article>
   </div>
 </template>
+
+<style scoped>
+.article-prose :deep(p) {
+  margin-bottom: 1.25rem;
+}
+
+.article-prose :deep(p:last-child) {
+  margin-bottom: 0;
+}
+
+.article-prose :deep(h2) {
+  @apply text-2xl font-bold text-navy-900 dark:text-navy-50 tracking-editorial;
+  line-height: 1.25;
+  margin-top: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.article-prose :deep(h3) {
+  @apply text-xl font-bold text-navy-900 dark:text-navy-50 tracking-editorial;
+  line-height: 1.3;
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+}
+
+.article-prose :deep(ol) {
+  list-style-type: decimal;
+  padding-left: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.article-prose :deep(ol > li) {
+  margin-bottom: 0.625rem;
+}
+
+.article-prose :deep(ul) {
+  list-style: none;
+  padding-left: 0;
+  margin-bottom: 1.5rem;
+}
+
+.article-prose :deep(ul > li) {
+  position: relative;
+  padding-left: 1.25rem;
+  margin-bottom: 0.625rem;
+}
+
+.article-prose :deep(ul > li)::before {
+  content: '―';
+  position: absolute;
+  left: 0;
+  @apply text-navy-400 dark:text-navy-600;
+}
+
+.article-prose :deep(strong) {
+  @apply font-semibold text-navy-950 dark:text-white;
+}
+
+.article-prose :deep(p a),
+.article-prose :deep(li a) {
+  @apply underline underline-offset-4 decoration-navy-400 dark:decoration-navy-500 text-navy-950 dark:text-white font-medium hover:text-navy-600 dark:hover:text-navy-300 transition-colors;
+}
+
+.article-prose :deep(h2 a),
+.article-prose :deep(h3 a) {
+  font-weight: inherit;
+  text-decoration: none;
+}
+</style>

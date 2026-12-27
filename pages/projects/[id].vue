@@ -95,7 +95,11 @@ useHead(() => ({
   ]
 }))
 
-// Lightbox
+// Lightbox & Gallery (exclude hero banner so it isn't duplicated alone)
+const galleryScreenshots = computed(() =>
+  (project.value?.screenshots ?? []).filter((src) => src !== project.value?.banner)
+)
+
 const isLightboxOpen = ref(false)
 const activeImageIndex = ref(0)
 
@@ -111,13 +115,13 @@ const closeLightbox = () => {
 }
 
 const nextImage = () => {
-  const total = project.value?.screenshots.length || 0
+  const total = galleryScreenshots.value.length
   if (!total) return
   activeImageIndex.value = (activeImageIndex.value + 1) % total
 }
 
 const prevImage = () => {
-  const total = project.value?.screenshots.length || 0
+  const total = galleryScreenshots.value.length
   if (!total) return
   activeImageIndex.value = (activeImageIndex.value - 1 + total) % total
 }
@@ -143,13 +147,15 @@ onUnmounted(() => {
     <div class="flex items-center justify-between gap-4 text-xs font-mono pb-5 border-b border-hairline-light dark:border-hairline-dark">
       <NuxtLink
         :to="backTo"
-        class="inline-flex items-center gap-1.5 text-navy-600 dark:text-navy-400 hover:text-navy-950 dark:hover:text-white transition-colors"
+        class="inline-flex items-center gap-1.5 py-2 -my-2 whitespace-nowrap shrink-0 text-navy-600 dark:text-navy-400 hover:text-navy-950 dark:hover:text-white transition-colors"
       >
         <ArrowLeft class="w-3.5 h-3.5 stroke-[1.5]" />
         <span>{{ backLabel }}</span>
       </NuxtLink>
-      <span class="text-navy-500/80 dark:text-navy-500 uppercase tracking-caps">
-        {{ projectKindMeta[project.kind].label }} · {{ project.year }}
+      <span class="text-navy-500/80 dark:text-navy-500 uppercase tracking-caps whitespace-nowrap">
+        <span class="sm:hidden">{{ projectKindMeta[project.kind].shortLabel }}</span>
+        <span class="hidden sm:inline">{{ projectKindMeta[project.kind].label }}</span>
+        · {{ project.year }}
       </span>
     </div>
 
@@ -185,13 +191,13 @@ onUnmounted(() => {
         </p>
 
         <!-- Primary Links -->
-        <div class="flex flex-wrap items-center gap-4 pt-2 text-xs font-mono">
+        <div class="flex flex-wrap items-center gap-3 sm:gap-4 pt-2 text-xs font-mono">
           <a
             v-if="project.links.demo"
             :href="project.links.demo"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-navy-900 text-white hover:bg-navy-800 dark:bg-navy-100 dark:text-navy-950 dark:hover:bg-white transition-colors font-medium"
+            class="inline-flex items-center justify-center gap-2 flex-1 sm:flex-none min-h-[44px] px-5 py-2.5 rounded-xl border border-transparent bg-navy-900 text-white hover:bg-navy-800 dark:bg-navy-100 dark:text-navy-950 dark:hover:bg-white transition-colors font-medium whitespace-nowrap"
           >
             <span>{{ project.links.demoLabel || 'Buka Live Demo' }}</span>
             <ExternalLink class="w-3.5 h-3.5 stroke-[1.5]" />
@@ -202,7 +208,7 @@ onUnmounted(() => {
             :href="project.links.mirror"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark text-navy-700 dark:text-navy-300 hover:border-navy-400 dark:hover:border-navy-600 transition-colors"
+            class="inline-flex items-center justify-center gap-1.5 flex-1 sm:flex-none min-h-[44px] px-4 py-2.5 rounded-xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark text-navy-700 dark:text-navy-300 hover:border-navy-400 dark:hover:border-navy-600 transition-colors whitespace-nowrap"
           >
             <span>{{ project.links.mirrorLabel || 'Mirror' }}</span>
             <ArrowUpRight class="w-3.5 h-3.5 stroke-[1.5]" />
@@ -211,7 +217,7 @@ onUnmounted(() => {
           <NuxtLink
             v-if="project.links.docs"
             :to="project.links.docs"
-            class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark text-navy-700 dark:text-navy-300 hover:border-navy-400 dark:hover:border-navy-600 transition-colors"
+            class="inline-flex items-center justify-center gap-1.5 flex-1 sm:flex-none min-h-[44px] px-4 py-2.5 rounded-xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark text-navy-700 dark:text-navy-300 hover:border-navy-400 dark:hover:border-navy-600 transition-colors whitespace-nowrap"
           >
             <span>{{ project.links.docsLabel || 'Dokumentasi' }}</span>
             <ArrowUpRight class="w-3.5 h-3.5 stroke-[1.5]" />
@@ -222,7 +228,7 @@ onUnmounted(() => {
             :href="project.links.github"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 text-navy-600 dark:text-navy-400 hover:text-navy-950 dark:hover:text-white transition-colors"
+            class="inline-flex items-center gap-1.5 py-2 -my-2 text-navy-600 dark:text-navy-400 hover:text-navy-950 dark:hover:text-white transition-colors"
           >
             <IconGithub class="w-4 h-4" />
             <span class="underline underline-offset-4">GitHub</span>
@@ -408,7 +414,7 @@ onUnmounted(() => {
               :href="mod.url"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-1 pt-1 text-xs font-mono text-emerald-700 dark:text-emerald-400 underline underline-offset-4"
+              class="inline-flex items-center gap-1 pt-1 py-2 -my-2 text-xs font-mono text-emerald-700 dark:text-emerald-400 underline underline-offset-4"
             >
               <span>{{ mod.urlLabel || 'Buka Tautan' }}</span>
               <ExternalLink class="w-3 h-3 stroke-[1.5]" />
@@ -419,14 +425,14 @@ onUnmounted(() => {
     </FadeIn>
 
     <!-- Screenshots Gallery -->
-    <FadeIn v-if="project.screenshots.length" :delay="120">
+    <FadeIn v-if="galleryScreenshots.length" :delay="120">
       <section class="pt-10 border-t border-hairline-light dark:border-hairline-dark space-y-6">
         <span class="font-mono text-xs uppercase tracking-caps text-navy-500/80 dark:text-navy-400 font-semibold block">
           [ Galeri Pratinjau ]
         </span>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <button
-            v-for="(src, idx) in project.screenshots"
+            v-for="(src, idx) in galleryScreenshots"
             :key="src"
             type="button"
             @click="openLightbox(idx)"
@@ -436,7 +442,7 @@ onUnmounted(() => {
               :src="src"
               :alt="`${project.title} screenshot ${idx + 1}`"
               loading="lazy"
-              class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
+              class="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-500"
             />
             <span class="absolute bottom-2.5 right-2.5 p-1.5 rounded-lg bg-navy-950/75 text-white opacity-0 group-hover:opacity-100 transition-opacity">
               <Maximize2 class="w-3.5 h-3.5 stroke-[1.5]" />
@@ -488,13 +494,13 @@ onUnmounted(() => {
           type="button"
           @click="closeLightbox"
           aria-label="Tutup pratinjau"
-          class="absolute top-4 right-4 p-2 rounded-full bg-navy-900 text-white hover:bg-navy-800 border border-navy-700"
+          class="absolute top-4 right-4 w-11 h-11 inline-flex items-center justify-center rounded-full bg-navy-900 text-white hover:bg-navy-800 border border-navy-700"
         >
           <X class="w-5 h-5 stroke-[1.5]" />
         </button>
 
         <button
-          v-if="project.screenshots.length > 1"
+          v-if="galleryScreenshots.length > 1"
           type="button"
           @click="prevImage"
           aria-label="Gambar sebelumnya"
@@ -504,13 +510,13 @@ onUnmounted(() => {
         </button>
 
         <img
-          :src="project.screenshots[activeImageIndex]"
+          :src="galleryScreenshots[activeImageIndex]"
           :alt="`${project.title} screenshot ${activeImageIndex + 1}`"
           class="max-w-full max-h-[85vh] rounded-xl object-contain shadow-2xl"
         />
 
         <button
-          v-if="project.screenshots.length > 1"
+          v-if="galleryScreenshots.length > 1"
           type="button"
           @click="nextImage"
           aria-label="Gambar berikutnya"

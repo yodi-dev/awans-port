@@ -29,7 +29,7 @@ useHead({
     
     <!-- Editorial Header -->
     <FadeIn>
-      <header class="space-y-3 mb-10 pb-6 border-b border-hairline-light dark:border-hairline-dark">
+      <header class="space-y-3 mb-0 pb-6 border-b border-hairline-light dark:border-hairline-dark">
         <span class="font-mono text-xs uppercase tracking-caps text-navy-500/80 dark:text-navy-400 block font-semibold">
           [ Publikasi & Jurnal ]
         </span>
@@ -47,19 +47,20 @@ useHead({
       <article
         v-for="(post, index) in posts"
         :key="post._path"
-        class="py-10 group transition-colors px-2 hover:bg-navy-50/50 dark:hover:bg-navy-950/40"
+        class="py-8 sm:py-10 group transition-colors hover:bg-navy-50/50 dark:hover:bg-navy-950/40"
       >
         <FadeIn :delay="index * 120">
           <NuxtLink :to="post._path" class="block space-y-4">
             <!-- Metadata Bar -->
-            <div class="flex flex-wrap items-center gap-4 text-xs font-mono uppercase tracking-caps text-navy-500/80 dark:text-navy-400">
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-mono uppercase tracking-caps text-navy-500/80 dark:text-navy-400">
               <span class="text-navy-900 dark:text-navy-100 font-bold">
                 {{ post.category || 'Artikel' }}
               </span>
-              <span>·</span>
-              <span>{{ post.date }}</span>
-              <span v-if="post.readTime">·</span>
-              <span v-if="post.readTime">{{ post.readTime }} baca</span>
+              <span class="inline-flex items-center gap-2 whitespace-nowrap">
+                <span>{{ post.date }}</span>
+                <span v-if="post.readTime" aria-hidden="true">·</span>
+                <span v-if="post.readTime">{{ post.readTime }} baca</span>
+              </span>
             </div>
 
             <!-- Title -->

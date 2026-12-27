@@ -98,10 +98,10 @@ export const projects: Project[] = [
     id: 'kasiry',
     title: 'Kasiry',
     tagline: 'Kasir, buku utang & layanan konter.',
-    subtitle: 'Aplikasi kasir warung pintar, konter pulsa/PLN, & buku utang digital (PWA 100% offline-first).',
+    subtitle: 'Aplikasi kasir warung pintar, konter pulsa/PLN, & buku utang digital (PWA 100% offline\u2011first).',
     kind: 'product',
     category: 'Produk Digital',
-    badge: 'by Awanbeo · PWA Offline',
+    badge: 'PWA Offline-First',
     featured: true,
     status: 'Digunakan Aktif',
     year: '2026',
@@ -145,7 +145,7 @@ export const projects: Project[] = [
     subtitle: 'Catatan keuangan pribadi offline-first (PWA) dengan ledger akurat & backup Google Drive pribadi.',
     kind: 'product',
     category: 'Produk Digital',
-    badge: 'by Awanbeo · PWA Offline',
+    badge: 'PWA Offline-First',
     featured: true,
     status: 'Digunakan Aktif',
     year: '2026',
@@ -201,7 +201,7 @@ export const projects: Project[] = [
     subtitle: 'Layanan & template undangan digital berbasis web yang personal, elegan, dan bebas ribet.',
     kind: 'product',
     category: 'Produk Digital',
-    badge: 'by Awanbeo · Undangan Digital',
+    badge: 'Undangan Digital',
     featured: true,
     status: 'Digunakan Aktif',
     year: '2026',
@@ -261,7 +261,7 @@ export const projects: Project[] = [
     clientView: {
       targetAudience: 'Jef Lee (Australia) & pembaca tulisan maupun pengunjung galeri fotografi',
       problem: 'Klien membutuhkan ruang personal yang tenang untuk berbagi tulisan dan fotografi dengan estetika editorial minimalis Jepang, mudah dikelola sendiri lewat dashboard admin, dan berbiaya server Rp 0/bulan.',
-      solution: 'Di-pivot dari konsep booking jasa menjadi website personal writing & photography (`/photography`, `/writing`, `/about`, `/contact`) berbasis Nuxt 3 + Laravel 12 Headless CMS dan Cloudflare R2 storage.',
+      solution: 'Di-pivot dari konsep booking jasa menjadi website personal writing & photography (halaman photography, writing, about, dan contact) berbasis Nuxt 3 + Laravel 12 Headless CMS dan Cloudflare R2 storage.',
       keyBenefits: [
         'Estetika editorial Japanese Washi (#FAF9F6) dengan tipografi serif Cormorant Garamond',
         'Galeri fotografi & ruang tulisan personal dengan lightbox keyboard-friendly dan SEO/JSON-LD',
@@ -327,7 +327,7 @@ export const projects: Project[] = [
     clientView: {
       targetAudience: 'Cynest Creative Studio (Banjarnegara) & pelanggan produk kreatif / custom craft',
       problem: 'Studio membutuhkan etalase katalog yang mencerminkan karakter brand, halaman Tentang Studio yang hidup, sekaligus dashboard internal untuk mencatat order, keuangan, dan menghitung harga pokok produksi (HPP) tanpa biaya server bulanan.',
-      solution: 'Aplikasi hybrid berjalan penuh di ekosistem Cloudflare ($0/bulan): landing page & katalog publik (`/katalog`, `/custom`, `/tentang`) berpadu dengan dashboard admin PWA iPad & iOS-ready untuk mengelola katalog, order, keuangan, dan kalkulator HPP.',
+      solution: 'Aplikasi hybrid berjalan penuh di ekosistem Cloudflare ($0/bulan): landing page & katalog publik (katalog, custom, dan tentang) berpadu dengan dashboard admin PWA iPad & iOS-ready untuk mengelola katalog, order, keuangan, dan kalkulator HPP.',
       keyBenefits: [
         'Identitas visual khas Deep Pine (#0F5D53), Lime (#D7E030), & Warm Cream (#FBF2E8)',
         'Halaman Tentang Studio lengkap dengan banner video & bento marquee showcase',
@@ -340,7 +340,7 @@ export const projects: Project[] = [
       architecture: 'Hybrid Cloudflare Pages + Pages Functions (Hono API), database Cloudflare D1, storage media R2, serta offline cache & sync_queue via Dexie.js (IndexedDB).',
       technicalHighlights: [
         'Single-owner auth aman (PBKDF2-SHA256 + HMAC-SHA256 cookie) di edge runtime',
-        'Code-splitting rute `/admin/*` & optimasi PWA iOS/iPad untuk operasional harian',
+        'Code-splitting rute admin & optimasi PWA iOS/iPad untuk operasional harian',
         '15/15 unit test Vitest lulus (6 suite: auth, pricing, orders, cart, format, validate)'
       ]
     },
@@ -353,7 +353,7 @@ export const projects: Project[] = [
         code: '01',
         title: 'Web Publik & Katalog Studio',
         status: 'Live Preview',
-        description: 'Landing page, `/katalog`, `/custom`, dan `/tentang` dengan banner video, animasi editorial, dan SEO lengkap.',
+        description: 'Landing page, katalog, custom, dan halaman tentang studio dengan banner video, animasi editorial, dan SEO lengkap.',
         url: 'https://cynest.my.id/',
         urlLabel: 'Buka cynest.my.id'
       },
