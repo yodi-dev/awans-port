@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, nextTick } from 'vue'
+import { ref, computed, nextTick } from 'vue'
 import {
   ArrowLeft,
   ArrowUpRight,
@@ -25,6 +25,14 @@ const docTabs: Array<{ id: DocTabId; label: string }> = [
 
 const activeTab = ref<DocTabId>('guide')
 const tabRefs = ref<HTMLButtonElement[]>([])
+
+const docsOrigin = useDocsOrigin()
+const backTo = computed(() =>
+  docsOrigin.value === 'home' ? '/#proyek' : '/projects/jeff-photography'
+)
+const backLabel = computed(() =>
+  docsOrigin.value === 'home' ? 'Back to Home' : 'Back to Project Details'
+)
 
 const handleTabKeydown = async (event: KeyboardEvent, index: number) => {
   let targetIndex = -1
@@ -96,11 +104,11 @@ useHead({
       <!-- Top Navigation & Client Meta -->
       <div class="flex flex-wrap items-center justify-between gap-4 text-xs font-mono border-b border-hairline-light dark:border-hairline-dark pb-6">
         <NuxtLink
-          to="/projects/jeff-photography"
+          :to="backTo"
           class="inline-flex items-center gap-2 text-navy-600 dark:text-navy-400 hover:text-navy-950 dark:hover:text-white transition-colors"
         >
           <ArrowLeft class="w-3.5 h-3.5 stroke-[1.5]" />
-          <span>Back to Project Details</span>
+          <span>{{ backLabel }}</span>
         </NuxtLink>
 
         <div class="flex items-center gap-2 text-navy-500/80 dark:text-navy-400">

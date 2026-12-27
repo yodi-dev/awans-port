@@ -7,6 +7,7 @@ const isDark = useDark()
 const toggleDark = useToggle(isDark)
 
 const isMobileOpen = ref(false)
+const route = useRoute()
 
 const navLinks = [
   { label: 'Produk', href: '/#produk' },
@@ -14,6 +15,16 @@ const navLinks = [
   { label: 'Tentang', href: '/#tentang' },
   { label: 'Jurnal', href: '/blog' },
 ]
+
+const isLinkActive = (href: string) => {
+  if (href === '/projects') {
+    return route.path.startsWith('/projects') || route.path.startsWith('/docs/')
+  }
+  if (href === '/blog') {
+    return route.path.startsWith('/blog')
+  }
+  return false
+}
 </script>
 
 <template>
@@ -21,7 +32,7 @@ const navLinks = [
     <div class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
       
       <!-- Wordmark (Stacked: Awanbeo / Web Studio) -->
-      <NuxtLink to="/" class="group flex flex-col leading-none">
+      <NuxtLink to="/" @click="isMobileOpen = false" class="group flex flex-col leading-none">
         <span class="font-bold text-lg leading-[1.05] text-navy-900 dark:text-navy-50 tracking-tight group-hover:text-navy-600 dark:group-hover:text-navy-300 transition-colors">
           Awanbeo
         </span>
@@ -36,7 +47,13 @@ const navLinks = [
           v-for="link in navLinks"
           :key="link.label"
           :to="link.href"
-          class="editorial-link text-navy-700 dark:text-navy-300 hover:text-navy-950 dark:hover:text-white transition-colors py-1"
+          :aria-current="isLinkActive(link.href) ? 'page' : undefined"
+          :class="[
+            'editorial-link transition-colors py-1',
+            isLinkActive(link.href)
+              ? 'text-navy-950 dark:text-white font-semibold after:!scale-x-100'
+              : 'text-navy-700 dark:text-navy-300 hover:text-navy-950 dark:hover:text-white'
+          ]"
         >
           {{ link.label }}
         </NuxtLink>
@@ -112,8 +129,14 @@ const navLinks = [
         v-for="link in navLinks"
         :key="link.label"
         :to="link.href"
+        :aria-current="isLinkActive(link.href) ? 'page' : undefined"
         @click="isMobileOpen = false"
-        class="block text-base font-medium text-navy-800 dark:text-navy-200 hover:text-navy-950 dark:hover:text-white"
+        :class="[
+          'block text-base transition-colors',
+          isLinkActive(link.href)
+            ? 'font-semibold text-navy-950 dark:text-white'
+            : 'font-medium text-navy-800 dark:text-navy-200 hover:text-navy-950 dark:hover:text-white'
+        ]"
       >
         {{ link.label }}
       </NuxtLink>

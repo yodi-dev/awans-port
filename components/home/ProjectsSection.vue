@@ -1,23 +1,8 @@
 <script setup lang="ts">
-import { ref } from 'vue'
-import { projects, customProjects, archiveProjects, type Project } from '~/data/projects'
-import ProjectModal from '~/components/home/ProjectModal.vue'
+import { projects, customProjects, archiveProjects } from '~/data/projects'
 import FadeIn from '~/components/common/FadeIn.vue'
-import { ArrowRight, ArrowUpRight, ExternalLink, Eye } from '@lucide/vue'
+import { ArrowRight, ArrowUpRight, ExternalLink } from '@lucide/vue'
 import IconGithub from '~/components/icons/IconGithub.vue'
-
-const selectedProject = ref<Project | null>(null)
-const isModalOpen = ref(false)
-
-const openProjectModal = (project: Project) => {
-  selectedProject.value = project
-  isModalOpen.value = true
-}
-
-const closeProjectModal = () => {
-  isModalOpen.value = false
-  selectedProject.value = null
-}
 </script>
 
 <template>
@@ -52,38 +37,28 @@ const closeProjectModal = () => {
         >
           <article class="h-full flex flex-col rounded-2xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark overflow-hidden shadow-sm hover:shadow-xl hover:border-navy-400/50 dark:hover:border-navy-600/50 transition-all duration-300 group">
             <!-- Preview / Clean Placeholder -->
-            <div
-              v-if="project.banner"
-              @click="openProjectModal(project)"
-              @keydown.enter.prevent="openProjectModal(project)"
-              @keydown.space.prevent="openProjectModal(project)"
-              role="button"
-              tabindex="0"
-              :aria-label="`Pratinjau screenshot ${project.title}`"
-              class="relative aspect-[1200/630] overflow-hidden bg-navy-950 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-navy-600"
+            <NuxtLink
+              :to="`/projects/${project.id}`"
+              class="relative aspect-[1200/630] overflow-hidden bg-navy-950 block"
             >
               <img
+                v-if="project.banner"
                 :src="project.banner"
                 :alt="project.title"
                 loading="lazy"
                 class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500 ease-out"
               />
-              <span class="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-navy-950/80 text-white text-[10px] font-mono backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-opacity">
-                <Eye class="w-3 h-3 stroke-[1.5]" />
-                <span>Pratinjau</span>
-              </span>
-            </div>
-            <NuxtLink
-              v-else
-              :to="`/projects/${project.id}`"
-              class="aspect-[1200/630] bg-gradient-to-br from-navy-900 via-navy-950 to-slate-900 flex flex-col items-center justify-center p-6 text-center select-none"
-            >
-              <span class="font-mono text-[10px] uppercase tracking-caps text-navy-300/80 border border-navy-700 bg-navy-900/60 px-3 py-1 rounded-full mb-3">
-                {{ project.status }}
-              </span>
-              <span class="text-xl sm:text-2xl font-bold text-white tracking-editorial">
-                {{ project.title }}
-              </span>
+              <div
+                v-else
+                class="w-full h-full bg-gradient-to-br from-navy-900 via-navy-950 to-slate-900 flex flex-col items-center justify-center p-6 text-center select-none"
+              >
+                <span class="font-mono text-[10px] uppercase tracking-caps text-navy-300/80 border border-navy-700 bg-navy-900/60 px-3 py-1 rounded-full mb-3">
+                  {{ project.status }}
+                </span>
+                <span class="text-xl sm:text-2xl font-bold text-white tracking-editorial">
+                  {{ project.title }}
+                </span>
+              </div>
             </NuxtLink>
 
             <!-- Compact Body -->
@@ -217,13 +192,6 @@ const closeProjectModal = () => {
           </NuxtLink>
         </div>
       </FadeIn>
-
-      <!-- Quick Screenshot Modal -->
-      <ProjectModal
-        :project="selectedProject"
-        :show="isModalOpen"
-        @close="closeProjectModal"
-      />
 
     </div>
   </section>

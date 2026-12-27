@@ -38,6 +38,15 @@ const nextProject = computed(() =>
     : null
 )
 
+const projectOrigin = useProjectOrigin()
+const backTo = computed(() => {
+  if (projectOrigin.value === 'projects') return '/projects'
+  return project.value?.kind === 'product' ? '/#produk' : '/#proyek'
+})
+const backLabel = computed(() =>
+  projectOrigin.value === 'projects' ? 'Kembali ke Katalog' : 'Kembali ke Beranda'
+)
+
 const ogTitle = computed(
   () => project.value?.seo?.title || `${project.value?.title} | Awanbeo Web Studio`
 )
@@ -133,11 +142,11 @@ onUnmounted(() => {
     <!-- Back Navigation -->
     <div class="flex items-center justify-between gap-4 text-xs font-mono pb-5 border-b border-hairline-light dark:border-hairline-dark">
       <NuxtLink
-        to="/projects"
+        :to="backTo"
         class="inline-flex items-center gap-1.5 text-navy-600 dark:text-navy-400 hover:text-navy-950 dark:hover:text-white transition-colors"
       >
         <ArrowLeft class="w-3.5 h-3.5 stroke-[1.5]" />
-        <span>Kembali ke Katalog</span>
+        <span>{{ backLabel }}</span>
       </NuxtLink>
       <span class="text-navy-500/80 dark:text-navy-500 uppercase tracking-caps">
         {{ projectKindMeta[project.kind].label }} · {{ project.year }}
