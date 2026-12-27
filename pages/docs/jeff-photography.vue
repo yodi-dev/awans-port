@@ -90,7 +90,7 @@ useHead({
 </script>
 
 <template>
-  <div class="py-16 md:py-24 bg-canvas-light dark:bg-canvas-dark min-h-screen transition-colors duration-300">
+  <div class="pt-8 pb-16 md:pt-10 md:pb-20 bg-canvas-light dark:bg-canvas-dark min-h-screen transition-colors duration-300">
     <div class="max-w-5xl mx-auto px-6 space-y-12">
 
       <!-- Top Navigation & Client Meta -->
@@ -116,7 +116,7 @@ useHead({
           [ Documentation &amp; Client Handover ]
         </span>
 
-        <h1 class="text-3xl sm:text-5xl font-bold text-navy-900 dark:text-navy-50 tracking-editorial leading-tight">
+        <h1 class="text-3xl sm:text-5xl font-bold text-navy-900 dark:text-navy-50 tracking-editorial leading-tight [text-wrap:balance]">
           Jef Lee Photography — Platform Guide
         </h1>
 

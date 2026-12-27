@@ -7,9 +7,9 @@ const { data: posts } = await useAsyncData('blog', () =>
 )
 
 useSeoMeta({
-  title: 'Jurnal & Catatan Digitalisasi | Awanbeo',
+  title: 'Jurnal & Catatan Digitalisasi | Awanbeo Web Studio',
   description: 'Esai, panduan tata kelola sistem sekolah, digitalisasi desa, serta catatan teknis rekayasa web oleh Awanbeo.',
-  ogTitle: 'Jurnal & Catatan Digitalisasi | Awanbeo',
+  ogTitle: 'Jurnal & Catatan Digitalisasi | Awanbeo Web Studio',
   ogDescription: 'Esai, panduan tata kelola sistem sekolah, digitalisasi desa, serta catatan teknis rekayasa web oleh Awanbeo.',
   ogUrl: 'https://awanbeo.my.id/blog',
   ogImage: 'https://awanbeo.my.id/og-image.png',
@@ -25,18 +25,18 @@ useHead({
 </script>
 
 <template>
-  <div class="py-20 md:py-32 max-w-4xl mx-auto px-6">
+  <div class="pt-10 pb-16 md:pt-12 md:pb-20 max-w-4xl mx-auto px-6">
     
     <!-- Editorial Header -->
     <FadeIn>
-      <header class="space-y-4 mb-20 pb-8 border-b border-hairline-light dark:border-hairline-dark">
+      <header class="space-y-3 mb-10 pb-6 border-b border-hairline-light dark:border-hairline-dark">
         <span class="font-mono text-xs uppercase tracking-caps text-navy-500/80 dark:text-navy-400 block font-semibold">
           [ Publikasi & Jurnal ]
         </span>
-        <h1 class="text-4xl sm:text-5xl font-bold text-navy-900 dark:text-navy-50 tracking-editorial">
+        <h1 class="text-4xl sm:text-5xl font-bold text-navy-900 dark:text-navy-50 tracking-editorial [text-wrap:balance]">
           Catatan Lapangan & Rekayasa Web
         </h1>
-        <p class="text-base sm:text-lg text-navy-700/80 dark:text-navy-300/80 leading-relaxed max-w-2xl font-normal">
+        <p class="text-base sm:text-lg text-navy-700/80 dark:text-navy-300/80 leading-relaxed max-w-2xl font-normal [text-wrap:balance]">
           Tulisan mengenai digitalisasi sekolah, observasi sistem pelayanan daerah, serta panduan teknis yang dipelajari selama proses berkarya.
         </p>
       </header>
@@ -47,7 +47,7 @@ useHead({
       <article
         v-for="(post, index) in posts"
         :key="post._path"
-        class="py-12 group transition-colors px-4 -mx-4 rounded-xl hover:bg-navy-50/30 dark:hover:bg-navy-950/20"
+        class="py-10 group transition-colors px-2 hover:bg-navy-50/50 dark:hover:bg-navy-950/40"
       >
         <FadeIn :delay="index * 120">
           <NuxtLink :to="post._path" class="block space-y-4">
@@ -63,7 +63,7 @@ useHead({
             </div>
 
             <!-- Title -->
-            <h2 class="text-2xl sm:text-3xl font-bold text-navy-900 dark:text-navy-50 group-hover:text-navy-700 dark:group-hover:text-navy-200 transition-colors tracking-editorial leading-tight">
+            <h2 class="text-2xl sm:text-3xl font-bold text-navy-900 dark:text-navy-50 group-hover:text-navy-700 dark:group-hover:text-navy-200 transition-colors tracking-editorial leading-tight [text-wrap:balance]">
               {{ post.title }}
             </h2>
 

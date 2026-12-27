@@ -51,6 +51,12 @@ const ogImageUrl = computed(() => {
 const ogImageAlt = computed(
   () => project.value?.seo?.ogImageAlt || `${project.value?.title} — Awanbeo Web Studio`
 )
+const ogImageType = computed(() => {
+  const url = ogImageUrl.value.toLowerCase()
+  if (url.endsWith('.webp')) return 'image/webp'
+  if (url.endsWith('.jpg') || url.endsWith('.jpeg')) return 'image/jpeg'
+  return 'image/png'
+})
 
 useSeoMeta({
   title: ogTitle,
@@ -63,7 +69,7 @@ useSeoMeta({
   ogUrl: () => `https://awanbeo.my.id/projects/${project.value?.id}`,
   ogImage: ogImageUrl,
   ogImageSecureUrl: ogImageUrl,
-  ogImageType: 'image/png',
+  ogImageType,
   ogImageWidth: '1200',
   ogImageHeight: '630',
   ogImageAlt,
@@ -122,10 +128,10 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <article v-if="project" class="py-14 md:py-20 max-w-5xl mx-auto px-6 space-y-14">
+  <article v-if="project" class="pt-8 pb-16 md:pt-10 md:pb-20 max-w-5xl mx-auto px-6 space-y-10">
 
     <!-- Back Navigation -->
-    <div class="flex items-center justify-between gap-4 text-xs font-mono">
+    <div class="flex items-center justify-between gap-4 text-xs font-mono pb-5 border-b border-hairline-light dark:border-hairline-dark">
       <NuxtLink
         to="/projects"
         class="inline-flex items-center gap-1.5 text-navy-600 dark:text-navy-400 hover:text-navy-950 dark:hover:text-white transition-colors"
@@ -155,7 +161,7 @@ onUnmounted(() => {
           <span class="text-navy-500 dark:text-navy-400">{{ project.badge }}</span>
         </div>
 
-        <h1 class="text-3xl sm:text-5xl font-bold text-navy-900 dark:text-navy-50 tracking-editorial leading-[1.12]">
+        <h1 class="text-3xl sm:text-5xl font-bold text-navy-900 dark:text-navy-50 tracking-editorial leading-[1.12] [text-wrap:balance]">
           {{ project.title }}
           <span
             v-if="project.kind === 'product'"

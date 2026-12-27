@@ -11,9 +11,9 @@ if (!post.value) {
 }
 
 useSeoMeta({
-  title: () => `${post.value?.title || 'Artikel'} | Awanbeo`,
+  title: () => `${post.value?.title || 'Artikel'} | Awanbeo Web Studio`,
   description: () => post.value?.description || '',
-  ogTitle: () => `${post.value?.title || 'Artikel'} | Awanbeo`,
+  ogTitle: () => `${post.value?.title || 'Artikel'} | Awanbeo Web Studio`,
   ogDescription: () => post.value?.description || '',
   ogType: 'article',
   ogUrl: () => `https://awanbeo.my.id${route.path}`,
@@ -90,12 +90,12 @@ useHead({
 </script>
 
 <template>
-  <div class="py-16 md:py-24 max-w-2xl mx-auto px-6">
+  <div class="pt-8 pb-16 md:pt-10 md:pb-20 max-w-2xl mx-auto px-6">
     
     <!-- Return Navigation -->
     <NuxtLink
       to="/blog"
-      class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-caps text-navy-500/80 hover:text-navy-950 dark:hover:text-white mb-12 transition-colors group"
+      class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-caps text-navy-500/80 hover:text-navy-950 dark:hover:text-white mb-8 transition-colors group"
     >
       <ArrowLeft class="w-3.5 h-3.5 stroke-[1.5] group-hover:-translate-x-1 transition-transform" />
       <span>Kembali ke Indeks Jurnal</span>
@@ -117,7 +117,7 @@ useHead({
         </div>
 
         <!-- Headline -->
-        <h1 class="text-3xl sm:text-4xl md:text-[2.75rem] font-bold text-navy-900 dark:text-navy-50 tracking-editorial leading-[1.18]">
+        <h1 class="text-3xl sm:text-4xl md:text-[2.75rem] font-bold text-navy-900 dark:text-navy-50 tracking-editorial leading-[1.18] [text-wrap:balance]">
           {{ post.title }}
         </h1>
 
@@ -138,11 +138,11 @@ useHead({
           <span class="font-mono text-xs uppercase tracking-caps text-navy-500/80 dark:text-navy-400 block font-semibold">
             [ Kolaborasi & Tanya Jawab ]
           </span>
-          <h3 class="text-xl font-bold text-navy-900 dark:text-navy-50 tracking-editorial">
-            Tertarik mendiskusikan implementasi untuk sekolah Anda?
+          <h3 class="text-xl font-bold text-navy-900 dark:text-navy-50 tracking-editorial [text-wrap:balance]">
+            Punya alur kerja yang ingin dibuatkan web atau aplikasi?
           </h3>
           <p class="text-sm text-navy-600/80 dark:text-navy-400 leading-relaxed">
-            Saya selalu terbuka untuk berdiskusi santai mengenai alur kerja perpustakaan atau sistem sekolah yang ingin dimodernisasi.
+            Ceritakan alur kerja yang ingin dirapikan — terbuka untuk diskusi santai tanpa perlu dokumen teknis yang rumit.
           </p>
         </div>
 

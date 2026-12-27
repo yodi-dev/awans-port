@@ -38,7 +38,7 @@ const labelByKind = (kind: 'all' | ProjectKind) => {
 
 const activeDescription = computed(() => {
   if (selectedKind.value === 'all') {
-    return 'Seluruh karya Awanbeo terbagi menjadi tiga kelompok: Produk Digital mandiri, Web Custom pesanan klien, serta Eksplorasi & Arsip Belajar.'
+    return 'Produk digital mandiri, web custom klien, dan arsip eksplorasi.'
   }
   return projectKindMeta[selectedKind.value].description
 })
@@ -53,21 +53,21 @@ const filteredProjects = computed(() => {
 </script>
 
 <template>
-  <div class="py-16 md:py-24 max-w-6xl mx-auto px-6">
+  <div class="pt-10 pb-16 md:pt-12 md:pb-20 max-w-6xl mx-auto px-6">
     <!-- Header -->
     <FadeIn>
-      <header class="space-y-4 mb-12 pb-8 border-b border-hairline-light dark:border-hairline-dark">
+      <header class="space-y-3 mb-8 pb-6 border-b border-hairline-light dark:border-hairline-dark">
         <span class="font-mono text-xs uppercase tracking-caps text-navy-500/80 dark:text-navy-400 block font-semibold">
           [ Katalog Showcase ]
         </span>
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
           <div class="lg:col-span-7">
-            <h1 class="text-4xl sm:text-5xl font-bold text-navy-900 dark:text-navy-50 tracking-editorial leading-tight">
+            <h1 class="text-4xl sm:text-5xl font-bold text-navy-900 dark:text-navy-50 tracking-editorial leading-tight [text-wrap:balance]">
               Produk &amp; Proyek Awanbeo
             </h1>
           </div>
           <div class="lg:col-span-5 lg:text-right">
-            <p class="text-sm text-navy-600/80 dark:text-navy-400 leading-relaxed">
+            <p class="text-sm text-navy-600/80 dark:text-navy-400 leading-relaxed [text-wrap:balance]">
               {{ activeDescription }}
             </p>
           </div>
@@ -77,7 +77,7 @@ const filteredProjects = computed(() => {
 
     <!-- Filter Controls -->
     <FadeIn :delay="80">
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-12">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
         <!-- 3-Pillar Tabs -->
         <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter kelompok proyek">
           <button
@@ -190,20 +190,10 @@ const filteredProjects = computed(() => {
 
               <p
                 v-if="project.tagline || project.kind === 'archive'"
-                class="text-sm text-navy-600 dark:text-navy-400 leading-relaxed"
+                class="text-sm text-navy-600 dark:text-navy-400 leading-snug [text-wrap:balance]"
               >
                 {{ project.tagline || project.subtitle }}
               </p>
-
-              <div class="flex flex-wrap gap-1.5 pt-1">
-                <span
-                  v-for="tech in project.techView.stack.slice(0, 3)"
-                  :key="tech"
-                  class="px-2 py-0.5 rounded-md text-[11px] font-mono bg-canvas-light dark:bg-canvas-dark text-navy-700 dark:text-navy-300 border border-hairline-light dark:border-hairline-dark"
-                >
-                  {{ tech }}
-                </span>
-              </div>
             </div>
 
             <!-- Footer Actions -->
@@ -268,7 +258,7 @@ const filteredProjects = computed(() => {
     <FadeIn :delay="120">
       <div class="mt-16 p-8 sm:p-10 rounded-2xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div class="space-y-2 max-w-xl">
-          <h2 class="text-xl sm:text-2xl font-bold text-navy-900 dark:text-navy-50 tracking-editorial">
+          <h2 class="text-xl sm:text-2xl font-bold text-navy-900 dark:text-navy-50 tracking-editorial [text-wrap:balance]">
             Butuh web custom atau sistem serupa untuk usaha maupun institusi Anda?
           </h2>
           <p class="text-sm text-navy-600 dark:text-navy-400 leading-relaxed">
