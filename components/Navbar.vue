@@ -92,12 +92,12 @@ const isLinkActive = (href: string) => {
       </div>
 
       <!-- Mobile Hamburger Button -->
-      <div class="flex items-center gap-3 md:hidden">
+      <div class="flex items-center gap-1 md:hidden">
         <button
           @click="toggleDark()"
           type="button"
           aria-label="Ganti Tema"
-          class="p-2 text-navy-700 dark:text-navy-300"
+          class="w-11 h-11 inline-flex items-center justify-center rounded-lg text-navy-700 dark:text-navy-300"
         >
           <ClientOnly>
             <Sun v-if="isDark" class="w-4 h-4 stroke-[1.5]" />
@@ -111,7 +111,7 @@ const isLinkActive = (href: string) => {
           @click="isMobileOpen = !isMobileOpen"
           type="button"
           aria-label="Toggle Navigasi"
-          class="p-2 text-navy-900 dark:text-navy-100"
+          class="w-11 h-11 inline-flex items-center justify-center rounded-lg text-navy-900 dark:text-navy-100"
         >
           <X v-if="isMobileOpen" class="w-5 h-5 stroke-[1.5]" />
           <Menu v-else class="w-5 h-5 stroke-[1.5]" />
@@ -123,7 +123,7 @@ const isLinkActive = (href: string) => {
     <!-- Mobile Drawer -->
     <div
       v-if="isMobileOpen"
-      class="md:hidden border-b border-hairline-light dark:border-hairline-dark bg-canvas-light dark:bg-canvas-dark px-6 py-6 space-y-4 animate-fade-in"
+      class="md:hidden border-b border-hairline-light dark:border-hairline-dark bg-canvas-light dark:bg-canvas-dark px-6 py-4 space-y-1 animate-fade-in"
     >
       <NuxtLink
         v-for="link in navLinks"
@@ -132,7 +132,7 @@ const isLinkActive = (href: string) => {
         :aria-current="isLinkActive(link.href) ? 'page' : undefined"
         @click="isMobileOpen = false"
         :class="[
-          'block text-base transition-colors',
+          'min-h-[44px] flex items-center text-base transition-colors',
           isLinkActive(link.href)
             ? 'font-semibold text-navy-950 dark:text-white'
             : 'font-medium text-navy-800 dark:text-navy-200 hover:text-navy-950 dark:hover:text-white'
@@ -141,12 +141,12 @@ const isLinkActive = (href: string) => {
         {{ link.label }}
       </NuxtLink>
 
-      <div class="pt-4 border-t border-hairline-light dark:border-hairline-dark">
+      <div class="pt-3 mt-2 border-t border-hairline-light dark:border-hairline-dark">
         <a
           href="https://wa.me/6285183310065?text=Halo%20Awan,%20saya%20tertarik%20berkonsultasi%20mengenai%20pembuatan%20sistem%20web."
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center gap-1.5 text-sm font-mono font-medium text-navy-900 dark:text-navy-100"
+          class="w-full min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-navy-900 text-white dark:bg-navy-100 dark:text-navy-950 text-xs font-mono font-medium"
         >
           <span>Konsultasi via WhatsApp</span>
           <ArrowUpRight class="w-4 h-4 stroke-[1.5]" />

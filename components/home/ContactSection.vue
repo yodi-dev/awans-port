@@ -19,7 +19,7 @@ const channels = [
     label: 'Repositori GitHub',
     value: 'github.com/yodi-dev',
     href: 'https://github.com/yodi-dev',
-    description: 'Eksplorasi kode sumber terbuka dan arsitektur proyek nyata.'
+    description: 'Eksplorasi kode sumber terbuka dan arsitektur proyek.'
   }
 ]
 </script>
@@ -52,7 +52,7 @@ const channels = [
             :href="c.href"
             target="_blank"
             rel="noopener noreferrer"
-            class="py-8 grid grid-cols-1 md:grid-cols-12 gap-4 items-baseline group hover:bg-navy-50/50 dark:hover:bg-navy-950/40 transition-colors duration-200 px-2"
+            class="py-5 sm:py-8 grid grid-cols-1 md:grid-cols-12 gap-2.5 sm:gap-4 items-baseline group hover:bg-navy-50/50 dark:hover:bg-navy-950/40 transition-colors duration-200 px-0 sm:px-2"
           >
             <!-- Channel Name -->
             <div class="md:col-span-3">

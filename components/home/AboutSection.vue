@@ -12,7 +12,7 @@ const principles = [
     index: '02',
     title: 'Benar-Benar Terpakai',
     description:
-      'Dibangun dari kebutuhan nyata di lapangan, bukan sekadar fitur pajangan yang akhirnya ditinggalkan.'
+      'Dibangun dari kebutuhan nyata di lapangan, bukan sekadar fitur pajangan yang jarang\u00A0dipakai.'
   },
   {
     index: '03',

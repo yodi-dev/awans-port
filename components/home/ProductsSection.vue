@@ -15,12 +15,12 @@ import { ArrowRight, ExternalLink } from '@lucide/vue'
             <span class="block font-mono text-xs uppercase tracking-caps text-navy-500/80 dark:text-navy-400">
               [ 01 — Produk Digital ]
             </span>
-            <h2 class="text-3xl sm:text-4xl font-bold text-navy-900 dark:text-navy-50 tracking-editorial">
-              Produk Mandiri by Awanbeo
+            <h2 class="text-3xl sm:text-4xl font-bold text-navy-900 dark:text-navy-50 tracking-editorial [text-wrap:balance]">
+              Produk Mandiri by&nbsp;Awanbeo
             </h2>
           </div>
           <div class="lg:col-span-5 lg:text-right">
-            <p class="text-sm text-navy-600/80 dark:text-navy-400 leading-relaxed [text-wrap:balance]">
+            <p class="text-sm text-navy-600/80 dark:text-navy-400 leading-relaxed lg:[text-wrap:balance]">
               Aplikasi siap pakai yang ringan dan mudah digunakan.
             </p>
           </div>
@@ -50,7 +50,7 @@ import { ArrowRight, ExternalLink } from '@lucide/vue'
             </NuxtLink>
 
             <!-- Compact Body (No Subtitle Clutter) -->
-            <div class="p-5 flex-1 flex flex-col justify-between gap-5">
+            <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-5">
               <div class="space-y-1.5">
                 <div class="flex items-center justify-between gap-2 text-[11px] font-mono">
                   <span class="text-navy-500/80 dark:text-navy-400">
@@ -82,7 +82,7 @@ import { ArrowRight, ExternalLink } from '@lucide/vue'
                   :href="product.links.demo"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-navy-900 text-white hover:bg-navy-800 dark:bg-navy-100 dark:text-navy-950 dark:hover:bg-white transition-colors font-medium"
+                  class="inline-flex items-center gap-1.5 min-h-[40px] px-4 py-2 rounded-lg bg-navy-900 text-white hover:bg-navy-800 dark:bg-navy-100 dark:text-navy-950 dark:hover:bg-white transition-colors font-medium"
                 >
                   <span>{{ product.links.demoLabel || 'Buka' }}</span>
                   <ExternalLink class="w-3.5 h-3.5 stroke-[1.5]" />
@@ -90,7 +90,7 @@ import { ArrowRight, ExternalLink } from '@lucide/vue'
 
                 <NuxtLink
                   :to="`/projects/${product.id}`"
-                  class="editorial-link text-navy-600 dark:text-navy-400 hover:text-navy-950 dark:hover:text-white transition-colors font-medium"
+                  class="editorial-link py-2 -my-2 text-navy-600 dark:text-navy-400 hover:text-navy-950 dark:hover:text-white transition-colors font-medium"
                 >
                   <span>Ringkasan</span>
                   <ArrowRight class="w-3.5 h-3.5 stroke-[1.5] ml-1" />

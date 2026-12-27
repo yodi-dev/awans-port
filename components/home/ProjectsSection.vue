@@ -62,7 +62,7 @@ import IconGithub from '~/components/icons/IconGithub.vue'
             </NuxtLink>
 
             <!-- Compact Body -->
-            <div class="p-6 flex-1 flex flex-col justify-between gap-5">
+            <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-5">
               <div class="space-y-2">
                 <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-navy-500/80 dark:text-navy-400">
                   <span>{{ project.year }}</span>
@@ -84,22 +84,22 @@ import IconGithub from '~/components/icons/IconGithub.vue'
               </div>
 
               <!-- Footer Actions -->
-              <div class="pt-4 border-t border-hairline-light dark:border-hairline-dark flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
+              <div class="pt-4 border-t border-hairline-light dark:border-hairline-dark flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-xs font-mono">
                 <NuxtLink
                   :to="`/projects/${project.id}`"
-                  class="editorial-link text-navy-900 dark:text-navy-100 hover:text-navy-600 dark:hover:text-navy-300 font-semibold"
+                  class="editorial-link py-1.5 -my-1.5 text-navy-900 dark:text-navy-100 hover:text-navy-600 dark:hover:text-navy-300 font-semibold"
                 >
                   <span>Studi Kasus</span>
                   <ArrowRight class="w-3.5 h-3.5 stroke-[1.5] ml-1" />
                 </NuxtLink>
 
-                <div class="flex items-center gap-4">
+                <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
                   <a
                     v-if="project.links.demo"
                     :href="project.links.demo"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="inline-flex items-center gap-1 text-emerald-700 dark:text-emerald-400 hover:text-emerald-900 dark:hover:text-emerald-300 font-medium"
+                    class="inline-flex items-center gap-1 py-1.5 -my-1.5 text-emerald-700 dark:text-emerald-400 hover:text-emerald-900 dark:hover:text-emerald-300 font-medium"
                   >
                     <span class="underline underline-offset-4">{{ project.links.demoLabel || 'Live Demo' }}</span>
                     <ExternalLink class="w-3 h-3 stroke-[1.5]" />
@@ -107,7 +107,7 @@ import IconGithub from '~/components/icons/IconGithub.vue'
                   <NuxtLink
                     v-if="project.links.docs"
                     :to="project.links.docs"
-                    class="inline-flex items-center gap-1 text-navy-600 dark:text-navy-400 hover:text-navy-950 dark:hover:text-white"
+                    class="inline-flex items-center gap-1 py-1.5 -my-1.5 text-navy-600 dark:text-navy-400 hover:text-navy-950 dark:hover:text-white"
                   >
                     <span class="underline underline-offset-4">Dok.</span>
                     <ArrowUpRight class="w-3 h-3 stroke-[1.5]" />
@@ -121,7 +121,7 @@ import IconGithub from '~/components/icons/IconGithub.vue'
 
       <!-- Compact Tier 3: Exploration & Learning Archive -->
       <FadeIn v-if="archiveProjects.length" :delay="120">
-        <div class="mt-16 pt-10 border-t border-hairline-light dark:border-hairline-dark space-y-6">
+        <div class="mt-12 pt-8 md:mt-16 md:pt-10 border-t border-hairline-light dark:border-hairline-dark space-y-6">
           <div class="space-y-1">
             <span class="font-mono text-[11px] uppercase tracking-caps text-navy-500/80 dark:text-navy-400 font-semibold">
               Eksplorasi &amp; Arsip Belajar
@@ -135,7 +135,7 @@ import IconGithub from '~/components/icons/IconGithub.vue'
             <div
               v-for="item in archiveProjects"
               :key="item.id"
-              class="py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-navy-50/50 dark:hover:bg-navy-950/40 transition-colors px-2"
+              class="py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-navy-50/50 dark:hover:bg-navy-950/40 transition-colors px-0 sm:px-2"
             >
               <div class="space-y-1 max-w-2xl">
                 <div class="flex flex-wrap items-center gap-2 text-xs font-mono text-navy-500/80 dark:text-navy-400">
@@ -153,20 +153,20 @@ import IconGithub from '~/components/icons/IconGithub.vue'
                 </p>
               </div>
 
-              <div class="flex items-center gap-4 text-xs font-mono shrink-0">
+              <div class="flex items-center gap-5 text-xs font-mono shrink-0">
                 <a
                   v-if="item.links.github"
                   :href="item.links.github"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="inline-flex items-center gap-1 text-navy-500 hover:text-navy-950 dark:hover:text-white"
+                  class="inline-flex items-center gap-1 py-1.5 -my-1.5 text-navy-500 hover:text-navy-950 dark:hover:text-white"
                 >
                   <IconGithub class="w-3.5 h-3.5" />
                   <span class="underline underline-offset-4">GitHub</span>
                 </a>
                 <NuxtLink
                   :to="`/projects/${item.id}`"
-                  class="editorial-link text-navy-700 dark:text-navy-300 hover:text-navy-950 dark:hover:text-white font-medium"
+                  class="editorial-link py-1.5 -my-1.5 text-navy-700 dark:text-navy-300 hover:text-navy-950 dark:hover:text-white font-medium"
                 >
                   <span>Ringkasan</span>
                   <ArrowRight class="w-3.5 h-3.5 stroke-[1.5] ml-1" />
@@ -180,12 +180,12 @@ import IconGithub from '~/components/icons/IconGithub.vue'
       <!-- View All Catalog CTA -->
       <FadeIn :delay="150">
         <div class="mt-12 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <p class="text-xs font-mono text-navy-600/80 dark:text-navy-400">
+          <p class="text-xs font-mono text-navy-600/80 dark:text-navy-400 text-center sm:text-left">
             Total {{ projects.length }} karya tersimpan dalam 3 kelompok.
           </p>
           <NuxtLink
             to="/projects"
-            class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark text-xs font-mono font-medium text-navy-900 dark:text-navy-100 hover:border-navy-400 dark:hover:border-navy-600 transition-all group shrink-0"
+            class="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-3 rounded-xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark text-xs font-mono font-medium text-navy-900 dark:text-navy-100 hover:border-navy-400 dark:hover:border-navy-600 transition-all group shrink-0"
           >
             <span>Buka Katalog Lengkap ({{ projects.length }})</span>
             <ArrowRight class="w-3.5 h-3.5 stroke-[1.5] group-hover:translate-x-1 transition-transform" />
