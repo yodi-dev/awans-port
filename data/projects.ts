@@ -398,14 +398,16 @@ export const projects: Project[] = [
       }
     ],
     screenshots: [
-      '/images/cynest/workshop.webp',
-      '/images/cynest/laser-wood.webp',
-      '/images/cynest/workspace-design.webp'
+      '/images/cynest/ss-beranda.webp',
+      '/images/cynest/ss-katalog.webp',
+      '/images/cynest/ss-ringkasan.webp',
+      '/images/cynest/ss-kalkulator.webp'
     ],
     screenshotLabels: {
-      '/images/cynest/workshop.webp': 'Suasana Workshop Studio',
-      '/images/cynest/laser-wood.webp': 'Proses Produksi Laser Wood',
-      '/images/cynest/workspace-design.webp': 'Ruang Desain & Riset'
+      '/images/cynest/ss-beranda.webp': 'Web Publik — Beranda Studio',
+      '/images/cynest/ss-katalog.webp': 'Web Publik — Katalog Kategori',
+      '/images/cynest/ss-ringkasan.webp': 'Admin PWA — Ringkasan & Order',
+      '/images/cynest/ss-kalkulator.webp': 'Admin PWA — Kalkulator Harga & HPP'
     },
     seo: {
       title: 'Cynest Creative Studio | Web Publik & Dashboard PWA — Awanbeo',
