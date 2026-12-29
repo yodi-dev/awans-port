@@ -198,15 +198,15 @@ export const projects: Project[] = [
     screenshots: [
       '/images/cataty/banner.webp',
       '/images/cataty/ss-beranda.webp',
-      '/images/cataty/ss-akun.webp',
       '/images/cataty/ss-catat.webp',
+      '/images/cataty/ss-akun.webp',
       '/images/cataty/ss-laporan.webp'
     ],
     screenshotLabels: {
-      '/images/cataty/ss-beranda.webp': 'Beranda & Saldo Tersedia',
-      '/images/cataty/ss-akun.webp': 'Daftar Dompet & Rekening',
-      '/images/cataty/ss-catat.webp': 'Catat Transaksi Cepat',
-      '/images/cataty/ss-laporan.webp': 'Laporan & Tren Keuangan'
+      '/images/cataty/ss-beranda.webp': 'Beranda Terang & Mode Malam',
+      '/images/cataty/ss-catat.webp': 'Catat Cepat & Pilih Akun',
+      '/images/cataty/ss-akun.webp': 'Dompet, Tabungan & Utang',
+      '/images/cataty/ss-laporan.webp': 'Laporan Visual & Pengaturan'
     },
     seo: {
       title: 'Cataty by Awanbeo — Catatan Keuangan Pribadi Offline-First',
