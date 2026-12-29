@@ -309,9 +309,7 @@ export const projects: Project[] = [
     },
     links: {
       demo: 'https://jef-lee.pages.dev/',
-      demoLabel: 'Kunjungi Web Publik',
-      docs: '/docs/jeff-photography',
-      docsLabel: 'Dok. Handover Klien'
+      demoLabel: 'Kunjungi Web Publik'
     },
     modules: [
       {
@@ -337,7 +335,7 @@ export const projects: Project[] = [
     ],
     seo: {
       locale: 'en_AU',
-      ogImage: '/images/og/jeff-photography.png',
+      ogImage: '/images/jeff/banner.webp',
       ogImageAlt: 'Jef Lee — Writing & Photography Platform by Awanbeo'
     }
   },

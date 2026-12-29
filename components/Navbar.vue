@@ -18,7 +18,7 @@ const navLinks = [
 
 const isLinkActive = (href: string) => {
   if (href === '/projects') {
-    return route.path.startsWith('/projects') || route.path.startsWith('/docs/')
+    return route.path.startsWith('/projects')
   }
   if (href === '/blog') {
     return route.path.startsWith('/blog')

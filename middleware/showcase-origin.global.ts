@@ -9,13 +9,4 @@ export default defineNuxtRouteMiddleware((to, from) => {
       projectOrigin.value = 'home'
     }
   }
-
-  if (to.path.startsWith('/docs/')) {
-    const docsOrigin = useDocsOrigin()
-    if (from.path === '/') {
-      docsOrigin.value = 'home'
-    } else if (from.path.startsWith('/projects/')) {
-      docsOrigin.value = 'project'
-    }
-  }
 })

@@ -12,8 +12,7 @@ const productLinks = [
 const showcaseLinks = [
   { label: 'Semua Proyek', href: '/projects', external: false },
   { label: 'Jef Lee Web', href: 'https://jef-lee.pages.dev/', external: true },
-  { label: 'Cynest Web', href: 'https://cynest.my.id/', external: true },
-  { label: 'Dok. Jef Lee', href: '/docs/jeff-photography', external: false }
+  { label: 'Cynest Web', href: 'https://cynest.my.id/', external: true }
 ]
 
 const socialLinks = [
