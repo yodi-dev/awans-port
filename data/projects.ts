@@ -226,15 +226,16 @@ export const projects: Project[] = [
     featured: true,
     status: 'Digunakan Aktif',
     year: '2026',
-    banner: '/images/undangy/banner.jpg',
+    banner: '/images/undangy/banner.webp',
     clientView: {
       targetAudience: 'Calon pengantin, keluarga penyelenggara acara, & event organizer',
       problem: 'Banyak undangan digital terasa kaku, penuh watermark/iklan, atau membatasi jumlah tautan tamu.',
       solution: 'Arsitektur template undangan web modular (Nuxt 3 + Tailwind CSS) dengan tautan personal per tamu (?to=Nama+Tamu), peta lokasi, galeri, RSVP, dan bebas iklan.',
       keyBenefits: [
-        'Tautan personal tanpa batas tamu & pratinjau WhatsApp rapi',
-        'Pilihan tema siap pakai (Maroon Elegance, Warm Ivory) maupun desain custom',
-        'Countdown acara, Google Maps, galeri foto, musik latar, & amplop digital'
+        'Tautan personal per tamu (?to=Nama+Tamu) dengan pratinjau WhatsApp rapi tanpa batas kuota',
+        'Pilihan tema siap pakai (Maroon Elegance, Warm Ivory, Klasik) hingga desain custom',
+        'Hitung mundur acara, profil mempelai, galeri foto, peta lokasi, & musik latar',
+        'Amplop digital 1-tap salin rekening, form RSVP, & buku ucapan tanpa iklan atau watermark'
       ]
     },
     techView: {
@@ -251,20 +252,22 @@ export const projects: Project[] = [
       demoLabel: 'Lihat Contoh'
     },
     screenshots: [
-      '/images/undangy/banner.jpg',
-      '/images/undangy/landing.webp',
-      '/images/undangy/ivory-cover.webp',
-      '/images/undangy/countdown.webp'
+      '/images/undangy/banner.webp',
+      '/images/undangy/ss-tema.webp',
+      '/images/undangy/ss-countdown.webp',
+      '/images/undangy/ss-galeri-gift.webp',
+      '/images/undangy/ss-rsvp-penutup.webp'
     ],
     screenshotLabels: {
-      '/images/undangy/landing.webp': 'Halaman Pembuka Personal',
-      '/images/undangy/ivory-cover.webp': 'Tema Warm Ivory',
-      '/images/undangy/countdown.webp': 'Countdown & Info Acara'
+      '/images/undangy/ss-tema.webp': 'Pilihan Tema & Cover Personal',
+      '/images/undangy/ss-countdown.webp': 'Hitung Mundur & Profil Mempelai',
+      '/images/undangy/ss-galeri-gift.webp': 'Galeri Foto & Amplop Digital',
+      '/images/undangy/ss-rsvp-penutup.webp': 'Ucapan RSVP & Variasi Tema'
     },
     seo: {
       title: 'Undangy by Awanbeo — Undangan Digital Web Personal',
       description: 'Layanan & template undangan digital berbasis web yang elegan, personal, dan bebas iklan dari Awanbeo.',
-      ogImage: '/images/og/undangy.png',
+      ogImage: '/images/undangy/banner.webp',
       ogImageAlt: 'Undangy by Awanbeo — Undangan Digital Web'
     }
   },
