@@ -186,9 +186,9 @@ onUnmounted(() => {
     <div class="flex items-center justify-between gap-4 text-xs font-mono pb-5 border-b border-hairline-light dark:border-hairline-dark">
       <NuxtLink
         :to="backTo"
-        class="inline-flex items-center gap-1.5 min-h-[44px] py-2 -my-2 whitespace-nowrap shrink-0 text-navy-600 dark:text-navy-400 hover:text-navy-950 dark:hover:text-white transition-colors"
+        class="inline-flex items-center gap-1.5 min-h-[44px] py-2 -my-2 whitespace-nowrap shrink-0 [touch-action:manipulation] text-navy-600 dark:text-navy-400 hover:text-navy-950 dark:hover:text-white transition-colors"
       >
-        <ArrowLeft class="w-3.5 h-3.5 stroke-[1.5]" />
+        <ArrowLeft aria-hidden="true" class="w-3.5 h-3.5 stroke-[1.5]" />
         <span>{{ backLabel }}</span>
       </NuxtLink>
       <span class="text-navy-600 dark:text-navy-400 uppercase tracking-caps whitespace-nowrap">
@@ -198,190 +198,207 @@ onUnmounted(() => {
       </span>
     </div>
 
-    <!-- Header -->
+    <!-- Above-the-Fold Editorial Split Hero -->
     <FadeIn>
-      <header class="space-y-6">
-        <div class="flex flex-wrap items-center gap-2.5 text-xs font-mono">
-          <span
-            :class="[
-              'px-2.5 py-1 rounded-full text-[10px] uppercase tracking-caps font-semibold',
-              project.status === 'Segera Hadir'
-                ? 'bg-amber-500/15 text-amber-800 dark:text-amber-300'
-                : 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
-            ]"
-          >
-            {{ project.status }}
-          </span>
-          <span class="text-navy-600 dark:text-navy-400">{{ project.badge }}</span>
+      <header class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        <div :class="[project.banner ? 'lg:col-span-7' : 'lg:col-span-12 max-w-3xl', 'space-y-5']">
+          <div class="flex flex-wrap items-center gap-2.5 text-xs font-mono">
+            <span
+              :class="[
+                'px-2.5 py-1 rounded-full text-[10px] uppercase tracking-caps font-semibold whitespace-nowrap',
+                project.status === 'Segera Hadir'
+                  ? 'bg-amber-500/15 text-amber-800 dark:text-amber-300'
+                  : 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
+              ]"
+            >
+              {{ project.status }}
+            </span>
+            <span class="text-navy-600 dark:text-navy-400">{{ project.badge }}</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold text-navy-900 dark:text-navy-50 tracking-editorial leading-[1.12] [text-wrap:balance]">
+            {{ project.title }}
+            <span
+              v-if="project.kind === 'product'"
+              class="block sm:inline text-base sm:text-lg font-mono font-normal text-navy-600 dark:text-navy-400 sm:ml-2 mt-1 sm:mt-0"
+            >
+              by Awanbeo
+            </span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-navy-800/80 dark:text-navy-200/80 leading-relaxed max-w-xl">
+            {{ project.subtitle }}
+          </p>
+
+          <!-- Primary Links -->
+          <div class="flex flex-wrap items-center gap-3 pt-1 text-xs sm:text-sm font-mono">
+            <a
+              v-if="project.links.demo"
+              :href="project.links.demo"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 flex-1 sm:flex-none min-h-[44px] px-5 py-2.5 rounded-xl border border-transparent bg-navy-900 text-white hover:bg-navy-800 dark:bg-navy-100 dark:text-navy-950 dark:hover:bg-white active:scale-[0.98] transition-all font-medium whitespace-nowrap shadow-sm [touch-action:manipulation]"
+            >
+              <span>{{ project.links.demoLabel || 'Buka Live Demo' }}</span>
+              <ExternalLink aria-hidden="true" class="w-3.5 h-3.5 stroke-[1.5]" />
+            </a>
+
+            <a
+              v-if="project.links.mirror"
+              :href="project.links.mirror"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-1.5 flex-1 sm:flex-none min-h-[44px] px-4 py-2.5 rounded-xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark text-navy-700 dark:text-navy-300 hover:border-navy-400 dark:hover:border-navy-600 active:scale-[0.98] transition-all whitespace-nowrap [touch-action:manipulation]"
+            >
+              <span>{{ project.links.mirrorLabel || 'Mirror' }}</span>
+              <ArrowUpRight aria-hidden="true" class="w-3.5 h-3.5 stroke-[1.5]" />
+            </a>
+
+            <NuxtLink
+              v-if="project.links.docs"
+              :to="project.links.docs"
+              class="inline-flex items-center justify-center gap-1.5 flex-1 sm:flex-none min-h-[44px] px-4 py-2.5 rounded-xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark text-navy-700 dark:text-navy-300 hover:border-navy-400 dark:hover:border-navy-600 active:scale-[0.98] transition-all whitespace-nowrap [touch-action:manipulation]"
+            >
+              <span>{{ project.links.docsLabel || 'Dokumentasi' }}</span>
+              <ArrowUpRight aria-hidden="true" class="w-3.5 h-3.5 stroke-[1.5]" />
+            </NuxtLink>
+
+            <a
+              v-if="project.links.github"
+              :href="project.links.github"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 min-h-[44px] py-2 -my-2 text-navy-600 dark:text-navy-400 hover:text-navy-950 dark:hover:text-white transition-colors [touch-action:manipulation]"
+            >
+              <IconGithub aria-hidden="true" class="w-4 h-4" />
+              <span class="underline underline-offset-4">GitHub</span>
+            </a>
+          </div>
         </div>
 
-        <h1 class="text-3xl sm:text-5xl font-bold text-navy-900 dark:text-navy-50 tracking-editorial leading-[1.12] [text-wrap:balance]">
-          {{ project.title }}
-          <span
-            v-if="project.kind === 'product'"
-            class="block sm:inline text-base sm:text-xl font-mono font-normal text-navy-600 dark:text-navy-400 sm:ml-2 mt-1 sm:mt-0"
-          >
-            by Awanbeo
-          </span>
-        </h1>
-
-        <p class="text-base sm:text-lg text-navy-700/85 dark:text-navy-300/85 leading-relaxed max-w-2xl">
-          {{ project.subtitle }}
-        </p>
-
-        <!-- Primary Links -->
-        <div class="flex flex-wrap items-center gap-3 sm:gap-4 pt-1 text-xs font-mono">
-          <a
-            v-if="project.links.demo"
-            :href="project.links.demo"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center justify-center gap-2 flex-1 sm:flex-none min-h-[44px] px-5 py-2.5 rounded-xl border border-transparent bg-navy-900 text-white hover:bg-navy-800 dark:bg-navy-100 dark:text-navy-950 dark:hover:bg-white transition-colors font-medium whitespace-nowrap"
-          >
-            <span>{{ project.links.demoLabel || 'Buka Live Demo' }}</span>
-            <ExternalLink class="w-3.5 h-3.5 stroke-[1.5]" />
-          </a>
-
-          <a
-            v-if="project.links.mirror"
-            :href="project.links.mirror"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center justify-center gap-1.5 flex-1 sm:flex-none min-h-[44px] px-4 py-2.5 rounded-xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark text-navy-700 dark:text-navy-300 hover:border-navy-400 dark:hover:border-navy-600 transition-colors whitespace-nowrap"
-          >
-            <span>{{ project.links.mirrorLabel || 'Mirror' }}</span>
-            <ArrowUpRight class="w-3.5 h-3.5 stroke-[1.5]" />
-          </a>
-
-          <NuxtLink
-            v-if="project.links.docs"
-            :to="project.links.docs"
-            class="inline-flex items-center justify-center gap-1.5 flex-1 sm:flex-none min-h-[44px] px-4 py-2.5 rounded-xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark text-navy-700 dark:text-navy-300 hover:border-navy-400 dark:hover:border-navy-600 transition-colors whitespace-nowrap"
-          >
-            <span>{{ project.links.docsLabel || 'Dokumentasi' }}</span>
-            <ArrowUpRight class="w-3.5 h-3.5 stroke-[1.5]" />
-          </NuxtLink>
-
-          <a
-            v-if="project.links.github"
-            :href="project.links.github"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 min-h-[44px] py-2 -my-2 text-navy-600 dark:text-navy-400 hover:text-navy-950 dark:hover:text-white transition-colors"
-          >
-            <IconGithub class="w-4 h-4" />
-            <span class="underline underline-offset-4">GitHub</span>
-          </a>
+        <!-- Studio Banner -->
+        <div v-if="project.banner" class="lg:col-span-5">
+          <div class="rounded-2xl overflow-hidden border border-hairline-light dark:border-hairline-dark bg-navy-950 shadow-sm aspect-[1200/630]">
+            <img
+              :src="project.banner"
+              :alt="project.title"
+              width="1200"
+              height="630"
+              fetchpriority="high"
+              class="w-full h-full object-cover"
+            />
+          </div>
         </div>
       </header>
     </FadeIn>
 
-    <!-- Main Banner -->
-    <FadeIn v-if="project.banner" :delay="60">
-      <div class="rounded-2xl overflow-hidden border border-hairline-light dark:border-hairline-dark bg-navy-950 shadow-sm aspect-[1200/630]">
-        <img
-          :src="project.banner"
-          :alt="project.title"
-          class="w-full h-full object-cover"
-        />
-      </div>
-    </FadeIn>
-
-    <!-- 1. Tampilan Aplikasi (Directly below Banner) -->
-    <FadeIn v-if="galleryScreenshots.length" :delay="80">
-      <section class="space-y-5">
-        <div class="flex items-center justify-between gap-4">
-          <span class="font-mono text-xs uppercase tracking-caps text-navy-600 dark:text-navy-400 font-semibold block">
-            [ Tampilan Aplikasi ]
-          </span>
-          <span class="hidden sm:inline text-xs font-mono text-navy-500 dark:text-navy-400">
-            Klik gambar untuk perbesar
-          </span>
+    <!-- 1. Tampilan Aplikasi (Directly below Hero) -->
+    <FadeIn v-if="galleryScreenshots.length" :delay="60">
+      <section class="pt-10 border-t border-hairline-light dark:border-hairline-dark space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div class="space-y-1.5">
+            <span class="font-mono text-xs uppercase tracking-caps text-navy-600 dark:text-navy-400 font-semibold block">
+              [ Tampilan ]
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-navy-900 dark:text-navy-50 tracking-editorial [text-wrap:balance]">
+              Pratinjau Antarmuka
+            </h2>
+          </div>
+          <p class="text-xs font-mono text-navy-500 dark:text-navy-400">
+            Ketuk gambar untuk perbesar
+          </p>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-          <figure
+          <button
             v-for="(item, idx) in galleryScreenshots"
             :key="item.src"
-            class="space-y-2.5"
+            type="button"
+            @click="openLightbox(idx)"
+            :aria-label="item.label ? `Perbesar ${item.label}` : `Perbesar screenshot ${idx + 1}`"
+            class="group w-full overflow-hidden rounded-2xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark shadow-sm hover:shadow-md hover:border-navy-400/60 dark:hover:border-navy-600 transition-all duration-300 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-navy-700 dark:focus-visible:ring-navy-300 focus-visible:ring-offset-canvas-light dark:focus-visible:ring-offset-canvas-dark [touch-action:manipulation]"
           >
-            <button
-              type="button"
-              @click="openLightbox(idx)"
-              :aria-label="item.label ? `Perbesar ${item.label}` : `Perbesar screenshot ${idx + 1}`"
-              class="group relative w-full overflow-hidden rounded-xl border border-hairline-light dark:border-hairline-dark bg-navy-950 aspect-video text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-navy-600"
-            >
+            <div class="relative aspect-video overflow-hidden bg-navy-950">
               <img
                 :src="item.src"
                 :alt="item.label || `${project.title} screenshot ${idx + 1}`"
+                width="1600"
+                height="900"
                 loading="lazy"
-                class="w-full h-full object-cover object-top group-hover:scale-[1.02] transition-transform duration-500"
+                decoding="async"
+                class="w-full h-full object-cover object-top group-hover:scale-[1.02] transition-transform duration-500 ease-out"
               />
-              <span class="absolute bottom-2.5 right-2.5 p-1.5 rounded-lg bg-navy-950/75 text-white opacity-0 group-hover:opacity-100 transition-opacity">
-                <Maximize2 class="w-3.5 h-3.5 stroke-[1.5]" />
+            </div>
+
+            <div class="px-4 py-3 flex items-center justify-between gap-3 border-t border-hairline-light dark:border-hairline-dark">
+              <span class="text-xs sm:text-sm font-medium text-navy-800 dark:text-navy-200 truncate">
+                {{ item.label || `Tampilan ${idx + 1}` }}
               </span>
-            </button>
-            <figcaption
-              v-if="item.label"
-              class="text-xs font-medium text-navy-600 dark:text-navy-400 px-0.5"
-            >
-              {{ item.label }}
-            </figcaption>
-          </figure>
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-mono text-navy-500 dark:text-navy-400 group-hover:text-navy-900 dark:group-hover:text-white shrink-0 transition-colors">
+                <Maximize2 aria-hidden="true" class="w-3.5 h-3.5 stroke-[1.75]" />
+                <span>Perbesar</span>
+              </span>
+            </div>
+          </button>
         </div>
       </section>
     </FadeIn>
 
     <!-- 2. Ringkasan (Calm Single-Column Editorial Flow) -->
-    <FadeIn :delay="100">
+    <FadeIn :delay="80">
       <section class="pt-10 border-t border-hairline-light dark:border-hairline-dark space-y-8">
-        <span class="font-mono text-xs uppercase tracking-caps text-navy-600 dark:text-navy-400 font-semibold block">
-          [ Ringkasan ]
-        </span>
+        <div class="space-y-1.5">
+          <span class="font-mono text-xs uppercase tracking-caps text-navy-600 dark:text-navy-400 font-semibold block">
+            [ Ringkasan ]
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-navy-900 dark:text-navy-50 tracking-editorial [text-wrap:balance]">
+            Gambaran Produk
+          </h2>
+        </div>
 
         <!-- Cocok untuk -->
-        <div class="max-w-3xl space-y-1.5">
-          <span class="font-mono text-[11px] uppercase tracking-caps text-navy-600 dark:text-navy-400 font-semibold block">
+        <div class="rounded-2xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark px-5 py-4 flex flex-col sm:flex-row sm:items-baseline gap-1.5 sm:gap-4">
+          <span class="font-mono text-[11px] uppercase tracking-caps text-navy-600 dark:text-navy-400 font-semibold shrink-0">
             Cocok untuk
           </span>
-          <p class="text-base sm:text-lg font-medium text-navy-900 dark:text-navy-100 leading-relaxed">
+          <p class="text-sm sm:text-base font-medium text-navy-900 dark:text-navy-100 leading-relaxed">
             {{ project.clientView.targetAudience }}
           </p>
         </div>
 
         <!-- Masalah & Solusi -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10">
-          <div class="pl-4 border-l-2 border-hairline-light dark:border-hairline-dark space-y-1.5">
-            <span class="font-mono text-[11px] uppercase tracking-caps text-navy-600 dark:text-navy-400 font-semibold block">
-              Masalah di Lapangan
-            </span>
-            <p class="text-sm text-navy-700 dark:text-navy-300 leading-relaxed">
+          <div class="pl-4 border-l-2 border-navy-300/70 dark:border-navy-700 space-y-2">
+            <h3 class="text-sm font-bold text-navy-900 dark:text-navy-100">
+              Tantangan di Lapangan
+            </h3>
+            <p class="text-sm sm:text-[15px] text-navy-700 dark:text-navy-300 leading-relaxed max-w-[60ch]">
               {{ project.clientView.problem }}
             </p>
           </div>
 
-          <div class="pl-4 border-l-2 border-emerald-500/60 dark:border-emerald-400/50 space-y-1.5">
-            <span class="font-mono text-[11px] uppercase tracking-caps text-emerald-700 dark:text-emerald-400 font-semibold block">
+          <div class="pl-4 border-l-2 border-emerald-500/70 dark:border-emerald-400/60 space-y-2">
+            <h3 class="text-sm font-bold text-emerald-800 dark:text-emerald-300">
               Pendekatan Solusi
-            </span>
-            <p class="text-sm text-navy-700 dark:text-navy-300 leading-relaxed">
+            </h3>
+            <p class="text-sm sm:text-[15px] text-navy-700 dark:text-navy-300 leading-relaxed max-w-[60ch]">
               {{ project.clientView.solution }}
             </p>
           </div>
         </div>
 
         <!-- Highlight Utama (2x2 Clean Cards) -->
-        <div class="space-y-3.5">
-          <span class="font-mono text-[11px] uppercase tracking-caps text-navy-600 dark:text-navy-400 font-semibold block">
+        <div class="space-y-4">
+          <h3 class="text-sm font-bold text-navy-900 dark:text-navy-100">
             Yang Bisa Dilakukan
-          </span>
-          <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          </h3>
+          <ul class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <li
               v-for="benefit in project.clientView.keyBenefits"
               :key="benefit"
-              class="p-4 rounded-xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark flex items-start gap-3 text-sm text-navy-800 dark:text-navy-200 leading-relaxed"
+              class="p-5 rounded-2xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark flex items-start gap-3 text-sm text-navy-800 dark:text-navy-200 leading-relaxed"
             >
-              <CheckCircle2 class="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5 stroke-[1.75]" />
+              <CheckCircle2 aria-hidden="true" class="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5 stroke-[1.75]" />
               <span>{{ benefit }}</span>
             </li>
           </ul>
@@ -390,11 +407,17 @@ onUnmounted(() => {
     </FadeIn>
 
     <!-- 3. Modul Sistem (e.g. Jef Lee & Cynest) -->
-    <FadeIn v-if="project.modules?.length" :delay="110">
+    <FadeIn v-if="project.modules?.length" :delay="100">
       <section class="pt-10 border-t border-hairline-light dark:border-hairline-dark space-y-6">
-        <span class="font-mono text-xs uppercase tracking-caps text-navy-600 dark:text-navy-400 font-semibold block">
-          [ Modul Sistem ]
-        </span>
+        <div class="space-y-1.5">
+          <span class="font-mono text-xs uppercase tracking-caps text-navy-600 dark:text-navy-400 font-semibold block">
+            [ Modul ]
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-navy-900 dark:text-navy-50 tracking-editorial [text-wrap:balance]">
+            Modul Sistem
+          </h2>
+        </div>
+
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div
             v-for="mod in project.modules"
@@ -414,10 +437,10 @@ onUnmounted(() => {
                 {{ mod.status }}
               </span>
             </div>
-            <h2 class="text-lg font-bold text-navy-900 dark:text-navy-50">
+            <h3 class="text-lg font-bold text-navy-900 dark:text-navy-50">
               {{ mod.title }}
-            </h2>
-            <p class="text-xs text-navy-600 dark:text-navy-400 leading-relaxed">
+            </h3>
+            <p class="text-xs sm:text-sm text-navy-600 dark:text-navy-400 leading-relaxed">
               {{ mod.description }}
             </p>
             <a
@@ -425,10 +448,10 @@ onUnmounted(() => {
               :href="mod.url"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-1 pt-1 py-2 -my-2 text-xs font-mono text-emerald-700 dark:text-emerald-400 underline underline-offset-4"
+              class="inline-flex items-center gap-1 pt-1 min-h-[44px] py-2 -my-2 text-xs font-mono text-emerald-700 dark:text-emerald-400 underline underline-offset-4 [touch-action:manipulation]"
             >
               <span>{{ mod.urlLabel || 'Buka Tautan' }}</span>
-              <ExternalLink class="w-3 h-3 stroke-[1.5]" />
+              <ExternalLink aria-hidden="true" class="w-3 h-3 stroke-[1.5]" />
             </a>
           </div>
         </div>
@@ -436,11 +459,16 @@ onUnmounted(() => {
     </FadeIn>
 
     <!-- 4. Info Teknis (Secondary Strip + Collapsed-by-default <details>) -->
-    <FadeIn :delay="120">
+    <FadeIn :delay="110">
       <section class="pt-10 border-t border-hairline-light dark:border-hairline-dark space-y-5">
-        <span class="font-mono text-xs uppercase tracking-caps text-navy-600 dark:text-navy-400 font-semibold block">
-          [ Info Teknis ]
-        </span>
+        <div class="space-y-1.5">
+          <span class="font-mono text-xs uppercase tracking-caps text-navy-600 dark:text-navy-400 font-semibold block">
+            [ Teknis ]
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-navy-900 dark:text-navy-50 tracking-editorial [text-wrap:balance]">
+            Teknologi &amp; Arsitektur
+          </h2>
+        </div>
 
         <!-- Compact Tech Stack Strip -->
         <div class="flex flex-wrap items-center gap-2">
@@ -454,13 +482,19 @@ onUnmounted(() => {
         </div>
 
         <!-- Collapsed Technical Disclosure -->
-        <details class="tech-details rounded-2xl border border-hairline-light dark:border-hairline-dark bg-surface-light/60 dark:bg-surface-dark/60 px-5 py-1">
-          <summary class="tech-summary min-h-[44px] inline-flex items-center gap-2 text-xs font-mono font-semibold text-navy-700 dark:text-navy-300 hover:text-navy-950 dark:hover:text-white select-none py-2">
-            <ChevronDown class="tech-chevron w-4 h-4 stroke-[1.75] shrink-0" />
-            <span>Detail Arsitektur &amp; Catatan Teknis</span>
+        <details class="tech-details rounded-2xl border border-hairline-light dark:border-hairline-dark bg-surface-light/60 dark:bg-surface-dark/60 overflow-hidden">
+          <summary class="tech-summary flex w-full items-center justify-between gap-3 min-h-[48px] px-5 py-3 text-xs font-mono font-semibold text-navy-800 dark:text-navy-200 hover:bg-navy-900/[0.03] dark:hover:bg-white/[0.03] transition-colors select-none [touch-action:manipulation]">
+            <span class="inline-flex items-center gap-2.5">
+              <ChevronDown aria-hidden="true" class="tech-chevron w-4 h-4 stroke-[1.75] shrink-0" />
+              <span>Detail Arsitektur &amp; Catatan Teknis</span>
+            </span>
+            <span class="text-[11px] font-normal text-navy-500 dark:text-navy-400 shrink-0">
+              <span class="tech-hint-closed">Buka</span>
+              <span class="tech-hint-open">Tutup</span>
+            </span>
           </summary>
 
-          <div class="pb-4 pt-3 border-t border-hairline-light dark:border-hairline-dark space-y-5 max-w-3xl">
+          <div class="px-5 pb-5 pt-4 border-t border-hairline-light dark:border-hairline-dark space-y-5 max-w-3xl">
             <div class="space-y-1.5">
               <span class="font-mono text-[10px] uppercase tracking-caps text-navy-500 dark:text-navy-400 font-semibold block">
                 Arsitektur
@@ -480,7 +514,7 @@ onUnmounted(() => {
                   :key="point"
                   class="flex items-start gap-2"
                 >
-                  <span class="font-mono text-navy-400 select-none">―</span>
+                  <span aria-hidden="true" class="font-mono text-navy-400 select-none">―</span>
                   <span>{{ point }}</span>
                 </li>
               </ul>
@@ -498,7 +532,7 @@ onUnmounted(() => {
             :href="project.legalLinks.privacy"
             target="_blank"
             rel="noopener noreferrer"
-            class="py-2 -my-2 underline underline-offset-4 hover:text-navy-950 dark:hover:text-white transition-colors"
+            class="min-h-[44px] inline-flex items-center underline underline-offset-4 hover:text-navy-950 dark:hover:text-white transition-colors"
           >
             Privacy Policy
           </a>
@@ -507,7 +541,7 @@ onUnmounted(() => {
             :href="project.legalLinks.terms"
             target="_blank"
             rel="noopener noreferrer"
-            class="py-2 -my-2 underline underline-offset-4 hover:text-navy-950 dark:hover:text-white transition-colors"
+            class="min-h-[44px] inline-flex items-center underline underline-offset-4 hover:text-navy-950 dark:hover:text-white transition-colors"
           >
             Terms
           </a>
@@ -520,9 +554,9 @@ onUnmounted(() => {
       <NuxtLink
         v-if="prevProject"
         :to="`/projects/${prevProject.id}`"
-        class="p-4 rounded-xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark hover:border-navy-400 dark:hover:border-navy-600 transition-colors flex items-center gap-3"
+        class="p-4 rounded-xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark hover:border-navy-400 dark:hover:border-navy-600 transition-colors flex items-center gap-3 [touch-action:manipulation]"
       >
-        <ArrowLeft class="w-4 h-4 stroke-[1.5] shrink-0 text-navy-400" />
+        <ArrowLeft aria-hidden="true" class="w-4 h-4 stroke-[1.5] shrink-0 text-navy-400" />
         <div>
           <span class="block text-[10px] uppercase tracking-caps text-navy-500 dark:text-navy-400">Sebelumnya</span>
           <span class="text-sm font-sans font-semibold text-navy-900 dark:text-navy-100">{{ prevProject.title }}</span>
@@ -533,13 +567,13 @@ onUnmounted(() => {
       <NuxtLink
         v-if="nextProject"
         :to="`/projects/${nextProject.id}`"
-        class="p-4 rounded-xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark hover:border-navy-400 dark:hover:border-navy-600 transition-colors flex items-center justify-end text-right gap-3"
+        class="p-4 rounded-xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark hover:border-navy-400 dark:hover:border-navy-600 transition-colors flex items-center justify-end text-right gap-3 [touch-action:manipulation]"
       >
         <div>
           <span class="block text-[10px] uppercase tracking-caps text-navy-500 dark:text-navy-400">Berikutnya</span>
           <span class="text-sm font-sans font-semibold text-navy-900 dark:text-navy-100">{{ nextProject.title }}</span>
         </div>
-        <ArrowRight class="w-4 h-4 stroke-[1.5] shrink-0 text-navy-400" />
+        <ArrowRight aria-hidden="true" class="w-4 h-4 stroke-[1.5] shrink-0 text-navy-400" />
       </NuxtLink>
     </nav>
 
@@ -548,7 +582,7 @@ onUnmounted(() => {
       ref="lightboxDialog"
       closedby="any"
       :aria-label="`Pratinjau gambar ${project.title}`"
-      class="lightbox-dialog m-auto bg-transparent p-4 max-w-[96vw] max-h-[94vh] border-0 outline-none"
+      class="lightbox-dialog m-auto bg-transparent p-3 sm:p-4 max-w-[96vw] max-h-[94vh] border-0 outline-none"
       @close="handleDialogClose"
     >
       <div v-if="activeImage" class="relative flex flex-col items-center gap-3">
@@ -558,15 +592,15 @@ onUnmounted(() => {
             type="button"
             @click="prevImage"
             aria-label="Gambar sebelumnya"
-            class="mr-2 sm:mr-4 w-11 h-11 shrink-0 inline-flex items-center justify-center rounded-full bg-navy-900/90 text-white hover:bg-navy-800 border border-navy-700 transition-colors"
+            class="hidden sm:inline-flex mr-4 w-11 h-11 shrink-0 items-center justify-center rounded-full bg-navy-900/90 text-white hover:bg-navy-800 border border-navy-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white transition-colors [touch-action:manipulation]"
           >
-            <ChevronLeft class="w-5 h-5 stroke-[1.5]" />
+            <ChevronLeft aria-hidden="true" class="w-5 h-5 stroke-[1.5]" />
           </button>
 
           <img
             :src="activeImage.src"
             :alt="activeImage.label || `${project.title} screenshot ${activeImageIndex + 1}`"
-            class="max-w-[78vw] sm:max-w-[82vw] max-h-[76vh] rounded-xl object-contain shadow-2xl"
+            class="max-w-[94vw] sm:max-w-[80vw] max-h-[72vh] sm:max-h-[76vh] rounded-xl object-contain shadow-2xl"
           />
 
           <button
@@ -574,23 +608,55 @@ onUnmounted(() => {
             type="button"
             @click="nextImage"
             aria-label="Gambar berikutnya"
-            class="ml-2 sm:ml-4 w-11 h-11 shrink-0 inline-flex items-center justify-center rounded-full bg-navy-900/90 text-white hover:bg-navy-800 border border-navy-700 transition-colors"
+            class="hidden sm:inline-flex ml-4 w-11 h-11 shrink-0 items-center justify-center rounded-full bg-navy-900/90 text-white hover:bg-navy-800 border border-navy-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white transition-colors [touch-action:manipulation]"
           >
-            <ChevronRight class="w-5 h-5 stroke-[1.5]" />
+            <ChevronRight aria-hidden="true" class="w-5 h-5 stroke-[1.5]" />
           </button>
         </div>
 
-        <div class="flex items-center gap-4 text-xs font-mono text-white/90 bg-navy-950/80 px-4 py-2 rounded-full border border-white/10">
-          <span v-if="activeImage.label">{{ activeImage.label }}</span>
-          <span class="text-white/60">{{ activeImageIndex + 1 }} / {{ galleryScreenshots.length }}</span>
+        <p
+          v-if="activeImage.label"
+          class="sm:hidden text-xs font-mono text-white/90 text-center px-2"
+        >
+          {{ activeImage.label }}
+        </p>
+
+        <div class="flex items-center gap-2 sm:gap-3 text-xs font-mono text-white/90 bg-navy-950/90 px-2.5 py-1.5 rounded-full border border-white/15">
+          <button
+            v-if="galleryScreenshots.length > 1"
+            type="button"
+            @click="prevImage"
+            aria-label="Gambar sebelumnya"
+            class="sm:hidden w-11 h-11 inline-flex items-center justify-center rounded-full bg-white/10 hover:bg-white/20 text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white transition-colors [touch-action:manipulation]"
+          >
+            <ChevronLeft aria-hidden="true" class="w-5 h-5 stroke-[1.5]" />
+          </button>
+
+          <span v-if="activeImage.label" class="hidden sm:inline pl-2">
+            {{ activeImage.label }}
+          </span>
+          <span class="text-white/70 px-1.5">
+            {{ activeImageIndex + 1 }} / {{ galleryScreenshots.length }}
+          </span>
+
+          <button
+            v-if="galleryScreenshots.length > 1"
+            type="button"
+            @click="nextImage"
+            aria-label="Gambar berikutnya"
+            class="sm:hidden w-11 h-11 inline-flex items-center justify-center rounded-full bg-white/10 hover:bg-white/20 text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white transition-colors [touch-action:manipulation]"
+          >
+            <ChevronRight aria-hidden="true" class="w-5 h-5 stroke-[1.5]" />
+          </button>
+
           <button
             type="button"
             autofocus
             @click="closeLightbox"
             aria-label="Tutup pratinjau"
-            class="w-7 h-7 inline-flex items-center justify-center rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors"
+            class="w-11 h-11 inline-flex items-center justify-center rounded-full bg-white/10 hover:bg-white/20 text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white transition-colors [touch-action:manipulation]"
           >
-            <X class="w-4 h-4 stroke-[1.5]" />
+            <X aria-hidden="true" class="w-5 h-5 stroke-[1.5]" />
           </button>
         </div>
       </div>
@@ -615,6 +681,18 @@ onUnmounted(() => {
 
 .tech-details[open] .tech-chevron {
   transform: rotate(0deg);
+}
+
+.tech-hint-open {
+  display: none;
+}
+
+.tech-details[open] .tech-hint-closed {
+  display: none;
+}
+
+.tech-details[open] .tech-hint-open {
+  display: inline;
 }
 
 .tech-details::details-content {
