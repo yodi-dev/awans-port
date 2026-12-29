@@ -172,26 +172,24 @@ export const projects: Project[] = [
       problem: 'Banyak aplikasi keuangan mewajibkan akun, penuh iklan atau langganan, serta mencampur uang siap pakai harian dengan tabungan.',
       solution: 'Aplikasi PWA gratis tanpa iklan & tanpa server backend. Data tersimpan lokal (IndexedDB), menghitung saldo berbasis ledger, memisahkan Available Balance vs Total Aset, dan mendukung backup Google Drive pribadi.',
       keyBenefits: [
-        '100% offline-first, gratis tanpa iklan & tanpa pelacakan akun',
+        '100% offline-first, gratis tanpa iklan, & tanpa wajib login akun',
         'Available Balance terpisah dari tabungan/aset + 6 tema warna (termasuk Dark Mode Malam)',
-        'Laporan Donut Chart SVG ringan, tren 6 bulan, & format nominal ringkas (k/jt/M)',
-        'Transaksi multi-item, berulang 1-tap, utang/piutang, & backup Google Drive 1-tap'
+        'Catat cepat dengan keypad Rupiah kustom (tombol 000 & kalkulator) + format ringkas k/jt/M',
+        'Laporan Donut Chart SVG ringan, utang/anggaran/berulang, panduan in-app, & backup Google Drive'
       ]
     },
     techView: {
       stack: ['Vue 3.5', 'Vite 8', 'Tailwind CSS v4', 'Dexie 4 (IndexedDB)', 'Google Drive API', 'Cloudflare Pages'],
-      architecture: 'Offline-first PWA v1.5.1 tanpa server backend: UX 5 tab dengan swipe terproteksi, floating dock portal, 6 tema semantik (114/114 kontras WCAG AA), dan OAuth Redirect Mode untuk standalone PWA.',
+      architecture: 'Offline-first PWA v1.6.0 tanpa server backend: UX 5 tab (Transaksi, Akun, Laporan, Utang, Lainnya) dengan swipe terproteksi, floating dock portal, 6 tema semantik (114/114 kontras WCAG AA), dan OAuth Redirect Mode untuk standalone PWA.',
       technicalHighlights: [
-        '82 automated test (7 suite Vitest + fake-indexeddb + happy-dom, 100% pass)',
-        'Ledger-first calculation engine dengan Reconcile & ekspor snapshot 12 tabel JSON/CSV',
-        'Donut chart SVG murni tanpa library grafik & optimasi ringan tanpa blur GPU berlebih'
+        '92 automated test (Vitest + fake-indexeddb + happy-dom, 100% pass: ledger, DB, sync, tema, keypad, & onboarding)',
+        'Ledger-first calculation engine dengan Reconcile & ekspor snapshot JSON/CSV',
+        'Donut chart SVG murni tanpa library grafik, keypad Rupiah global, & optimasi ringan tanpa blur GPU berlebih'
       ]
     },
     links: {
       demo: 'https://cataty.awanbeo.my.id',
-      demoLabel: 'Buka Cataty',
-      mirror: 'https://cataty.pages.dev',
-      mirrorLabel: 'Mirror Cloudflare Pages'
+      demoLabel: 'Buka Cataty'
     },
     legalLinks: {
       privacy: 'https://cataty.awanbeo.my.id/privacy.html',
@@ -213,7 +211,7 @@ export const projects: Project[] = [
     seo: {
       title: 'Cataty by Awanbeo — Catatan Keuangan Pribadi Offline-First',
       description: 'Catat keuangan harian lebih rapi, cepat di HP, tanpa server, dan tersinkron ke Google Drive pribadi. Produk digital Awanbeo.',
-      ogImage: '/images/og/cataty.png',
+      ogImage: '/images/cataty/banner.webp',
       ogImageAlt: 'Cataty by Awanbeo — Catatan Keuangan Pribadi Offline-First PWA'
     }
   },
