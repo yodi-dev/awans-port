@@ -112,9 +112,9 @@ export const projects: Project[] = [
       solution: 'PWA kasir tanpa dinding login (Zero Login Wall) yang langsung siap dipakai offline di perangkat dengan penyimpanan lokal dan cadangan opsional ke Google Drive & Sheets.',
       keyBenefits: [
         'Tanpa akun wajib & 100% offline-first tanpa biaya langganan',
-        '300 katalog awal barang warung, scanner barcode USB/kamera, & multi-harga',
+        '300 katalog awal barang warung, scanner barcode USB/kamera, & multi-harga (Ecer/Grosir/Agen)',
         'Buku utang, pulsa/PLN, tarik tunai + belanja, antrean keranjang (F6), & struk thermal 58mm/80mm',
-        'Shift kasir (termasuk setor kelebihan laci) & kategori kas keluar Bayar Sales/Kulakan'
+        'Shift kasir, 5 kantong keuangan toko, laporan bulanan/Excel 10-sheet, & backup Google Drive'
       ]
     },
     techView: {
@@ -130,11 +130,21 @@ export const projects: Project[] = [
       demo: 'https://kasiry.awanbeo.my.id/',
       demoLabel: 'Buka Kasiry'
     },
-    screenshots: ['/images/kasiry/banner.webp'],
+    legalLinks: {
+      privacy: 'https://kasiry.awanbeo.my.id/privacy',
+      terms: 'https://kasiry.awanbeo.my.id/terms'
+    },
+    screenshots: [
+      '/images/kasiry/banner.webp',
+      '/images/kasiry/ss-kasa.webp',
+      '/images/kasiry/ss-checkout.webp',
+      '/images/kasiry/ss-layanan.webp',
+      '/images/kasiry/ss-laporan.webp'
+    ],
     seo: {
       title: 'Kasiry by Awanbeo — Aplikasi Kasir Warung PWA Offline',
       description: 'Aplikasi kasir warung pintar, konter pulsa/PLN, dan buku utang digital 100% offline-first oleh Awanbeo.',
-      ogImage: '/images/og/kasiry.png',
+      ogImage: '/images/kasiry/banner.webp',
       ogImageAlt: 'Kasiry by Awanbeo — Aplikasi Kasir Warung PWA Offline'
     }
   },
