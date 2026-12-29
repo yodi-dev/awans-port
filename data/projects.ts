@@ -328,11 +328,17 @@ export const projects: Project[] = [
       }
     ],
     screenshots: [
-      '/images/jeff/preview1.jpeg',
-      '/images/jeff/preview2.jpeg',
-      '/images/jeff/preview3.jpeg',
-      '/images/jeff/jeff-portrait.jpeg'
+      '/images/jeff/ss-beranda.webp',
+      '/images/jeff/ss-galeri.webp',
+      '/images/jeff/ss-dashboard.webp',
+      '/images/jeff/ss-kelola.webp'
     ],
+    screenshotLabels: {
+      '/images/jeff/ss-beranda.webp': 'Web Publik — Beranda & Hero 21:9',
+      '/images/jeff/ss-galeri.webp': 'Web Publik — Galeri Fotografi',
+      '/images/jeff/ss-dashboard.webp': 'Admin CMS — Ringkasan & Pesan',
+      '/images/jeff/ss-kelola.webp': 'Admin CMS — Kelola Galeri & Highlight'
+    },
     seo: {
       locale: 'en_AU',
       ogImage: '/images/jeff/banner.webp',
