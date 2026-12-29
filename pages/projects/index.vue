@@ -7,9 +7,9 @@ import IconGithub from '~/components/icons/IconGithub.vue'
 
 useSeoMeta({
   title: 'Katalog Produk & Proyek | Awanbeo Web Studio',
-  description: 'Katalog lengkap Awanbeo Web Studio: Produk Digital mandiri (Kasiry, Cataty, Undangy), Web Custom pesanan klien, dan arsip eksplorasi rekayasa web.',
+  description: 'Katalog lengkap Awanbeo Web Studio: Produk Digital mandiri (Kasiry, Cataty, Undangy), Web Custom pesanan klien, dan arsip proyek.',
   ogTitle: 'Katalog Produk & Proyek | Awanbeo Web Studio',
-  ogDescription: 'Produk digital mandiri, web custom pesanan klien, dan arsip eksplorasi oleh Awanbeo Web Studio.',
+  ogDescription: 'Produk digital mandiri, web custom pesanan klien, dan arsip proyek oleh Awanbeo Web Studio.',
   ogUrl: 'https://awanbeo.my.id/projects',
   ogImage: 'https://awanbeo.my.id/og-image.png',
   twitterCard: 'summary_large_image',
@@ -38,7 +38,7 @@ const labelByKind = (kind: 'all' | ProjectKind) => {
 
 const activeDescription = computed(() => {
   if (selectedKind.value === 'all') {
-    return 'Produk digital mandiri, web custom klien, dan arsip eksplorasi.'
+    return 'Produk digital mandiri, web custom klien, dan arsip proyek terdahulu.'
   }
   return projectKindMeta[selectedKind.value].description
 })
@@ -115,7 +115,7 @@ const filteredProjects = computed(() => {
               onlyWithDemo ? 'bg-emerald-500' : 'bg-navy-300 dark:bg-navy-700'
             ]"
           ></span>
-          <span>Live Link ({{ projects.filter(p => p.links.demo).length }})</span>
+          <span>Bisa Dicoba ({{ projects.filter(p => p.links.demo).length }})</span>
         </button>
       </div>
     </FadeIn>
@@ -262,7 +262,7 @@ const filteredProjects = computed(() => {
             Butuh web custom atau sistem serupa untuk usaha maupun institusi Anda?
           </h2>
           <p class="text-sm text-navy-600 dark:text-navy-400 leading-relaxed">
-            Ceritakan alur kerja yang ingin dipermudah — tanpa perlu menyusun dokumen teknis yang rumit.
+            Ceritakan kebutuhan atau alur kerja yang ingin dipermudah, tanpa perlu menyusun dokumen teknis yang rumit.
           </p>
         </div>
         <a

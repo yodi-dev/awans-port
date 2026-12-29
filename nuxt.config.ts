@@ -39,13 +39,13 @@ export default defineNuxtConfig({
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
         {
           name: 'description',
-          content: 'Awanbeo Web Studio merancang aplikasi web, produk digital mandiri (Kasiry, Cataty, Undangy), dan sistem web custom yang ramah pengguna awam.'
+          content: 'Awanbeo Web Studio merancang website, produk digital mandiri (Kasiry, Cataty, Undangy), dan sistem web custom yang rapi serta mudah digunakan.'
         },
         { name: 'robots', content: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' },
         { property: 'og:site_name', content: 'Awanbeo' },
         { property: 'og:locale', content: 'id_ID' },
         { property: 'og:title', content: "Awanbeo Web Studio | Aplikasi Web, Produk Digital & Sistem Custom" },
-        { property: 'og:description', content: 'Showcase produk digital mandiri, web custom pesanan klien, dan arsip eksplorasi rekayasa web oleh Awanbeo.' },
+        { property: 'og:description', content: 'Showcase produk digital mandiri dan sistem web custom untuk bisnis maupun personal oleh Awanbeo Web Studio.' },
         { property: 'og:type', content: 'website' },
         { property: 'og:image', content: 'https://awanbeo.my.id/og-image.png' },
         { property: 'og:image:width', content: '1200' },
@@ -55,7 +55,7 @@ export default defineNuxtConfig({
         { name: 'twitter:card', content: 'summary_large_image' },
         { name: 'twitter:creator', content: '@awanbeo' },
         { name: 'twitter:title', content: "Awanbeo Web Studio | Aplikasi Web, Produk Digital & Sistem Custom" },
-        { name: 'twitter:description', content: 'Aplikasi web, produk digital mandiri, dan sistem custom yang ramah pengguna awam.' },
+        { name: 'twitter:description', content: 'Website, produk digital mandiri, dan sistem web custom yang rapi dan mudah digunakan.' },
         { name: 'twitter:image', content: 'https://awanbeo.my.id/og-image.png' }
       ],
       link: [

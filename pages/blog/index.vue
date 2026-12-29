@@ -7,10 +7,10 @@ const { data: posts } = await useAsyncData('blog', () =>
 )
 
 useSeoMeta({
-  title: 'Jurnal & Catatan Digitalisasi | Awanbeo Web Studio',
-  description: 'Esai, panduan tata kelola sistem sekolah, digitalisasi desa, serta catatan teknis rekayasa web oleh Awanbeo.',
-  ogTitle: 'Jurnal & Catatan Digitalisasi | Awanbeo Web Studio',
-  ogDescription: 'Esai, panduan tata kelola sistem sekolah, digitalisasi desa, serta catatan teknis rekayasa web oleh Awanbeo.',
+  title: 'Jurnal & Catatan Proyek | Awanbeo Web Studio',
+  description: 'Catatan seputar perancangan web, digitalisasi operasional, dan pelajaran dari proyek nyata di Awanbeo Web Studio.',
+  ogTitle: 'Jurnal & Catatan Proyek | Awanbeo Web Studio',
+  ogDescription: 'Catatan seputar perancangan web, digitalisasi operasional, dan pelajaran dari proyek nyata di Awanbeo Web Studio.',
   ogUrl: 'https://awanbeo.my.id/blog',
   ogImage: 'https://awanbeo.my.id/og-image.png',
   twitterCard: 'summary_large_image',
@@ -34,10 +34,10 @@ useHead({
           [ Publikasi & Jurnal ]
         </span>
         <h1 class="text-4xl sm:text-5xl font-bold text-navy-900 dark:text-navy-50 tracking-editorial [text-wrap:balance]">
-          Catatan Lapangan & Rekayasa Web
+          Jurnal &amp; Catatan Proyek
         </h1>
         <p class="text-base sm:text-lg text-navy-700/80 dark:text-navy-300/80 leading-relaxed max-w-2xl font-normal [text-wrap:balance]">
-          Tulisan mengenai digitalisasi sekolah, observasi sistem pelayanan daerah, serta panduan teknis yang dipelajari selama proses berkarya.
+          Tulisan seputar perancangan web, digitalisasi operasional, dan pelajaran dari proyek nyata.
         </p>
       </header>
     </FadeIn>

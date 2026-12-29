@@ -7,9 +7,9 @@ import ContactSection from '~/components/home/ContactSection.vue'
 
 useSeoMeta({
   title: 'Awanbeo Web Studio | Aplikasi Web, Produk Digital & Sistem Custom',
-  description: 'Showcase produk digital mandiri (Kasiry, Cataty, Undangy), web custom pesanan klien, dan eksplorasi rekayasa web oleh Awanbeo Web Studio.',
+  description: 'Showcase produk digital mandiri (Kasiry, Cataty, Undangy) dan sistem web custom untuk bisnis maupun personal oleh Awanbeo Web Studio.',
   ogTitle: 'Awanbeo Web Studio | Aplikasi Web, Produk Digital & Sistem Custom',
-  ogDescription: 'Aplikasi web, produk digital mandiri, dan sistem custom yang ramah pengguna awam.',
+  ogDescription: 'Website, produk digital mandiri, dan sistem custom yang rapi serta mudah digunakan.',
   ogUrl: 'https://awanbeo.my.id/',
   ogImage: 'https://awanbeo.my.id/og-image.png',
   twitterCard: 'summary_large_image',
@@ -32,7 +32,7 @@ useHead({
             'url': 'https://awanbeo.my.id/',
             'name': 'Awanbeo',
             'alternateName': 'Awanbeo Web Studio',
-            'description': 'Aplikasi web, produk digital mandiri, dan sistem custom yang ramah pengguna awam.',
+            'description': 'Website, produk digital mandiri, dan sistem custom yang rapi serta mudah digunakan.',
             'inLanguage': 'id-ID'
           },
           {

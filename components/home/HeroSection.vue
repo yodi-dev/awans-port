@@ -19,7 +19,7 @@ import { ArrowDownRight } from '@lucide/vue'
 
           <p
             class="text-base sm:text-lg text-navy-800/80 dark:text-navy-200/80 leading-relaxed max-w-lg [text-wrap:balance] mx-auto lg:mx-0 font-normal animate-fade-up [animation-delay:120ms]">
-            Produk digital mandiri, web custom untuk klien, dan arsip eksplorasi rekayasa web.
+            Showcase produk digital mandiri dan sistem web custom untuk bisnis maupun personal.
           </p>
 
           <!-- Action Buttons -->
@@ -56,7 +56,7 @@ import { ArrowDownRight } from '@lucide/vue'
             </div>
             <div class="flex justify-between py-1.5 border-b border-hairline-light dark:border-hairline-dark">
               <span class="text-navy-500/70 dark:text-navy-500">Fokus</span>
-              <span class="text-navy-900 dark:text-navy-100">Web App · PWA · Custom</span>
+              <span class="text-navy-900 dark:text-navy-100">Website · Aplikasi Web · Sistem Custom</span>
             </div>
             <div class="flex justify-between py-1.5">
               <span class="text-navy-500/70 dark:text-navy-500">Status</span>

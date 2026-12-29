@@ -124,10 +124,10 @@ import IconGithub from '~/components/icons/IconGithub.vue'
         <div class="mt-12 pt-8 md:mt-16 md:pt-10 border-t border-hairline-light dark:border-hairline-dark space-y-6">
           <div class="space-y-1">
             <span class="font-mono text-[11px] uppercase tracking-caps text-navy-500/80 dark:text-navy-400 font-semibold">
-              Eksplorasi &amp; Arsip Belajar
+              Eksplorasi &amp; Arsip Proyek
             </span>
             <p class="text-xs text-navy-600/80 dark:text-navy-400">
-              Proyek pribadi, prototipe, dan riwayat sistem yang pernah dibangun sebagai proses belajar.
+              Arsip proyek terdahulu, sistem institusi, dan prototipe eksplorasi.
             </p>
           </div>
 

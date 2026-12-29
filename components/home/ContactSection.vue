@@ -7,19 +7,19 @@ const channels = [
     label: 'WhatsApp Langsung',
     value: '+62 851-8331-0065',
     href: 'https://wa.me/6285183310065?text=Halo%20Awan,%20saya%20tertarik%20berkonsultasi%20mengenai%20pembuatan%20sistem%20web.',
-    description: 'Respon cepat untuk pertanyaan awal, jadwal diskusi, atau konsultasi kebutuhan.'
+    description: 'Respon cepat untuk tanya-tanya awal, jadwal diskusi, atau konsultasi kebutuhan proyek.'
   },
   {
-    label: 'Surat Elektronik',
+    label: 'Email',
     value: 'yodiirawan.jobs@gmail.com',
     href: 'mailto:yodiirawan.jobs@gmail.com?subject=Inquiry%20Proyek%20Website',
-    description: 'Untuk pengiriman kerangka acuan kerja (TOR), proposal resmi, atau dokumen proyek.'
+    description: 'Untuk kirim brief, referensi tampilan, atau dokumen kebutuhan proyek.'
   },
   {
-    label: 'Repositori GitHub',
+    label: 'GitHub',
     value: 'github.com/yodi-dev',
     href: 'https://github.com/yodi-dev',
-    description: 'Eksplorasi kode sumber terbuka dan arsitektur proyek.'
+    description: 'Lihat sebagian kode sumber terbuka dan catatan pengembangan.'
   }
 ]
 </script>
@@ -35,10 +35,10 @@ const channels = [
             [ 04 — Kontak & Kolaborasi ]
           </span>
           <h2 class="text-3xl sm:text-5xl font-bold text-navy-900 dark:text-navy-50 tracking-editorial leading-tight [text-wrap:balance]">
-            Punya alur kerja yang ingin dibuatkan web atau aplikasi?
+            Butuh website atau sistem khusus untuk usaha Anda?
           </h2>
           <p class="text-base sm:text-lg text-navy-700/80 dark:text-navy-300/80 leading-relaxed font-normal">
-            Anda tidak perlu menyusun dokumen teknis yang rumit. Cukup ceritakan bagaimana alur kerja Anda berjalan hari ini, dan mari kita petakan solusinya bersama secara bertahap.
+            Tidak perlu menyusun dokumen teknis yang rumit. Cukup ceritakan kebutuhan atau alur kerja usaha Anda hari ini, lalu kita petakan solusinya bersama secara bertahap.
           </p>
         </div>
       </FadeIn>

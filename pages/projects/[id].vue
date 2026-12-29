@@ -48,6 +48,12 @@ const backLabel = computed(() =>
   projectOrigin.value === 'projects' ? 'Kembali ke Katalog' : 'Kembali ke Beranda'
 )
 
+const waConsultUrl = computed(() => {
+  const name = project.value?.title || 'proyek Awanbeo'
+  const text = `Halo Awan, saya melihat ${project.value?.kind === 'product' ? 'produk' : 'studi kasus'} ${name} di Awanbeo dan tertarik berdiskusi untuk kebutuhan website atau sistem.`
+  return `https://wa.me/6285183310065?text=${encodeURIComponent(text)}`
+})
+
 const ogTitle = computed(
   () => project.value?.seo?.title || `${project.value?.title} | Awanbeo Web Studio`
 )
@@ -352,14 +358,14 @@ onUnmounted(() => {
             [ Ringkasan ]
           </span>
           <h2 class="text-2xl sm:text-3xl font-bold text-navy-900 dark:text-navy-50 tracking-editorial [text-wrap:balance]">
-            Gambaran Produk
+            {{ project.kind === 'product' ? 'Gambaran Produk' : 'Gambaran Proyek' }}
           </h2>
         </div>
 
-        <!-- Cocok untuk -->
+        <!-- Cocok untuk / Klien -->
         <div class="rounded-2xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark px-5 py-4 flex flex-col sm:flex-row sm:items-baseline gap-1.5 sm:gap-4">
           <span class="font-mono text-[11px] uppercase tracking-caps text-navy-600 dark:text-navy-400 font-semibold shrink-0">
-            Cocok untuk
+            {{ project.kind === 'custom' ? 'Klien & Pengguna' : 'Cocok untuk' }}
           </span>
           <p class="text-sm sm:text-base font-medium text-navy-900 dark:text-navy-100 leading-relaxed">
             {{ project.clientView.targetAudience }}
@@ -431,7 +437,9 @@ onUnmounted(() => {
                   'px-2 py-0.5 rounded-full text-[10px] uppercase tracking-caps font-semibold whitespace-nowrap',
                   mod.status === 'Live Preview' || mod.status === 'Active'
                     ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
-                    : 'bg-amber-500/15 text-amber-800 dark:text-amber-300'
+                    : mod.status === 'Panel Privat'
+                      ? 'bg-navy-500/10 text-navy-700 dark:bg-navy-400/15 dark:text-navy-300'
+                      : 'bg-amber-500/15 text-amber-800 dark:text-amber-300'
                 ]"
               >
                 {{ mod.status }}
@@ -547,6 +555,29 @@ onUnmounted(() => {
           </a>
         </div>
       </section>
+    </FadeIn>
+
+    <!-- Consultation CTA -->
+    <FadeIn :delay="120">
+      <div class="rounded-2xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-5">
+        <div class="space-y-1.5 max-w-xl">
+          <h3 class="text-lg sm:text-xl font-bold text-navy-900 dark:text-navy-50 tracking-editorial [text-wrap:balance]">
+            {{ project.kind === 'product' ? 'Butuh penyesuaian atau sistem serupa untuk usaha Anda?' : 'Ingin website atau sistem serupa untuk bisnis Anda?' }}
+          </h3>
+          <p class="text-xs sm:text-sm text-navy-600 dark:text-navy-400 leading-relaxed">
+            {{ project.kind === 'product' ? 'Selain produk siap pakai, Awanbeo juga membangun website dan sistem khusus yang disesuaikan dengan alur kerja Anda.' : 'Ceritakan kebutuhan usaha Anda lewat WhatsApp — tanpa perlu menyusun dokumen teknis yang rumit.' }}
+          </p>
+        </div>
+        <a
+          :href="waConsultUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="min-h-[44px] px-5 py-3 rounded-xl bg-navy-900 text-white hover:bg-navy-800 dark:bg-navy-100 dark:text-navy-950 dark:hover:bg-white transition-all text-xs sm:text-sm font-mono font-medium inline-flex items-center justify-center gap-2 shrink-0 [touch-action:manipulation]"
+        >
+          <span>Diskusi via WhatsApp</span>
+          <ArrowUpRight aria-hidden="true" class="w-4 h-4 stroke-[1.5]" />
+        </a>
+      </div>
     </FadeIn>
 
     <!-- Prev / Next Navigation -->

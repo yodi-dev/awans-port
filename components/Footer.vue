@@ -39,7 +39,7 @@ const socialLinks = [
             </span>
           </NuxtLink>
           <p class="text-navy-600/80 dark:text-navy-400 font-sans leading-relaxed text-xs">
-            Aplikasi web, produk digital mandiri, dan sistem custom yang ramah pengguna awam.
+            Website, produk digital mandiri, dan sistem custom yang rapi serta mudah digunakan.
           </p>
         </div>
 

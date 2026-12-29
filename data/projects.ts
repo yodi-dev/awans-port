@@ -9,7 +9,7 @@ export type ProjectCategory =
 export interface ProjectModule {
   code: string
   title: string
-  status: 'Live Preview' | 'Demo Soon' | 'Active'
+  status: 'Live Preview' | 'Demo Soon' | 'Active' | 'Panel Privat'
   description: string
   url?: string
   urlLabel?: string
@@ -82,7 +82,7 @@ export const projectKindMeta: Record<
   archive: {
     label: 'Eksplorasi & Arsip',
     shortLabel: 'Arsip',
-    description: 'Proyek pribadi, prototipe, dan riwayat sistem yang pernah dibangun sebagai bagian dari proses belajar.'
+    description: 'Arsip proyek terdahulu, sistem institusi, dan prototipe eksplorasi.'
   }
 }
 
@@ -99,7 +99,7 @@ export const projects: Project[] = [
     id: 'kasiry',
     title: 'Kasiry',
     tagline: 'Kasir, buku utang & layanan konter.',
-    subtitle: 'Aplikasi kasir warung pintar, konter pulsa/PLN, & buku utang digital (PWA 100% offline\u2011first).',
+    subtitle: 'Aplikasi kasir warung pintar, konter pulsa/PLN, & buku utang digital yang jalan lancar tanpa internet.',
     kind: 'product',
     category: 'Produk Digital',
     badge: 'PWA Offline-First',
@@ -109,13 +109,13 @@ export const projects: Project[] = [
     banner: '/images/kasiry/banner.webp',
     clientView: {
       targetAudience: 'Warung kelontong, toko ritel UMKM, konter pulsa & agen tarik tunai',
-      problem: 'Banyak aplikasi kasir mewajibkan login rumit, koneksi internet stabil, dan biaya langganan bulanan, serta belum mencakup alur khas warung seperti buku utang dan tarik tunai.',
-      solution: 'PWA kasir tanpa dinding login (Zero Login Wall) yang langsung siap dipakai offline di perangkat dengan penyimpanan lokal dan cadangan opsional ke Google Drive & Sheets.',
+      problem: 'Banyak aplikasi kasir mewajibkan pendaftaran rumit, koneksi internet stabil, dan biaya langganan bulanan, tapi belum mendukung kebutuhan khas warung seperti buku utang dan tarik tunai.',
+      solution: 'Aplikasi kasir berbasis web yang langsung siap dipakai tanpa bikin akun, tetap berjalan meski internet mati, dan dilengkapi cadangan data opsional ke Google Drive & Sheets.',
       keyBenefits: [
-        'Langsung pakai tanpa bikin akun & jalan 100% offline tanpa langganan',
+        'Langsung pakai tanpa bikin akun dan tetap jalan meski internet mati',
         '300 katalog awal barang warung, scan barcode USB/kamera, & harga Ecer–Grosir–Agen',
         'Catat buku utang, pulsa/token PLN, tarik tunai + belanja, & cetak struk thermal',
-        'Tutup buku shift kasir, 5 kantong uang toko, laporan Excel, & backup Google Drive'
+        'Tutup buku shift kasir, 5 kantong uang toko, laporan Excel, & cadangan Google Drive'
       ]
     },
     techView: {
@@ -150,7 +150,7 @@ export const projects: Project[] = [
     },
     seo: {
       title: 'Kasiry by Awanbeo — Aplikasi Kasir Warung PWA Offline',
-      description: 'Aplikasi kasir warung pintar, konter pulsa/PLN, dan buku utang digital 100% offline-first oleh Awanbeo.',
+      description: 'Aplikasi kasir warung, konter pulsa/PLN, dan buku utang digital yang ringan dan tetap jalan tanpa internet. Produk digital Awanbeo.',
       ogImage: '/images/kasiry/banner.webp',
       ogImageAlt: 'Kasiry by Awanbeo — Aplikasi Kasir Warung PWA Offline'
     }
@@ -159,7 +159,7 @@ export const projects: Project[] = [
     id: 'cataty',
     title: 'Cataty',
     tagline: 'Arus kas, anggaran & backup Drive.',
-    subtitle: 'Catatan keuangan pribadi offline-first (PWA) dengan ledger akurat & backup Google Drive pribadi.',
+    subtitle: 'Aplikasi catatan keuangan pribadi yang cepat di HP, privat, dan terhubung ke Google Drive Anda.',
     kind: 'product',
     category: 'Produk Digital',
     badge: 'PWA Offline-First',
@@ -169,13 +169,13 @@ export const projects: Project[] = [
     banner: '/images/cataty/banner.webp',
     clientView: {
       targetAudience: 'Individu, pekerja, mahasiswa, & keluarga yang ingin mencatat keuangan secara privat',
-      problem: 'Banyak aplikasi keuangan mewajibkan akun, penuh iklan atau langganan, serta mencampur uang siap pakai harian dengan tabungan.',
-      solution: 'Aplikasi PWA gratis tanpa iklan & tanpa server backend. Data tersimpan lokal (IndexedDB), menghitung saldo berbasis ledger, memisahkan Available Balance vs Total Aset, dan mendukung backup Google Drive pribadi.',
+      problem: 'Banyak aplikasi keuangan mewajibkan bikin akun, penuh iklan atau langganan, dan mencampur uang siap pakai harian dengan tabungan.',
+      solution: 'Aplikasi keuangan ringan tanpa iklan yang menyimpan data langsung di perangkat Anda—memisahkan uang siap pakai harian dari tabungan, akurat di setiap mutasi, dan bisa dicadangkan kapan saja ke Google Drive pribadi.',
       keyBenefits: [
-        '100% offline-first, gratis tanpa iklan, & tanpa wajib login akun',
-        'Available Balance terpisah dari tabungan/aset + 6 tema warna (termasuk Dark Mode Malam)',
-        'Catat cepat dengan keypad Rupiah kustom (tombol 000 & kalkulator) + format ringkas k/jt/M',
-        'Laporan Donut Chart SVG ringan, utang/anggaran/berulang, panduan in-app, & backup Google Drive'
+        'Langsung pakai tanpa akun, bebas iklan, & tetap jalan tanpa koneksi internet',
+        'Uang siap pakai terpisah dari tabungan + 6 pilihan tema warna (termasuk Mode Malam)',
+        'Catat cepat dengan keypad Rupiah khusus (tombol 000 & kalkulator) + format ringkas k/jt/M',
+        'Grafik ringkas pemasukan & pengeluaran, catatan utang/anggaran, panduan di dalam aplikasi, & cadangan Google Drive'
       ]
     },
     techView: {
@@ -210,7 +210,7 @@ export const projects: Project[] = [
     },
     seo: {
       title: 'Cataty by Awanbeo — Catatan Keuangan Pribadi Offline-First',
-      description: 'Catat keuangan harian lebih rapi, cepat di HP, tanpa server, dan tersinkron ke Google Drive pribadi. Produk digital Awanbeo.',
+      description: 'Catat keuangan harian lebih rapi, cepat di HP, privat di perangkat Anda, dan tercadangkan ke Google Drive pribadi. Produk digital Awanbeo.',
       ogImage: '/images/cataty/banner.webp',
       ogImageAlt: 'Cataty by Awanbeo — Catatan Keuangan Pribadi Offline-First PWA'
     }
@@ -219,7 +219,7 @@ export const projects: Project[] = [
     id: 'undangy',
     title: 'Undangy',
     tagline: 'Undangan web personal tanpa iklan.',
-    subtitle: 'Layanan & template undangan digital berbasis web yang personal, elegan, dan bebas ribet.',
+    subtitle: 'Undangan digital berbasis web yang personal, elegan, dan bebas iklan maupun watermark.',
     kind: 'product',
     category: 'Produk Digital',
     badge: 'Undangan Digital',
@@ -229,13 +229,13 @@ export const projects: Project[] = [
     banner: '/images/undangy/banner.webp',
     clientView: {
       targetAudience: 'Calon pengantin, keluarga penyelenggara acara, & event organizer',
-      problem: 'Banyak undangan digital terasa kaku, penuh watermark/iklan, atau membatasi jumlah tautan tamu.',
-      solution: 'Arsitektur template undangan web modular (Nuxt 3 + Tailwind CSS) dengan tautan personal per tamu (?to=Nama+Tamu), peta lokasi, galeri, RSVP, dan bebas iklan.',
+      problem: 'Banyak undangan digital terasa kaku, penuh iklan atau watermark, dan membatasi jumlah tautan tamu.',
+      solution: 'Undangan web dengan tampilan rapi di berbagai layar HP—nama tamu tampil otomatis di setiap tautan undangan, lengkap dengan peta lokasi, galeri foto, amplop digital, dan buku ucapan tanpa iklan.',
       keyBenefits: [
-        'Tautan personal per tamu (?to=Nama+Tamu) dengan pratinjau WhatsApp rapi tanpa batas kuota',
+        'Tautan personal untuk setiap tamu dengan pratinjau WhatsApp rapi tanpa batas kuota',
         'Pilihan tema siap pakai (Maroon Elegance, Warm Ivory, Klasik) hingga desain custom',
         'Hitung mundur acara, profil mempelai, galeri foto, peta lokasi, & musik latar',
-        'Amplop digital 1-tap salin rekening, form RSVP, & buku ucapan tanpa iklan atau watermark'
+        'Amplop digital 1-tap salin rekening, form RSVP, & buku ucapan bebas iklan atau watermark'
       ]
     },
     techView: {
@@ -279,7 +279,7 @@ export const projects: Project[] = [
     id: 'jeff-photography',
     title: 'Jef Lee',
     tagline: 'Galeri foto & tulisan editorial Jepang.',
-    subtitle: 'Website personal writing & photography bernuansa editorial Jepang dengan CMS headless mandiri (Australia).',
+    subtitle: 'Website personal fotografi & tulisan bernuansa editorial Jepang, dilengkapi dashboard admin mandiri (Australia).',
     kind: 'custom',
     category: 'Bisnis & UMKM',
     badge: 'Klien · Web Publik Live',
@@ -288,23 +288,23 @@ export const projects: Project[] = [
     year: '2026',
     banner: '/images/jeff/banner.webp',
     clientView: {
-      targetAudience: 'Jef Lee (Australia) & pembaca tulisan maupun pengunjung galeri fotografi',
-      problem: 'Klien membutuhkan ruang personal yang tenang untuk berbagi tulisan dan fotografi dengan estetika editorial minimalis Jepang, mudah dikelola sendiri lewat dashboard admin, dan berbiaya server Rp 0/bulan.',
-      solution: 'Di-pivot dari konsep booking jasa menjadi website personal writing & photography (halaman photography, writing, about, dan contact) berbasis Nuxt 3 + Laravel 12 Headless CMS dan Cloudflare R2 storage.',
+      targetAudience: 'Jef Lee (Australia) — penulis & fotografer, serta pembaca tulisan dan pengunjung galeri',
+      problem: 'Klien membutuhkan ruang personal yang tenang untuk berbagi fotografi dan tulisan dengan estetika editorial minimalis Jepang, sekaligus dashboard mandiri yang mudah dipakai tanpa menyentuh kode.',
+      solution: 'Website personal fotografi dan tulisan (halaman photography, writing, about, dan contact) yang dipadukan dengan dashboard admin khusus—ringan, cepat diakses, dan mudah dikelola sendiri kapan saja.',
       keyBenefits: [
-        'Estetika editorial Japanese Washi (#FAF9F6) dengan tipografi serif Cormorant Garamond',
-        'Galeri fotografi & ruang tulisan personal dengan lightbox keyboard-friendly dan SEO/JSON-LD',
-        'Hero Studio 21:9 dengan pengaturan titik fokus Rule-of-Thirds dari dashboard admin',
-        'Form kontak langsung dengan notifikasi ganda (HTTPS Email API + WhatsApp) & biaya cloud Rp 0/bulan'
+        'Desain editorial minimalis bernuansa Jepang yang tenang dan nyaman dibaca di HP maupun desktop',
+        'Galeri fotografi beresolusi tajam & ruang baca esai yang rapi serta ramah pencarian Google',
+        'Pengaturan foto banner utama 21:9 langsung dari dashboard admin dengan kontrol titik fokus',
+        'Form kontak terintegrasi yang langsung meneruskan pesan ke email dan WhatsApp pemilik'
       ]
     },
     techView: {
       stack: ['Nuxt 3', 'Vue 3', 'Laravel 12', 'Tailwind CSS', 'Cloudflare R2', 'TiDB Cloud'],
       architecture: 'Decoupled Headless: frontend SSG/Edge di Cloudflare Pages, REST API & CMS Laravel 12 (Docker FrankenPHP Render), database TiDB Serverless, dan media permanen di Cloudflare R2.',
       technicalHighlights: [
-        'Backend CMS & contact API diselaraskan untuk situs personal writing & photography (kategori & field legacy opsional)',
-        'Driver email HTTPS REST API (Resend & Brevo) bebas blokir SMTP dengan fail-fast timeout',
-        'Fix URL R2 custom domain, normalisasi media HTTPS, & 58+ skenario feature test Laravel'
+        'REST API & CMS Laravel 12 terpisah untuk mengelola seri fotografi, esai, profil publik, dan pesan masuk',
+        'Notifikasi email berbasis HTTPS REST API (Resend & Brevo) dengan fail-fast timeout',
+        'Integrasi penyimpanan media permanen Cloudflare R2 (custom domain HTTPS) & 58+ skenario feature test Laravel'
       ]
     },
     links: {
@@ -314,17 +314,17 @@ export const projects: Project[] = [
     modules: [
       {
         code: '01',
-        title: 'Personal Writing & Photography Site',
+        title: 'Website Fotografi & Tulisan',
         status: 'Live Preview',
-        description: 'Frontend Nuxt 3 di Cloudflare Pages: halaman /photography, /writing, /about, dan /contact bernuansa editorial Jepang.',
+        description: 'Website publik berdesain editorial Jepang yang memuat galeri foto, ruang tulisan, profil, dan halaman kontak.',
         url: 'https://jef-lee.pages.dev/',
         urlLabel: 'Buka Web Publik'
       },
       {
         code: '02',
-        title: 'Admin Dashboard CMS (Headless)',
-        status: 'Demo Soon',
-        description: 'Panel Laravel 12 untuk mengelola foto, tulisan, hero banner 21:9 (Rule-of-Thirds), dan pesan kontak masuk (demo publik menyusul).'
+        title: 'Dashboard Admin CMS',
+        status: 'Panel Privat',
+        description: 'Panel khusus pemilik untuk mengunggah seri foto, menulis esai, mengatur titik fokus banner 21:9, dan membalas pesan masuk.'
       }
     ],
     screenshots: [
@@ -349,7 +349,7 @@ export const projects: Project[] = [
     id: 'cynest-creative-studio',
     title: 'Cynest Creative Studio',
     tagline: 'Etalase craft & kalkulator HPP.',
-    subtitle: 'Website publik, katalog produk custom, & dashboard admin PWA (offline-ready) dengan kalkulator HPP.',
+    subtitle: 'Website katalog produk custom dan dashboard admin internal dengan kalkulator HPP.',
     kind: 'custom',
     category: 'Bisnis & UMKM',
     badge: 'Klien · Live Web & PWA',
@@ -358,14 +358,14 @@ export const projects: Project[] = [
     year: '2026',
     banner: '/images/cynest/banner.webp',
     clientView: {
-      targetAudience: 'Cynest Creative Studio (Banjarnegara) & pelanggan produk kreatif / custom craft',
-      problem: 'Studio membutuhkan etalase katalog yang mencerminkan karakter brand, halaman Tentang Studio yang hidup, sekaligus dashboard internal untuk mencatat order, keuangan, dan menghitung harga pokok produksi (HPP) tanpa biaya server bulanan.',
-      solution: 'Aplikasi hybrid berjalan penuh di ekosistem Cloudflare ($0/bulan): landing page & katalog publik (katalog, custom, dan tentang) berpadu dengan dashboard admin PWA iPad & iOS-ready untuk mengelola katalog, order, keuangan, dan kalkulator HPP.',
+      targetAudience: 'Cynest Creative Studio (Banjarnegara) — studio produksi custom craft & pelanggan produk custom',
+      problem: 'Studio membutuhkan etalase katalog yang kuat mencerminkan karakter brand, sekaligus dashboard internal untuk mencatat order, arus kas, dan menghitung harga pokok produksi (HPP) secara cepat.',
+      solution: 'Satu sistem terpadu yang ringan diakses pelanggan lewat web publik—mulai dari katalog hingga pemesanan custom—sekaligus nyaman dipakai tim internal di laptop maupun tablet untuk kelola order, keuangan, dan hitung HPP.',
       keyBenefits: [
-        'Identitas visual khas Deep Pine (#0F5D53), Lime (#D7E030), & Warm Cream (#FBF2E8)',
-        'Halaman Tentang Studio lengkap dengan banner video & bento marquee showcase',
-        'Dashboard admin PWA siap mobile/iPad untuk order, keuangan, & preview katalog',
-        'Modul kalkulator harga & HPP terintegrasi dengan master bahan dan mesin produksi'
+        'Tampilan web berkarakter kuat yang langsung mencerminkan identitas visual studio',
+        'Etalase katalog kategori & halaman profil studio yang hidup dengan video serta karya nyata',
+        'Dashboard admin siap laptop & tablet untuk memantau order aktif, tagihan, dan arus kas',
+        'Kalkulator harga & HPP otomatis yang terhubung dengan daftar bahan dan biaya mesin produksi'
       ]
     },
     techView: {
@@ -386,15 +386,15 @@ export const projects: Project[] = [
         code: '01',
         title: 'Web Publik & Katalog Studio',
         status: 'Live Preview',
-        description: 'Landing page, katalog, custom, dan halaman tentang studio dengan banner video, animasi editorial, dan SEO lengkap.',
+        description: 'Landing page, katalog kategori, alur custom order, dan halaman tentang studio dengan tampilan visual khas brand.',
         url: 'https://cynest.my.id/',
         urlLabel: 'Buka cynest.my.id'
       },
       {
         code: '02',
-        title: 'Dashboard Admin PWA & HPP',
-        status: 'Active',
-        description: 'Panel internal single-owner untuk kelola katalog, order, periode keuangan, master bahan/mesin, dan kalkulator HPP.'
+        title: 'Dashboard Admin & Kalkulator HPP',
+        status: 'Panel Privat',
+        description: 'Panel internal pemilik untuk mengelola katalog, order, arus kas bulanan, master bahan/mesin, dan simulasi HPP.'
       }
     ],
     screenshots: [
