@@ -61,6 +61,7 @@ export interface Project {
   }
   modules?: ProjectModule[]
   screenshots: string[]
+  screenshotLabels?: Record<string, string>
   seo?: ProjectSeo
 }
 
@@ -111,10 +112,10 @@ export const projects: Project[] = [
       problem: 'Banyak aplikasi kasir mewajibkan login rumit, koneksi internet stabil, dan biaya langganan bulanan, serta belum mencakup alur khas warung seperti buku utang dan tarik tunai.',
       solution: 'PWA kasir tanpa dinding login (Zero Login Wall) yang langsung siap dipakai offline di perangkat dengan penyimpanan lokal dan cadangan opsional ke Google Drive & Sheets.',
       keyBenefits: [
-        'Tanpa akun wajib & 100% offline-first tanpa biaya langganan',
-        '300 katalog awal barang warung, scanner barcode USB/kamera, & multi-harga (Ecer/Grosir/Agen)',
-        'Buku utang, pulsa/PLN, tarik tunai + belanja, antrean keranjang (F6), & struk thermal 58mm/80mm',
-        'Shift kasir, 5 kantong keuangan toko, laporan bulanan/Excel 10-sheet, & backup Google Drive'
+        'Langsung pakai tanpa bikin akun & jalan 100% offline tanpa langganan',
+        '300 katalog awal barang warung, scan barcode USB/kamera, & harga Ecer–Grosir–Agen',
+        'Catat buku utang, pulsa/token PLN, tarik tunai + belanja, & cetak struk thermal',
+        'Tutup buku shift kasir, 5 kantong uang toko, laporan Excel, & backup Google Drive'
       ]
     },
     techView: {
@@ -141,6 +142,12 @@ export const projects: Project[] = [
       '/images/kasiry/ss-layanan.webp',
       '/images/kasiry/ss-laporan.webp'
     ],
+    screenshotLabels: {
+      '/images/kasiry/ss-kasa.webp': 'Layar Kasa Utama',
+      '/images/kasiry/ss-checkout.webp': 'Pembayaran & Struk 58mm',
+      '/images/kasiry/ss-layanan.webp': 'Tarik Tunai & Transfer',
+      '/images/kasiry/ss-laporan.webp': 'Laporan Harian & Shift'
+    },
     seo: {
       title: 'Kasiry by Awanbeo — Aplikasi Kasir Warung PWA Offline',
       description: 'Aplikasi kasir warung pintar, konter pulsa/PLN, dan buku utang digital 100% offline-first oleh Awanbeo.',
@@ -197,6 +204,12 @@ export const projects: Project[] = [
       '/images/cataty/ss-catat.webp',
       '/images/cataty/ss-laporan.webp'
     ],
+    screenshotLabels: {
+      '/images/cataty/ss-beranda.webp': 'Beranda & Saldo Tersedia',
+      '/images/cataty/ss-akun.webp': 'Daftar Dompet & Rekening',
+      '/images/cataty/ss-catat.webp': 'Catat Transaksi Cepat',
+      '/images/cataty/ss-laporan.webp': 'Laporan & Tren Keuangan'
+    },
     seo: {
       title: 'Cataty by Awanbeo — Catatan Keuangan Pribadi Offline-First',
       description: 'Catat keuangan harian lebih rapi, cepat di HP, tanpa server, dan tersinkron ke Google Drive pribadi. Produk digital Awanbeo.',
@@ -245,6 +258,11 @@ export const projects: Project[] = [
       '/images/undangy/ivory-cover.webp',
       '/images/undangy/countdown.webp'
     ],
+    screenshotLabels: {
+      '/images/undangy/landing.webp': 'Halaman Pembuka Personal',
+      '/images/undangy/ivory-cover.webp': 'Tema Warm Ivory',
+      '/images/undangy/countdown.webp': 'Countdown & Info Acara'
+    },
     seo: {
       title: 'Undangy by Awanbeo — Undangan Digital Web Personal',
       description: 'Layanan & template undangan digital berbasis web yang elegan, personal, dan bebas iklan dari Awanbeo.',
@@ -379,6 +397,11 @@ export const projects: Project[] = [
       '/images/cynest/laser-wood.webp',
       '/images/cynest/workspace-design.webp'
     ],
+    screenshotLabels: {
+      '/images/cynest/workshop.webp': 'Suasana Workshop Studio',
+      '/images/cynest/laser-wood.webp': 'Proses Produksi Laser Wood',
+      '/images/cynest/workspace-design.webp': 'Ruang Desain & Riset'
+    },
     seo: {
       title: 'Cynest Creative Studio | Web Publik & Dashboard PWA — Awanbeo',
       description: 'Studi kasus web publik, katalog custom, dan dashboard admin PWA dengan kalkulator HPP untuk Cynest Creative Studio, dibangun oleh Awanbeo.',
