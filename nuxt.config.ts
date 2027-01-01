@@ -14,7 +14,8 @@ export default defineNuxtConfig({
   modules: [
     '@nuxtjs/tailwindcss',
     '@nuxt/content',
-    '@vueuse/nuxt'
+    '@vueuse/nuxt',
+    '@vercel/analytics/nuxt'
   ],
 
   tailwindcss: {
